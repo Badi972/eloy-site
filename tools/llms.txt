@@ -20,7 +20,7 @@ Informations clés :
 - [Regroupement de crédits](https://www.eloy-assurances-patrimoine.fr/credits/rachat): rachat de crédits avec simulateur en ligne de la nouvelle mensualité.
 - [Financement professionnel](https://www.eloy-assurances-patrimoine.fr/financement-pro): crédit-bail et défiscalisation Girardin industriel pour financer le matériel des entreprises.
 - [Patrimoine](https://www.eloy-assurances-patrimoine.fr/patrimoine): assurance vie et plan d'épargne retraite (PER).
-- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 168 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
+- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 169 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
 - [Qui sommes-nous](https://www.eloy-assurances-patrimoine.fr/a-propos): le cabinet et son fondateur.
 - [Contact](https://www.eloy-assurances-patrimoine.fr/contact): coordonnées, horaires et accès au cabinet.
 
@@ -185,6 +185,7 @@ Informations clés :
 - [Assurance décennale électricien en Martinique, Guadeloupe et Guyane](https://www.eloy-assurances-patrimoine.fr/guides/assurance-decennale-electricien): Assurance décennale électricien en Martinique, Guadeloupe et Guyane : ce que couvre l'activité, bornes, photovoltaïque et travaux à déclarer à part.
 - [Assurance décennale plombier en Martinique, Guadeloupe et Guyane](https://www.eloy-assurances-patrimoine.fr/guides/assurance-decennale-plombier): Assurance décennale plombier aux Antilles-Guyane : ce que couvre l'activité, chauffe-eau solaire, pompes à chaleur et travaux à déclarer à part.
 - [Construire en bord de mer aux Antilles-Guyane : comment assurer son chantier en dommages-ouvrage](https://www.eloy-assurances-patrimoine.fr/guides/construire-bord-de-mer-assurance-dommages-ouvrage): Chantier à moins de 300 m de la mer en Martinique, Guadeloupe ou Guyane : dommages-ouvrage obligatoire, garanties utiles et dossier à préparer.
+- [Installateur photovoltaïque et chauffe-eau solaire : quelle assurance décennale aux Antilles-Guyane ?](https://www.eloy-assurances-patrimoine.fr/guides/installateur-photovoltaique-assurance-decennale): Installateur photovoltaïque ou de chauffe-eau solaire : quand la décennale s'applique, ce qui a changé en 2024, activités à déclarer et rôle de la RC Pro.
 
 ### Assurances des professionnels
 
