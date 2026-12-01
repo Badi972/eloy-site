@@ -16,7 +16,7 @@
 
 var CFG = {
   SITE: 'https://www.eloy-assurances-patrimoine.fr/',
-  RELANCE_APRES_HEURES: 48,
+  RELANCE_APRES_HEURES: 24,  /* rappel 24 h après l'envoi du lien (Bradley, 01/12/2026 ; 48 h avant) */
   HEURES_RELANCE: [8, 19],
   FUSEAU: 'America/Martinique',
   BOITE: 'eloy.assurances@gmail.com',
@@ -14551,7 +14551,7 @@ function nouvellesDemandes_() {
       if (!emailValide_(d.email)) statut = 'E-mail invalide';
       else if (dejaEnvoye_(sh, d.email, d.type)) statut = 'Doublon';
       else {
-        statut = 'Lien prévu';  /* fiche découverte proposée sur le site : lien différé de 5 à 10 minutes (25/11/2026) */
+        statut = 'Lien prévu';  /* fiche découverte proposée sur le site : lien différé de 15 minutes (01/12/2026) */
       }
     } else {
       statut = 'Sans questionnaire';
@@ -14704,8 +14704,8 @@ function avisDemande_(d, m, statut) {
   var lignes = msg.split('\n').map(function (x) { return x.trim(); }).filter(String)
     .filter(function (x) { return !/^Type de demande\s*:/i.test(x); });
   var nom = String(d.nom || '').trim() || '(nom non indiqué)';
-  var suite = estRachat_(d.type) ? (statut === 'Lien envoyé' ? 'lien de l\'étude complète envoyé au client' : statut === 'Lien prévu' ? 'fiche découverte proposée sur le site ; lien envoyé dans les 10 minutes s\'il ne l\'ouvre pas' : statut) :
-    (ficheParDemande(d.type) || pjParDemande(d.type) || evtPdf_(d.type)) ? (statut === 'Lien envoyé' ? 'questionnaire envoyé au client' : statut === 'Lien prévu' ? 'questionnaire proposé sur le site ; lien envoyé dans les 10 minutes s\'il ne l\'ouvre pas' : statut) : 'à traiter';
+  var suite = estRachat_(d.type) ? (statut === 'Lien envoyé' ? 'lien de l\'étude complète envoyé au client' : statut === 'Lien prévu' ? 'fiche découverte proposée sur le site ; lien envoyé au client 15 minutes après la demande, sauf si la fiche est déjà reçue' : statut) :
+    (ficheParDemande(d.type) || pjParDemande(d.type) || evtPdf_(d.type)) ? (statut === 'Lien envoyé' ? 'questionnaire envoyé au client' : statut === 'Lien prévu' ? 'questionnaire proposé sur le site ; lien envoyé au client 15 minutes après la demande, sauf si le questionnaire est déjà reçu' : statut) : 'à traiter';
   var F = 'font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#0B1220;line-height:1.55';
   var tel = String(d.tel || '').replace(/[^\d+]/g, '');
   var h = '<div style="' + F + '"><table style="border-collapse:collapse;' + F + '">' +
@@ -14769,7 +14769,7 @@ function lien_(d) {
 /* « d' » devant une voyelle, « de » sinon (garantie financière d'achèvement, 20/11/2026) */
 function de_(p) { return /^[aeiouyhàâéèêëîïôûù]/i.test(String(p || '')) ? 'd\'' : 'de '; }
 
-function envoyerLien_(d, relance, msgClient) {
+function envoyerLien_(d, relance, msgClient, site) {
   var fiche = ficheParDemande(d.type), produit = fiche.mail, url = lien_(d);
   var sujet, html, texte;
   var F = 'font-family:verdana,sans-serif;font-size:small;color:#222222';
@@ -14807,9 +14807,9 @@ function envoyerLien_(d, relance, msgClient) {
   } else if (!relance) {
     sujet = base + ' – questionnaire à compléter';
     html = 'Bonjour,<br><br>Afin de vous transmettre ' + objH + ', merci de compléter ce questionnaire en ligne :<br><br>' +
-      bouton + '<br>' + pdfH + pieH + noteH + 'Dès réception, je lance l\'étude et je reviens vers vous rapidement.<br>';
+      bouton + '<br>' + (site ? 'Si vous l\'avez déjà complété sur le site, ne tenez pas compte de ce message.<br><br>' : '') + pdfH + pieH + noteH + 'Dès réception, je lance l\'étude et je reviens vers vous rapidement.<br>';
     texte = 'Bonjour,\n\nAfin de vous transmettre ' + objT + ', merci de compléter ce questionnaire en ligne :\n\n' +
-      url + '\n\n' + pdfT + pieT + noteT + 'Dès réception, je lance l\'étude et je reviens vers vous rapidement.\n';
+      url + '\n\n' + (site ? 'Si vous l\'avez déjà complété sur le site, ne tenez pas compte de ce message.\n\n' : '') + pdfT + pieT + noteT + 'Dès réception, je lance l\'étude et je reviens vers vous rapidement.\n';
   } else {
     sujet = 'Rappel – ' + base.replace(/^Votre/, 'votre');
     html = 'Bonjour,<br><br>Sauf erreur, le questionnaire n\'est pas encore arrivé pour ' + objH + '.<br><br>Vous pouvez le compléter ici :<br><br>' +
@@ -16127,11 +16127,12 @@ function dejaEnvoye_(sh, email, type) {
   });
 }
 
-/* Liens différés (25/11/2026, décision de Bradley) : le lien du questionnaire ou de la fiche découverte part au premier passage
-   qui suit 5 minutes après la demande (le client le reçoit entre 5 et 10 minutes), sauf si le client a cliqué sur
-   « Remplir le questionnaire » / « Remplir ma fiche découverte » sur le site (signal « ouvert », noté 6 h) ou l'a déjà envoyé.
-   Questionnaire ouvert mais pas envoyé : une seule relance le lendemain (relancer_). */
-var DELAI_LIEN_MIN = 5;
+/* Liens différés (01/12/2026, décision de Bradley ; remplace la règle du 25/11) : le lien du questionnaire ou de la fiche découverte
+   part au premier passage qui suit 15 minutes après la demande (le client le reçoit entre 15 et 20 minutes), même s'il a cliqué
+   sur « Remplir le questionnaire » sur le site, avec la phrase « Si vous l'avez déjà complété sur le site, ne tenez pas compte de ce message ».
+   Pas de mail si le questionnaire ou le dossier est déjà reçu. Plus de relance « questionnaire ouvert » le lendemain :
+   le rappel habituel part 24 h après le lien (relancer_). Le signal « ouvert » du site est encore reçu mais ne bloque plus l'envoi. */
+var DELAI_LIEN_MIN = 15;
 function cleOuvert_(email) { return 'ouvert:' + String(email || '').toLowerCase().slice(0, 200); }
 function ouvert_(q) {
   var email = String(q.email || '').toLowerCase().trim();
@@ -16145,7 +16146,6 @@ function liensPrevus_() {
     var v = r.v;
     if (v[7] !== 'Lien prévu' || !(v[0] instanceof Date) || v[0].getTime() > limite) return;
     var d = { type: v[2], nom: v[3], tel: String(v[4] || '').replace(/^'/, ''), email: String(v[5] || '').toLowerCase() };
-    if (CacheService.getScriptCache().get(cleOuvert_(d.email))) { sh.getRange(r.n, 8).setValue('Questionnaire ouvert'); return; }
     try {
       if (estRachat_(d.type)) {
         var depuis = v[0].getTime() - 10 * 60000;
@@ -16154,8 +16154,8 @@ function liensPrevus_() {
           return String(racGet_(x.v, 'E-mail')).toLowerCase() === d.email && racGet_(x.v, 'Dossier') && dt instanceof Date && dt.getTime() >= depuis;
         });
         if (fait) { sh.getRange(r.n, 8).setValue('Questionnaire reçu'); sh.getRange(r.n, 11).setValue(new Date()); return; }
-        envoyerRachatLien_(d, false);
-      } else envoyerLien_(d, false);
+        envoyerRachatLien_(d, false, null, true);
+      } else envoyerLien_(d, false, null, true);
       sh.getRange(r.n, 8, 1, 2).setValues([['Lien envoyé', new Date()]]);
     } catch (e) { Logger.log('Lien prévu ' + d.email + ' : ' + e); sh.getRange(r.n, 8).setValue('Erreur envoi lien'); }
   });
@@ -16564,18 +16564,18 @@ function racLienEtude_(d) {
   return CFG.SITE + '?rachat=etude&nom=' + encodeURIComponent(x.nom) + '&prenom=' + encodeURIComponent(prenomPropre_(x.prenom)) +
     '&email=' + encodeURIComponent(d.email || '') + '&tel=' + encodeURIComponent(d.tel || '');
 }
-function envoyerRachatLien_(d, relance, msgClient) {
+function envoyerRachatLien_(d, relance, msgClient, site) {
   var url = racLienEtude_(d), bt = racBouton_(url, 'Réaliser mon étude complète');
   var sujet, h, t;
   if (!relance) {
     sujet = 'Votre regroupement de crédits – étude à compléter';
     h = 'Bonjour,<br><br>Pour étudier votre regroupement de crédits, merci de compléter votre dossier en ligne, avec vos justificatifs :<br><br>' + bt +
-      '<br>Vos documents doivent être lisibles : scannez-les en PDF, ou prenez-les en photo bien à plat et en entier.<br><br>' +
+      '<br>' + (site ? 'Si vous avez déjà complété votre fiche découverte sur le site, ne tenez pas compte de ce message.<br><br>' : '') + 'Vos documents doivent être lisibles : scannez-les en PDF, ou prenez-les en photo bien à plat et en entier.<br><br>' +
       'Si vous préférez, envoyez vos documents en réponse à ce mail, ou appelez le 06 96 33 29 09 pour prendre rendez-vous.<br><br>' +
       'Ci-joint, la présentation du cabinet.<br><br>' +
       'Dès réception, je lance l\'étude et je reviens vers vous rapidement.<br>';
     t = 'Bonjour,\n\nPour étudier votre regroupement de crédits, merci de compléter votre dossier en ligne, avec vos justificatifs :\n\n' + url +
-      '\n\nVos documents doivent être lisibles : scannez-les en PDF, ou prenez-les en photo bien à plat et en entier.\n\n' +
+      '\n\n' + (site ? 'Si vous avez déjà complété votre fiche découverte sur le site, ne tenez pas compte de ce message.\n\n' : '') + 'Vos documents doivent être lisibles : scannez-les en PDF, ou prenez-les en photo bien à plat et en entier.\n\n' +
       'Si vous préférez, envoyez vos documents en réponse à ce mail, ou appelez le 06 96 33 29 09 pour prendre rendez-vous.\n\n' +
       'Ci-joint, la présentation du cabinet.\n\n' +
       'Dès réception, je lance l\'étude et je reviens vers vous rapidement.\n';
