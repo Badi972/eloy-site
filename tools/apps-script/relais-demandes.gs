@@ -14721,7 +14721,8 @@ function relancer_() {
    « Le questionnaire que je vous ai envoyé ne correspond pas à votre activité : merci de ne pas en tenir compte. »
    La ligne du tableau prend le nouveau type : la relance suit le bon questionnaire.
    Liens signés (jeton HMAC, clé dans les propriétés du script) et page de confirmation avant toute action
-   (un antivirus qui ouvre les liens d'un mail ne déclenche donc rien). Traité par doGet : nouvelle version de déploiement nécessaire. */
+   (un antivirus qui ouvre les liens d'un mail ne déclenche donc rien). Page ?bouton=1 du site (tools/questionnaires.js) → doPost { a: 'bouton' } ;
+   nouvelle version de déploiement nécessaire après une modification. */
 var BOUTONS = {
   URL: 'https://script.google.com/macros/s/AKfycbxlfARqADZLVDdRzjOX3gBIYiv7cc_H1ebmK0WNMQKpbIu81prXf1u9z4ag4Ay_9Q7p/exec',
   CORRECTION: 'Le questionnaire que je vous ai envoyé ne correspond pas à votre activité : merci de ne pas en tenir compte.',
@@ -14735,8 +14736,9 @@ function cleBoutons_() {
 function jetonBouton_(id, a, t) {
   return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(id + '|' + a + '|' + (t || ''), cleBoutons_())).replace(/=+$/, '').slice(0, 24);
 }
+/* Les liens passent par le site du cabinet (?bouton=1) : un lien direct vers script.google.com échoue quand plusieurs comptes Google sont connectés */
 function lienBouton_(id, a, t) {
-  return BOUTONS.URL + '?a=' + a + '&id=' + encodeURIComponent(id) + (t ? '&t=' + encodeURIComponent(t) : '') + '&k=' + jetonBouton_(id, a, t);
+  return CFG.SITE + '?bouton=1&a=' + a + '&id=' + encodeURIComponent(id) + (t ? '&t=' + encodeURIComponent(t) : '') + '&k=' + jetonBouton_(id, a, t);
 }
 /* Questionnaires proposés : [groupe, libellé, type enregistré dans le tableau] */
 function choixQuestionnaires_() {
@@ -14768,50 +14770,51 @@ function boutonsAvis_(d, id, statut) {
   });
   return h + '</div>';
 }
-function pageBouton_(titre, texte, formulaire) {
-  return HtmlService.createHtmlOutput('<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#0B1220;line-height:1.55">' +
-    '<h2 style="color:#1B66F7;font-size:20px">' + esc_(titre) + '</h2><p>' + texte + '</p>' + (formulaire || '') + '</div>')
-    .setTitle('Eloy').addMetaTag('viewport', 'width=device-width, initial-scale=1');
-}
-function actionBouton_(p) {
+/* Résultat d'un bouton : { titre, texte, confirmer } ; confirmer = page de confirmation (rien n'est encore fait) */
+function boutonResultat_(p) {
+  var R = function (titre, texte, confirmer) { return { ok: true, titre: titre, texte: texte, confirmer: !!confirmer }; };
   var a = String(p.a || ''), id = String(p.id || ''), t = String(p.t || '');
-  if (!/^(stop|env)$/.test(a) || !id || String(p.k || '') !== jetonBouton_(id, a, t)) return pageBouton_('Lien non valide', 'Ce lien n\'est pas reconnu. Rien n\'a été fait.');
-  if (a === 'env' && !ficheParDemande(t) && !pjParDemande(t)) return pageBouton_('Questionnaire inconnu', 'Rien n\'a été fait.');
+  if (!/^(stop|env)$/.test(a) || !id || String(p.k || '') !== jetonBouton_(id, a, t)) return R('Lien non valide', 'Ce lien n\'est pas reconnu. Rien n\'a été fait.');
+  if (a === 'env' && !ficheParDemande(t) && !pjParDemande(t)) return R('Questionnaire inconnu', 'Rien n\'a été fait.');
   var sh = feuille_(), r = lignes_(sh).filter(function (x) { return String(x.v[1]) === id; })[0];
-  if (!r) return pageBouton_('Demande introuvable', 'Cette demande n\'est plus dans le tableau des demandes du site. Rien n\'a été fait.');
+  if (!r) return R('Demande introuvable', 'Cette demande n\'est plus dans le tableau des demandes du site. Rien n\'a été fait.');
   var v = r.v, nom = String(v[3] || ''), email = String(v[5] || '').toLowerCase(), statut = String(v[7] || '');
   var parti = BOUTONS.ENVOYES.test(statut) || v[8] instanceof Date;
-  var quoi = a === 'stop' ? (statut === 'Lien prévu' ? 'Ne rien envoyer à ' + nom : 'Annuler la relance pour ' + nom)
-    : 'Envoyer à ' + nom + ' (' + email + ') le questionnaire « ' + t + ' »' + (parti ? ', avec la phrase « ' + BOUTONS.CORRECTION + ' »' : '');
   if (String(p.ok || '') !== '1') {
-    var f = '<form method="get" action="' + BOUTONS.URL + '" target="_top">' +
-      ['a', 'id', 't', 'k'].map(function (n) { return '<input type="hidden" name="' + n + '" value="' + esc_(String(p[n] || '')) + '">'; }).join('') +
-      '<input type="hidden" name="ok" value="1"><button type="submit" style="background:#1B66F7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:15px;cursor:pointer">Confirmer</button></form>';
-    return pageBouton_('Confirmer', esc_(quoi) + ' ?', f);
+    return R('Confirmer', a === 'stop' ? (statut === 'Lien prévu' ? 'Ne rien envoyer à ' + nom + ' ?' : 'Annuler la relance pour ' + nom + ' ?')
+      : 'Envoyer à ' + nom + ' (' + email + ') le questionnaire « ' + t + ' »' + (parti ? ', avec la phrase « ' + BOUTONS.CORRECTION + ' »' : '') + ' ?', true);
   }
   var lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return pageBouton_('Réessayez', 'Le script est occupé, réessayez dans une minute. Rien n\'a été fait.');
+  if (!lock.tryLock(20000)) return R('Réessayez', 'Le script est occupé, réessayez dans une minute. Rien n\'a été fait.');
   try {
     r = lignes_(sh).filter(function (x) { return String(x.v[1]) === id; })[0]; v = r.v; statut = String(v[7] || '');
     parti = BOUTONS.ENVOYES.test(statut) || v[8] instanceof Date;
     if (a === 'stop') {
-      if (statut === 'Lien prévu') sh.getRange(r.n, 8).setValue('Annulé (stop)');
-      else if (/^(Lien envoyé|Relancé|Questionnaire ouvert)$/.test(statut)) sh.getRange(r.n, 8).setValue('Relance annulée');
-      else return pageBouton_('Rien à arrêter', 'Statut actuel : ' + esc_(statut) + '. Rien n\'a été fait.');
-      return pageBouton_('C\'est fait', esc_(statut === 'Lien prévu' ? 'Aucun questionnaire ne partira vers ' + nom + '.' : 'La relance de ' + nom + ' est annulée.'));
+      if (statut === 'Lien prévu') { sh.getRange(r.n, 8).setValue('Annulé (stop)'); return R('C\'est fait', 'Aucun questionnaire ne partira vers ' + nom + '.'); }
+      if (/^(Lien envoyé|Relancé|Questionnaire ouvert)$/.test(statut)) { sh.getRange(r.n, 8).setValue('Relance annulée'); return R('C\'est fait', 'La relance de ' + nom + ' est annulée.'); }
+      return R('Rien à arrêter', 'Statut actuel : ' + statut + '. Rien n\'a été fait.');
     }
-    if (String(v[2]) === t && /^Lien envoyé$/.test(statut) && v[8] instanceof Date && Date.now() - v[8].getTime() < 3600000)
-      return pageBouton_('Déjà fait', 'Ce questionnaire est parti à ' + esc_(nom) + ' il y a moins d\'une heure. Rien n\'a été renvoyé.');
+    if (String(v[2]) === t && statut === 'Lien envoyé' && v[8] instanceof Date && Date.now() - v[8].getTime() < 3600000)
+      return R('Déjà fait', 'Ce questionnaire est parti à ' + nom + ' il y a moins d\'une heure. Rien n\'a été renvoyé.');
     var d = { type: t, nom: nom, tel: String(v[4] || '').replace(/^'/, ''), email: email, correction: parti };
     if (ficheParDemande(t)) envoyerLien_(d, false, null, false); else envoyerPJ_(d, false);
     sh.getRange(r.n, 3).setValue(t);
     sh.getRange(r.n, 8, 1, 3).setValues([['Lien envoyé', new Date(), '']]);
-    return pageBouton_('C\'est envoyé', 'Le questionnaire « ' + esc_(t) + ' » est parti à ' + esc_(nom) + ' (' + esc_(email) + ').' +
+    return R('C\'est envoyé', 'Le questionnaire « ' + t + ' » est parti à ' + nom + ' (' + email + ').' +
       (parti ? ' Le mail commence par la phrase de correction.' : '') + ' La relance suivra ce questionnaire.');
   } catch (e) {
     Logger.log('Bouton ' + a + ' ' + id + ' : ' + e);
-    return pageBouton_('Erreur', 'L\'envoi n\'a pas pu se faire : ' + esc_(String(e)));
+    return R('Erreur', 'L\'envoi n\'a pas pu se faire : ' + String(e));
   } finally { lock.releaseLock(); }
+}
+/* Ancien chemin direct vers l'application Web (doGet) : même résultat, en page HTML */
+function actionBouton_(p) {
+  var j = boutonResultat_(p), f = '';
+  if (j.confirmer) f = '<form method="get" action="' + BOUTONS.URL + '" target="_top">' +
+    ['a', 'id', 't', 'k'].map(function (n) { return '<input type="hidden" name="' + n + '" value="' + esc_(String(p[n] || '')) + '">'; }).join('') +
+    '<input type="hidden" name="ok" value="1"><button type="submit" style="background:#1B66F7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:15px">Confirmer</button></form>';
+  return HtmlService.createHtmlOutput('<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#0B1220;line-height:1.55">' +
+    '<h2 style="color:#1B66F7;font-size:20px">' + esc_(j.titre) + '</h2><p>' + esc_(j.texte) + '</p>' + f + '</div>').setTitle('Eloy');
 }
 /* Phrase de correction en tête du mail (envoyerLien_, envoyerPJ_) */
 function avecCorrection_(d, html, texte) {
@@ -16379,6 +16382,7 @@ function doPost(e) {
     else if (q.a === 'etat') r = racEtat_(q);
     else if (q.a === 'ko') r = racKo_(q);
     else if (q.a === 'ouvert') r = ouvert_(q);
+    else if (q.a === 'bouton') r = boutonResultat_(q.p || {});   /* boutons de la notification « Demande – … » (03/12/2026) */
     else r = { ok: false, err: 'Action inconnue' };
   } catch (err) {
     Logger.log('doPost : ' + err + '\n' + (err && err.stack || ''));

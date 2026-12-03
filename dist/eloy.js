@@ -472,6 +472,33 @@
       var PS = PX || Q[PK].pdf, PL = typeof PS === "string" ? [[null, PS]] : PS, PN = Math.max(1, Math.min(PL.length, parseInt(QS.get("n") || "1", 10) || 1));
       location.replace(PL[PN - 1][1]); return;
     }
+    /* Boutons des notifications « Demande – … » (03/12/2026) : ?bouton=1&a=…&id=…&t=…&k=… Page privée (noindex) ; l'action est faite
+       par l'application Web du script (doPost, a = "bouton") après confirmation. Passe par le site : un lien direct vers script.google.com
+       échoue quand plusieurs comptes Google sont connectés dans le navigateur. */
+    if (QS.get("bouton") && CFG.rachat) {
+      var BP = { a: QS.get("a") || "", id: QS.get("id") || "", t: QS.get("t") || "", k: QS.get("k") || "" };
+      var BS = D.createElement("style");
+      BS.textContent = "html.eb-on body>*:not(#eb){display:none!important}html.eb-on body{background:#F3F6FC;margin:0}" +
+        "#eb{font-family:\"Plus Jakarta Sans\",\"Segoe UI\",system-ui,-apple-system,sans-serif;color:#0B1220;max-width:520px;margin:48px auto;padding:24px;background:#fff;border-radius:14px;line-height:1.55}" +
+        "#eb h1{color:#1B66F7;font-size:22px;margin:0 0 12px}#eb button{background:#1B66F7;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:15px;cursor:pointer;margin-top:8px}#eb button[disabled]{opacity:.5}";
+      D.head.appendChild(BS);
+      var BX = D.createElement("div"); BX.id = "eb"; BX.innerHTML = "<h1>Un instant…</h1><p></p>";
+      var bShow = function (j) {
+        BX.querySelector("h1").textContent = (j && j.titre) || "Erreur"; BX.querySelector("p").textContent = (j && j.texte) || "";
+        var b = BX.querySelector("button"); if (b) b.parentNode.removeChild(b);
+        if (j && j.confirmer) { b = D.createElement("button"); b.type = "button"; b.textContent = "Confirmer"; b.onclick = function () { b.disabled = true; bCall(1); }; BX.appendChild(b); }
+      };
+      var bCall = function (ok) {
+        var o = { a: "bouton", p: { a: BP.a, id: BP.id, t: BP.t, k: BP.k, ok: ok ? "1" : "" } };
+        (W.__eloyFetch || W.fetch).call(W, CFG.rachat, { method: "POST", body: JSON.stringify(o) }).then(function (r) { return r.json(); })
+          .then(bShow).catch(function () { bShow({ titre: "Erreur", texte: "Le script n'a pas répondu. Réessayez dans une minute." }); });
+      };
+      D.body.appendChild(BX); D.documentElement.classList.add("eb-on"); D.title = "Eloy";
+      var BR = D.querySelector('meta[name="robots"]'); if (!BR) { BR = D.createElement("meta"); BR.name = "robots"; D.head.appendChild(BR); }
+      BR.setAttribute("content", "noindex, nofollow");
+      bCall(0);
+      return;
+    }
     var C = Q[QK];
     if (!C) return;
     /* Allègement (22/11/2026) : le paquet principal ne contient qu'un index des questionnaires ; les questions complètes
