@@ -14718,14 +14718,14 @@ function relancer_() {
 /* ---------- Boutons de la notification « Demande – … » (03/12/2026, décision de Bradley) ----------
    « Stop » : rien n'est envoyé au client (lien encore prévu) ou la relance est annulée (lien déjà parti).
    « Envoyer plutôt » : le bon questionnaire part au client ; si le mauvais était déjà parti, le mail commence par
-   « Le questionnaire que je vous ai envoyé ne correspond pas à votre activité : merci de ne pas en tenir compte. »
+   « Le questionnaire envoyé précédemment ne correspond pas à votre activité. Merci de ne pas en tenir compte. »
    La ligne du tableau prend le nouveau type : la relance suit le bon questionnaire.
    Liens signés (jeton HMAC, clé dans les propriétés du script) et page de confirmation avant toute action
    (un antivirus qui ouvre les liens d'un mail ne déclenche donc rien). Page ?bouton=1 du site (tools/questionnaires.js) → doPost { a: 'bouton' } ;
    nouvelle version de déploiement nécessaire après une modification. */
 var BOUTONS = {
   URL: 'https://script.google.com/macros/s/AKfycbxlfARqADZLVDdRzjOX3gBIYiv7cc_H1ebmK0WNMQKpbIu81prXf1u9z4ag4Ay_9Q7p/exec',
-  CORRECTION: 'Le questionnaire que je vous ai envoyé ne correspond pas à votre activité : merci de ne pas en tenir compte.',
+  CORRECTION: 'Le questionnaire envoyé précédemment ne correspond pas à votre activité. Merci de ne pas en tenir compte.',  /* texte de Bradley, 03/12/2026 */
   ENVOYES: /^(Lien envoyé|Relancé|Questionnaire ouvert|Questionnaire reçu|Réponse reçue|Relance annulée)$/
 };
 function cleBoutons_() {
