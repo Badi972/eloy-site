@@ -11712,7 +11712,6 @@ var FICHES = {
      "Activités exercées",
      "Chiffre d'affaires ou budget annuel",
      "Effectif (salariés)",
-     "Date de clôture de l'exercice",
      "Votre qualité",
      "Situation familiale",
      "Adresse (siège pour une structure)",

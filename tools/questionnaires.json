@@ -22786,9 +22786,7 @@
       "show": [
        "statut",
        [
-        "Une association",
-        "Une entreprise",
-        "Une collectivité ou un établissement public"
+        "Une association"
        ]
       ],
       "ph": "Ex. organisation de concerts",
@@ -22822,20 +22820,6 @@
         "Une collectivité ou un établissement public"
        ]
       ],
-      "req": 1
-     },
-     {
-      "k": "cloture",
-      "l": "Date de clôture de l'exercice",
-      "w": 2,
-      "show": [
-       "statut",
-       [
-        "Une entreprise",
-        "Une association"
-       ]
-      ],
-      "ph": "Ex. 31/12",
       "req": 1
      },
      {
