@@ -4,7 +4,10 @@ tirée de tools/questionnaires.json, pour que le site et le script utilisent exa
 Usage : python3 tools/apps-script/fiches.py"""
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-Q = json.load(open(os.path.join(ROOT, 'tools', 'questionnaires.json'), encoding='utf-8'))
+import sys
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from situation_familiale import ajouter  # situation familiale dans tous les questionnaires (03/12/2026)
+Q = ajouter(json.load(open(os.path.join(ROOT, 'tools', 'questionnaires.json'), encoding='utf-8')))
 def envoye(f):
     return f.get('s') or re.sub(r' \((m²|€|%)\)$', '', f['l'])
 NB_MAX = 5

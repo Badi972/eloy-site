@@ -45,6 +45,7 @@ var FICHES = {
      "Ville de naissance",
      "Pays de naissance",
      "Nationalité",
+     "Situation familiale",
      "Profession",
      "Adresse",
      "Code postal",
@@ -782,6 +783,7 @@ var FICHES = {
      "Date de naissance",
      "Ville de naissance",
      "Pays de naissance",
+     "Situation familiale",
      "Adresse personnelle",
      "Code postal",
      "Ville"
@@ -994,6 +996,7 @@ var FICHES = {
      "Date de naissance",
      "Ville de naissance",
      "Pays de naissance",
+     "Situation familiale",
      "Date d'effet souhaitée",
      "Profession",
      "Adresse",
@@ -1127,7 +1130,8 @@ var FICHES = {
     [
      "Date de naissance",
      "Ville de naissance",
-     "Pays de naissance"
+     "Pays de naissance",
+     "Situation familiale"
     ]
    ],
    [
@@ -11516,6 +11520,7 @@ var FICHES = {
      "Date de naissance",
      "Ville de naissance",
      "Pays de naissance",
+     "Situation familiale",
      "Profession",
      "Adresse",
      "Complément d'adresse",
@@ -11709,6 +11714,7 @@ var FICHES = {
      "Effectif (salariés)",
      "Date de clôture de l'exercice",
      "Votre qualité",
+     "Situation familiale",
      "Adresse (siège pour une structure)",
      "Code postal",
      "Ville"
@@ -11952,6 +11958,7 @@ var FICHES = {
     [
      "Date de naissance",
      "Ville de naissance",
+     "Situation familiale",
      "Adresse postale",
      "Code postal",
      "Ville",
@@ -12181,6 +12188,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -12317,6 +12325,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -12518,6 +12527,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -12647,6 +12657,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -12783,6 +12794,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -12904,6 +12916,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -13129,6 +13142,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -13322,6 +13336,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -13497,6 +13512,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -13602,6 +13618,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -14088,6 +14105,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
@@ -14215,6 +14233,7 @@ var FICHES = {
    [
     "Vous",
     [
+     "Situation familiale",
      "Votre fonction dans l'entreprise"
     ]
    ],
