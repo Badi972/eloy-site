@@ -14490,7 +14490,9 @@ function traiter() {
    Le site appelle cette adresse juste après l'envoi d'une demande : le script lit tout de suite la boîte
    au lieu d'attendre le passage des 5 minutes. L'appel ne transmet aucune donnée : il déclenche seulement
    la lecture des notifications Webflow (le passage toutes les 5 minutes reste en secours). */
-function doGet() {
+function doGet(e) {
+  /* Boutons Stop / Envoyer plutôt de la notification « Demande – … » (03/12/2026) */
+  if (e && e.parameter && e.parameter.a) return actionBouton_(e.parameter);
   var c = CacheService.getScriptCache();
   if (!c.get('appel')) {
     c.put('appel', '1', 20);
@@ -14713,6 +14715,111 @@ function relancer_() {
   });
 }
 
+/* ---------- Boutons de la notification « Demande – … » (03/12/2026, décision de Bradley) ----------
+   « Stop » : rien n'est envoyé au client (lien encore prévu) ou la relance est annulée (lien déjà parti).
+   « Envoyer plutôt » : le bon questionnaire part au client ; si le mauvais était déjà parti, le mail commence par
+   « Le questionnaire que je vous ai envoyé ne correspond pas à votre activité : merci de ne pas en tenir compte. »
+   La ligne du tableau prend le nouveau type : la relance suit le bon questionnaire.
+   Liens signés (jeton HMAC, clé dans les propriétés du script) et page de confirmation avant toute action
+   (un antivirus qui ouvre les liens d'un mail ne déclenche donc rien). Traité par doGet : nouvelle version de déploiement nécessaire. */
+var BOUTONS = {
+  URL: 'https://script.google.com/macros/s/AKfycbxlfARqADZLVDdRzjOX3gBIYiv7cc_H1ebmK0WNMQKpbIu81prXf1u9z4ag4Ay_9Q7p/exec',
+  CORRECTION: 'Le questionnaire que je vous ai envoyé ne correspond pas à votre activité : merci de ne pas en tenir compte.',
+  ENVOYES: /^(Lien envoyé|Relancé|Questionnaire ouvert|Questionnaire reçu|Réponse reçue|Relance annulée)$/
+};
+function cleBoutons_() {
+  var p = PropertiesService.getScriptProperties(), k = p.getProperty('BOUTONS_CLE');
+  if (!k) { k = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('BOUTONS_CLE', k); }
+  return k;
+}
+function jetonBouton_(id, a, t) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(id + '|' + a + '|' + (t || ''), cleBoutons_())).replace(/=+$/, '').slice(0, 24);
+}
+function lienBouton_(id, a, t) {
+  return BOUTONS.URL + '?a=' + a + '&id=' + encodeURIComponent(id) + (t ? '&t=' + encodeURIComponent(t) : '') + '&k=' + jetonBouton_(id, a, t);
+}
+/* Questionnaires proposés : [groupe, libellé, type enregistré dans le tableau] */
+function choixQuestionnaires_() {
+  var maj = function (x) { x = String(x || ''); return x.charAt(0).toUpperCase() + x.slice(1); }, l = [];
+  for (var k in FICHES) {
+    var f = FICHES[k];
+    if (f.cle === 'maritime' && Array.isArray(f.pdf)) {
+      f.pdf.forEach(function (x) { if (x[2] && x[2][0]) l.push(['Maritime et portuaire', maj(x[0]), f.declencheurs[0] + ' | ' + x[2][0]]); });
+    } else if (f.declencheurs && f.declencheurs.length) l.push(['Questionnaire en ligne', maj(f.court), f.declencheurs[0]]);
+  }
+  for (var j in PIECES) l.push(['Éléments à transmettre', maj(PIECES[j].court), PIECES[j].declencheurs[0]]);
+  return l;
+}
+function boutonsAvis_(d, id, statut) {
+  if (!emailValide_(d.email) || estRachat_(d.type) || !id) return '';
+  var B = 'display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border:1px solid #c9d3e6;border-radius:6px;color:#0B1220;text-decoration:none;font-size:12px';
+  var h = '<br><div style="border-top:1px solid #e3e8f0;padding-top:12px">';
+  if (statut === 'Lien prévu' || statut === 'Lien envoyé') {
+    h += '<a href="' + lienBouton_(id, 'stop') + '" style="' + B + ';border-color:#e0a3a3;color:#a32d2d"><b>⛔ Stop</b> : ' +
+      (statut === 'Lien prévu' ? 'ne rien envoyer au client' : 'annuler la relance') + '</a><br><br>';
+  }
+  h += '<b>Mauvais produit ? Envoyer plutôt :</b><br>';
+  var groupe = '';
+  choixQuestionnaires_().forEach(function (c) {
+    var q_ = ficheParDemande(c[2]) || pjParDemande(c[2]), a_ = ficheParDemande(d.type) || pjParDemande(d.type);
+    if (q_ && q_ === a_ && metierDe_(c[2]) === metierDe_(d.type)) return;   /* le questionnaire déjà choisi */
+    if (c[0] !== groupe) { groupe = c[0]; h += '<div style="color:#5B6475;font-size:12px;margin:8px 0 4px">' + esc_(groupe) + '</div>'; }
+    h += '<a href="' + lienBouton_(id, 'env', c[2]) + '" style="' + B + '">' + esc_(c[1]) + '</a>';
+  });
+  return h + '</div>';
+}
+function pageBouton_(titre, texte, formulaire) {
+  return HtmlService.createHtmlOutput('<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#0B1220;line-height:1.55">' +
+    '<h2 style="color:#1B66F7;font-size:20px">' + esc_(titre) + '</h2><p>' + texte + '</p>' + (formulaire || '') + '</div>')
+    .setTitle('Eloy').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+function actionBouton_(p) {
+  var a = String(p.a || ''), id = String(p.id || ''), t = String(p.t || '');
+  if (!/^(stop|env)$/.test(a) || !id || String(p.k || '') !== jetonBouton_(id, a, t)) return pageBouton_('Lien non valide', 'Ce lien n\'est pas reconnu. Rien n\'a été fait.');
+  if (a === 'env' && !ficheParDemande(t) && !pjParDemande(t)) return pageBouton_('Questionnaire inconnu', 'Rien n\'a été fait.');
+  var sh = feuille_(), r = lignes_(sh).filter(function (x) { return String(x.v[1]) === id; })[0];
+  if (!r) return pageBouton_('Demande introuvable', 'Cette demande n\'est plus dans le tableau des demandes du site. Rien n\'a été fait.');
+  var v = r.v, nom = String(v[3] || ''), email = String(v[5] || '').toLowerCase(), statut = String(v[7] || '');
+  var parti = BOUTONS.ENVOYES.test(statut) || v[8] instanceof Date;
+  var quoi = a === 'stop' ? (statut === 'Lien prévu' ? 'Ne rien envoyer à ' + nom : 'Annuler la relance pour ' + nom)
+    : 'Envoyer à ' + nom + ' (' + email + ') le questionnaire « ' + t + ' »' + (parti ? ', avec la phrase « ' + BOUTONS.CORRECTION + ' »' : '');
+  if (String(p.ok || '') !== '1') {
+    var f = '<form method="get" action="' + BOUTONS.URL + '" target="_top">' +
+      ['a', 'id', 't', 'k'].map(function (n) { return '<input type="hidden" name="' + n + '" value="' + esc_(String(p[n] || '')) + '">'; }).join('') +
+      '<input type="hidden" name="ok" value="1"><button type="submit" style="background:#1B66F7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:15px;cursor:pointer">Confirmer</button></form>';
+    return pageBouton_('Confirmer', esc_(quoi) + ' ?', f);
+  }
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return pageBouton_('Réessayez', 'Le script est occupé, réessayez dans une minute. Rien n\'a été fait.');
+  try {
+    r = lignes_(sh).filter(function (x) { return String(x.v[1]) === id; })[0]; v = r.v; statut = String(v[7] || '');
+    parti = BOUTONS.ENVOYES.test(statut) || v[8] instanceof Date;
+    if (a === 'stop') {
+      if (statut === 'Lien prévu') sh.getRange(r.n, 8).setValue('Annulé (stop)');
+      else if (/^(Lien envoyé|Relancé|Questionnaire ouvert)$/.test(statut)) sh.getRange(r.n, 8).setValue('Relance annulée');
+      else return pageBouton_('Rien à arrêter', 'Statut actuel : ' + esc_(statut) + '. Rien n\'a été fait.');
+      return pageBouton_('C\'est fait', esc_(statut === 'Lien prévu' ? 'Aucun questionnaire ne partira vers ' + nom + '.' : 'La relance de ' + nom + ' est annulée.'));
+    }
+    if (String(v[2]) === t && /^Lien envoyé$/.test(statut) && v[8] instanceof Date && Date.now() - v[8].getTime() < 3600000)
+      return pageBouton_('Déjà fait', 'Ce questionnaire est parti à ' + esc_(nom) + ' il y a moins d\'une heure. Rien n\'a été renvoyé.');
+    var d = { type: t, nom: nom, tel: String(v[4] || '').replace(/^'/, ''), email: email, correction: parti };
+    if (ficheParDemande(t)) envoyerLien_(d, false, null, false); else envoyerPJ_(d, false);
+    sh.getRange(r.n, 3).setValue(t);
+    sh.getRange(r.n, 8, 1, 3).setValues([['Lien envoyé', new Date(), '']]);
+    return pageBouton_('C\'est envoyé', 'Le questionnaire « ' + esc_(t) + ' » est parti à ' + esc_(nom) + ' (' + esc_(email) + ').' +
+      (parti ? ' Le mail commence par la phrase de correction.' : '') + ' La relance suivra ce questionnaire.');
+  } catch (e) {
+    Logger.log('Bouton ' + a + ' ' + id + ' : ' + e);
+    return pageBouton_('Erreur', 'L\'envoi n\'a pas pu se faire : ' + esc_(String(e)));
+  } finally { lock.releaseLock(); }
+}
+/* Phrase de correction en tête du mail (envoyerLien_, envoyerPJ_) */
+function avecCorrection_(d, html, texte) {
+  if (!d || !d.correction) return [html, texte];
+  return [String(html).replace(/^Bonjour,<br><br>/, 'Bonjour,<br><br>' + esc_(BOUTONS.CORRECTION) + '<br><br>'),
+          String(texte).replace(/^Bonjour,\n\n/, 'Bonjour,\n\n' + BOUTONS.CORRECTION + '\n\n')];
+}
+
 /* ---------- Mail « Demande – <type> – NOM Prénom » pour chaque demande simple du site ----------
    Les notifications Webflow ont toutes le même objet (et Gmail les regroupe) : ce mail donne une conversation par client.
    « Répondre » écrit au client. */
@@ -14730,6 +14837,7 @@ function avisDemande_(d, m, statut) {
     [['Demande', d.type], ['Nom', nom], ['Téléphone', d.tel ? '<a href="tel:' + tel + '">' + esc_(d.tel) + '</a>' : ''], ['E-mail', d.email ? '<a href="mailto:' + esc_(d.email) + '">' + esc_(d.email) + '</a>' : ''],
      ['Suite', suite]].map(function (x) { return '<tr><td style="padding:3px 14px 3px 0;color:#5B6475;vertical-align:top">' + x[0] + '</td><td style="padding:3px 0"><b>' + (x[0] === 'Téléphone' || x[0] === 'E-mail' ? x[1] : esc_(x[1] || '')) + '</b></td></tr>'; }).join('') +
     '</table>' + (lignes.length ? '<br>' + lignes.map(function (x) { var i = x.indexOf(' : '); return i > 0 ? '<span style="color:#5B6475">' + esc_(x.slice(0, i)) + ' :</span> ' + esc_(x.slice(i + 3)) : esc_(x); }).join('<br>') : '') + '</div>';
+  try { h = h.replace(/<\/div>$/, boutonsAvis_(d, m.getId(), statut) + '</div>'); } catch (e) { Logger.log('Boutons avis : ' + e); }
   var t = 'Demande : ' + d.type + '\nNom : ' + nom + '\nTéléphone : ' + (d.tel || '') + '\nE-mail : ' + (d.email || '') + '\nSuite : ' + suite + '\n\n' + lignes.join('\n');
   var opts = { htmlBody: h, name: 'Site Eloy' };
   if (emailValide_(d.email)) opts.replyTo = d.email;
@@ -14835,6 +14943,7 @@ function envoyerLien_(d, relance, msgClient, site) {
     texte = 'Bonjour,\n\nSauf erreur, le questionnaire n\'est pas encore arrivé pour ' + objT + '.\n\nVous pouvez le compléter ici :\n\n' +
       url + '\n\n' + pdfT + pieT + noteT + 'Dès réception, je lance l\'étude et je reviens vers vous rapidement.\n';
   }
+  var c_ = avecCorrection_(d, html, texte); html = c_[0]; texte = c_[1];
   html = '<div dir="ltr"><div style="' + F + '">' + html + '</div><br><div style="' + F + '">Bien à vous,</div><br>' + sig_() + '</div>';
   texte += '\nBien à vous,\n\nBradley Village\nCourtier en assurances et crédits\n06 96 33 29 09\ncontact@eloy-assurances-patrimoine.fr\neloy-assurances-patrimoine.fr\n' +
     'Immeuble Lina\'s, Mangot Vulcin, 97232 Le Lamentin\n\nEloy, SARL · Intermédiaire en assurance et en opérations de banque · ORIAS n° 23 000 527 (www.orias.fr).';
@@ -14917,6 +15026,7 @@ function envoyerPJ_(d, relance, msgClient) {
     texte = 'Bonjour,\n\nSauf erreur, le questionnaire n\'est pas encore arrivé pour votre proposition ' + de_(pj.mail) + pj.mail + '.\n\nVous le trouverez de nouveau ci-joint : merci de le retourner complété.\n\n' +
       'Dès réception, je lance l\'étude et je reviens vers vous rapidement.\n';
   }
+  var c_ = avecCorrection_(d, html, texte); html = c_[0]; texte = c_[1];
   html = '<div dir="ltr"><div style="' + F + '">' + html + '</div><br><div style="' + F + '">Bien à vous,</div><br>' + sig_() + '</div>';
   texte += '\nBien à vous,\n\nBradley Village\nCourtier en assurances et crédits\n06 96 33 29 09\ncontact@eloy-assurances-patrimoine.fr\neloy-assurances-patrimoine.fr\n' +
     'Immeuble Lina\'s, Mangot Vulcin, 97232 Le Lamentin\n\nEloy, SARL · Intermédiaire en assurance et en opérations de banque · ORIAS n° 23 000 527 (www.orias.fr).';
