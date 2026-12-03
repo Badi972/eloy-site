@@ -149,20 +149,21 @@ function rangement_(contenu) {
     function choisir(x) {
       if (x.parNum.length === 1) return [x.parNum[0], 'n° de contrat dans le nom du fichier'];
       if (!sous.length) return [null, 'Aucun sous-dossier'];
-      if (sous.length === 1) return [sous[0], 'un seul contrat dans le dossier'];
       if (x.pl.length) { var a = sous.filter(function (s) { return s.pl.some(function (q) { return x.pl.indexOf(q) >= 0; }); }); if (a.length === 1) return [a[0], 'plaque dans le nom du sous-dossier']; }
       var fam = x.fam || (IV.VEHICULE.test(x.type) ? 'VEH' : '');
-      if (fam) {
+      if (fam) {          /* le document dit de quel contrat il s'agit (auto, MRH…) : jamais rangé dans un contrat d'un autre type */
         var b = sous.filter(function (s) { return fam === 'VEH' ? (s.fam === 'AUTO' || s.fam === 'MOTO') : s.fam === fam; });
         if (b.length === 1) return [b[0], fam === 'VEH' ? 'seul contrat véhicule du dossier' : 'seul contrat ' + fam + ' du dossier'];
+        return [null, ''];
       }
+      if (sous.length === 1 && x.type !== 'DEVIS') return [sous[0], 'un seul contrat dans le dossier'];
       return [null, ''];
     }
     docs.forEach(function (x) { var r = choisir(x); x.cible = r[0]; x.raison = r[1]; });
     /* lecture du contenu pour les documents restés à trancher */
     if (contenu) {
       docs.forEach(function (x) {
-        if (x.cible || sous.length < 2 || Date.now() - debut > 4.4 * 60 * 1000) return;
+        if (x.cible || !sous.length || Date.now() - debut > 4.4 * 60 * 1000) return;
         var mt = x.f.getMimeType();
         if (!/^(application\/pdf|image\/(jpeg|png|jpg))$/.test(mt) || x.f.getSize() > 8 * 1024 * 1024) return;
         try { x.texte = textePdfType_(x.f.getBlob(), mt).slice(0, 30000); nbOcr++; } catch (e) { x.texte = ''; return; }
