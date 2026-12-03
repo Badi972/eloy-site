@@ -163,9 +163,9 @@ function rangement_(contenu) {
     /* lecture du contenu pour les documents restés à trancher */
     if (contenu) {
       docs.forEach(function (x) {
-        if (x.cible || !sous.length || Date.now() - debut > 4.4 * 60 * 1000) return;
+        if (x.cible || !sous.length || Date.now() - debut > 3.3 * 60 * 1000) return;
         var mt = x.f.getMimeType();
-        if (!/^(application\/pdf|image\/(jpeg|png|jpg))$/.test(mt) || x.f.getSize() > 8 * 1024 * 1024) return;
+        if (!/^(application\/pdf|image\/(jpeg|png|jpg))$/.test(mt) || x.f.getSize() > 5 * 1024 * 1024) return;
         try { x.texte = textePdfType_(x.f.getBlob(), mt).slice(0, 30000); nbOcr++; } catch (e) { x.texte = ''; return; }
         var t = compact_(x.texte), a = sous.filter(function (s) { return s.nums.some(function (n) { return t.indexOf(n) >= 0; }); });
         if (a.length === 1) { x.cible = a[0]; x.raison = 'n° de contrat lu dans le document'; }
