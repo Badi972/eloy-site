@@ -1693,3 +1693,38 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo{width:38p
 main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f1{fill:#fff!important}
 main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:#FFB27A!important}
 @media (max-width:640px){main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic):has(> svg.duo){width:52px!important;height:52px!important}main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo{width:32px!important;height:32px!important}}
+
+/* UX mobile (03/12/2026) : barre d'action fixe, accueil avec bouton dès le premier écran, fiches repliables et sommaire collant */
+#mbar,.a-mcta,.fold-btn{display:none}
+@media (max-width:760px){
+  #mbar{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 28px -16px rgba(11,18,32,.35)}
+  #mbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+  #mbar svg{width:19px;height:19px;flex:none}
+  #mbar .mb-tel{background:var(--blue-soft);color:var(--navy)}
+  #mbar .mb-wa{background:#25D366;color:#fff}
+  #mbar .mb-cta{background:var(--cta);color:#fff}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  body:has(.ckb:not([hidden])) #mbar,body.kb #mbar,body:has(#rsBar:not([hidden])) #mbar{display:none}
+  .p-bar{display:none!important}
+  .a-mcta{display:grid;gap:12px;justify-items:center;margin:22px auto 0;max-width:420px}
+  .a-mcta .btn{width:100%;min-height:52px;font-size:16.5px}
+  .a-mcta .g-rev{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:15px;text-decoration:none}
+  .a-mcta .st-stars{color:var(--star);letter-spacing:1px}
+  .a-mcta b{color:var(--navy)}
+  #accueil .a-proof li:has(.g-rev),#accueil .a-hero .a-callback{display:none}
+  #accueil .sols{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  #accueil .hsol{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:14px 14px 16px;border-radius:16px}
+  #accueil .hsol .sol-go{display:none}
+  #accueil .hsol .sol-ic{width:46px;height:46px}#accueil .hsol .sol-ic svg{width:32px;height:32px}
+  .fold{position:relative;overflow:hidden}
+  .fold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(color-mix(in srgb,var(--fold-bg,var(--paper)) 0%,transparent),var(--fold-bg,var(--paper)));pointer-events:none}
+  .tint .fold{--fold-bg:var(--tint)}
+  .fold-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--blue);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+  .fold-btn svg{width:18px;height:18px}
+  #tocRow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 14px 10px;border-top:1px solid var(--line)}
+  #tocRow::-webkit-scrollbar{display:none}
+  #tocRow[hidden]{display:none}
+  #tocRow a{flex:none;font-size:13.5px;font-weight:700;color:var(--navy);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;text-decoration:none}
+  #tocRow a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+  body:has(#tocRow:not([hidden])) :is(#p-gar,#p-ex,#p-nc,#p-who,#p-docs,#p-qr,#p-demande){scroll-margin-top:130px}
+}
