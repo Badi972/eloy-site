@@ -1704,13 +1704,11 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
 /* UX mobile (03/12/2026) : barre d'action fixe, accueil avec bouton dès le premier écran, fiches repliables et sommaire collant */
 #mbar,.a-mcta,.fold-btn{display:none}
 @media (max-width:760px){
-  #mbar{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 28px -16px rgba(11,18,32,.35)}
+  #mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 28px -16px rgba(11,18,32,.35)}
   #mbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap}
   #mbar svg{width:19px;height:19px;flex:none}
-  #mbar:has(.mb-cta[hidden]){grid-template-columns:1fr 1fr}#mbar a[hidden]{display:none}
   #mbar .mb-tel{background:var(--blue-soft);color:var(--navy)}
   #mbar .mb-wa{background:#25D366;color:#fff}
-  #mbar .mb-cta{background:var(--cta);color:#fff}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   body:has(.ckb:not([hidden])) #mbar,body.kb #mbar,body:has(#rsBar:not([hidden])) #mbar{display:none}
   .p-bar{display:none!important}
@@ -1755,7 +1753,7 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   <div class="mega" id="mega-fin" hidden><div class="mega-in mega-small" id="mega-fin-in"></div></div>
   <div class="mega" id="mega-pat" hidden><div class="mega-in mega-small" id="mega-pat-in"></div></div>
 </header>
-<nav id="mbar" aria-label="Contacter Eloy"><a class="mb-tel" href="tel:+596696332909"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Appeler</a><a class="mb-wa" href="https://wa.me/596696332909" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2Zm5.79 14.15c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.71-2 .96-2.28.25-.27.54-.34.72-.34l.52.01c.17.01.39-.06.61.47.24.56.8 1.93.87 2.07.07.14.12.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.57.74 1.84.88.27.13.45.2.52.31.07.11.07.65-.17 1.32Z"/></svg>WhatsApp</a><a class="mb-cta" href="#p-demande" hidden>Mon devis</a></nav>
+<nav id="mbar" aria-label="Contacter Eloy"><a class="mb-tel" href="tel:+596696332909"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Appeler</a><a class="mb-wa" href="https://wa.me/596696332909" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2Zm5.79 14.15c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.71-2 .96-2.28.25-.27.54-.34.72-.34l.52.01c.17.01.39-.06.61.47.24.56.8 1.93.87 2.07.07.14.12.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.57.74 1.84.88.27.13.45.2.52.31.07.11.07.65-.17 1.32Z"/></svg>WhatsApp</a></nav>
 
 
 
@@ -4412,7 +4410,7 @@ function productLd(k){const p=PRODUCTS[k],c=CONTENT[k],tx=h=>String(h).replace(/
   g.push(crumbLd([["Accueil","/"],[p.label,location.pathname]]));
   if(c.faq&&c.faq.length)g.push({"@type":"FAQPage","mainEntity":c.faq.map(q=>({"@type":"Question","name":tx(q[0]),"acceptedAnswer":{"@type":"Answer","text":tx(q[1])}}))});
   return {"@context":"https://schema.org","@graph":g};}
-/* UX mobile (03/12/2026) : barre Appeler / WhatsApp / action, blocs repliables, sommaire collant des fiches */
+/* UX mobile (03/12/2026) : barre Appeler / WhatsApp (2 boutons maximum), blocs repliables, sommaire collant des fiches */
 function eloyFold(root){if(innerWidth>760)return;(root||document).querySelectorAll("[data-fold]:not([data-fold-ok])").forEach(function(el){
   if(el.offsetParent===null)return;el.setAttribute("data-fold-ok","");var lim=+el.getAttribute("data-fold")||560;if(el.scrollHeight<lim+160)return;
   el.classList.add("fold");el.style.maxHeight=lim+"px";var b=document.createElement("button");b.type="button";b.className="fold-btn";b.setAttribute("aria-expanded","false");
@@ -4425,12 +4423,7 @@ function eloyToc(){var old=document.getElementById("tocRow");if(old)old.remove()
   var cur=function(){if(!row.isConnected){removeEventListener("scroll",cur);return;}var act=null;secs.forEach(function(sec,i){if(sec&&sec.getBoundingClientRect().top<160)act=i;});
     links.forEach(function(a,i){if(i===act){if(!a.hasAttribute("aria-current")){a.setAttribute("aria-current","true");row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});}}else a.removeAttribute("aria-current");});};
   addEventListener("scroll",cur,{passive:true});}
-function mbarSync(){var bar=document.getElementById("mbar");if(!bar)return;var c=bar.querySelector(".mb-cta");var m=[].slice.call(document.querySelectorAll("main")).find(function(x){return !x.hidden;});
-  var rs=m&&m.querySelector("#rsim");
-  if(VIEW==="page"&&PAGE.querySelector("#p-demande")){var t=(PAGE.querySelector(".p-hero .ctas .btn.primary")||{}).textContent||"";c.hidden=false;c.textContent=/étude/i.test(t)?"Mon étude":"Mon devis";c.setAttribute("href","#p-demande");}
-  else if(rs&&rs.offsetParent!==null){c.hidden=false;c.textContent="Simuler";c.setAttribute("href","#rsim");}
-  else c.hidden=true;/* « Être rappelé » reste dans l'en-tête : pas de doublon dans la barre */
-  eloyFold();eloyToc();}
+function mbarSync(){eloyFold();eloyToc();}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#mbar .mb-wa");if(!a)return;var h=document.querySelector("main:not([hidden]) h1");var n=h?h.textContent.replace(/\s+/g," ").trim().slice(0,80):"";
   a.href="https://wa.me/596696332909?text="+encodeURIComponent("Bonjour Eloy, je vous contacte depuis votre site"+(n?" (page : "+n+")":"")+".");},true);
 document.addEventListener("focusin",function(e){if(e.target.matches&&e.target.matches("input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select"))document.body.classList.add("kb");});
