@@ -1041,11 +1041,17 @@
      },
      {
       "k": "distance_mer",
-      "l": "Distance entre le logement et la mer (m)",
-      "type": "number",
+      "l": "À quelle distance de la mer se trouve le logement ?",
+      "type": "radio",
       "req": 1,
-      "w": 2,
-      "h": "Mesurée jusqu'au trait de côte, par exemple sur le site Géoportail. Près d'un lac, d'une rivière ou d'un étang, indiquez la distance à la berge la plus proche."
+      "o": [
+       "Plus de 500 m",
+       "Entre 300 et 500 m",
+       "Moins de 300 m",
+       "Je ne sais pas"
+      ],
+      "h": "Près d'un lac, d'une rivière ou d'un étang, comptez la distance jusqu'à la berge.",
+      "s": "Distance de la mer"
      },
      {
       "k": "altitude",
