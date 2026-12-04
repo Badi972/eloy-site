@@ -1701,7 +1701,9 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   #mbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap}
   #mbar svg{width:19px;height:19px;flex:none}
   #mbar .mb-tel{background:var(--blue-soft);color:var(--navy)}
-  #mbar .mb-cta{background:var(--cta);color:#fff}
+  #mbar .mb-cta{background:var(--cta);color:#fff;animation:mbPulse 2.8s ease-out 1.2s infinite}
+  @keyframes mbPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cta) 55%,transparent)}45%{box-shadow:0 0 0 10px color-mix(in srgb,var(--cta) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cta) 0%,transparent)}}
+  @media (prefers-reduced-motion:reduce){#mbar .mb-cta{animation:none}}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   body:has(.ckb:not([hidden])) #mbar,body.kb #mbar,body:has(#rsBar:not([hidden])) #mbar{display:none}
   .p-bar{display:none!important}
