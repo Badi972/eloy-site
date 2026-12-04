@@ -1769,6 +1769,17 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
   #a-cabinet .cab-photo img{width:100%;height:auto}
 }
 @media (min-width:761px){#a-solutions .m3-tog{display:none}}
+
+/* Pied de page mobile : mentions légales repliées, résumé ORIAS et mention crédit toujours visibles (04/12/2026) */
+.lg-sum,.lg-tog{display:none}
+@media (max-width:760px){
+  .legal .lg-sum{display:block;color:#C9D3E6}
+  .legal .lg-tog{display:flex;justify-content:space-between;align-items:center;width:100%;margin:4px 0 2px;padding:13px 2px;background:none;border:0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .legal .lg-tog::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+  .legal.lg-open .lg-tog::after{transform:rotate(-135deg);margin-top:4px}
+  .legal:not(.lg-open) .lg-more{display:none}
+  .legal .lg-more{display:flex;flex-direction:column;gap:6px}
+}
 </style>
 
 <header class="top">
@@ -2972,8 +2983,12 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
       <div><h4>Le cabinet</h4><ul><li><a href="#guides">Nos guides</a></li><li><a href="#le-cabinet">Qui sommes-nous</a></li><li><a href="#devenir-partenaire">Devenir partenaire</a></li><li><a href="#avis">Avis clients</a></li><li><a href="#contact">Contact</a></li><li><a href="#legal">Mentions légales</a></li><li><a href="#confidentialite">Confidentialité</a></li><li><a href="#" data-cookies>Gérer les cookies</a></li></ul></div>
     </div>
     <div class="legal" id="legal">
+      <p class="lg-sum">Eloy · ORIAS n° 23 000 527 (orias.fr) · courtier en assurance et mandataire d'intermédiaire en opérations de banque et en services de paiement.</p>
+      <button type="button" class="lg-tog" aria-expanded="false" aria-controls="lg-more">Mentions légales et réclamations</button>
+      <div class="lg-more" id="lg-more">
       <p>Eloy, SIRET 919 934 075 00012. Immeuble Lina's, Mangot Vulcin, 97232 Le Lamentin, Martinique. Hébergeur : IONOS.</p>
       <p>Immatriculée à l'ORIAS sous le n° 23 000 527 (orias.fr) en qualité de courtier en assurance et de mandataire d'intermédiaire en opérations de banque et en services de paiement, mandatée par CAP 100 FINANCE. Sous le contrôle de l'ACPR. Responsabilité civile professionnelle et garantie financière conformes aux articles L.512-6 et L.512-7 du Code des assurances, souscrites auprès de Markel Insurance SE, 93 avenue Charles de Gaulle, 92200 Neuilly-sur-Seine (contrat n° RK0006170). Membre de l'association professionnelle ENDYA, agréée par l'ACPR. Réclamations : par écrit à contact@eloy-assurances-patrimoine.fr ou à l'adresse du cabinet ; accusé de réception sous 10 jours ouvrables et réponse sous 2 mois au plus. En cas de désaccord, vous pouvez saisir gratuitement le médiateur : pour l'assurance, La Médiation de l'Assurance, TSA 50110, 75441 Paris Cedex 09 (<a href="https://www.mediation-assurance.org" target="_blank" rel="noopener">mediation-assurance.org</a>) ; pour le regroupement de crédits, ANM Conso, 2 rue de Colmar, 94300 Vincennes (<a href="https://www.anmconso.com" target="_blank" rel="noopener">anmconso.com</a>). <a href="#confidentialite">Politique de confidentialité</a>.</p>
+      </div>
       <p class="credit-warn">Attention ! Un crédit coûte de l'argent et doit être remboursé. Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent. Regroupement de crédits : la réduction de vos mensualités entraîne un allongement de la durée de remboursement et une augmentation du coût total du crédit. Pour le regroupement de crédits et le crédit à la consommation, Eloy agit en qualité de mandataire d'intermédiaire en opérations de banque et en services de paiement pour le compte de CAP 100 FINANCE, SAS, ORIAS n° 12 066 041, 3 route de Nancy, Espace P, 54840 Gondreville.</p>
     </div>
   </div>
@@ -4464,6 +4479,11 @@ function eloyToc(){var old=document.getElementById("tocRow");if(old)old.remove()
 function eloyM3(){document.querySelectorAll("#a-solutions .m3-c:not([data-m3])").forEach(function(c){var more=c.querySelector(".m3-more");if(!more)return;c.setAttribute("data-m3","");var b=document.createElement("button");b.type="button";b.className="m3-tog";b.setAttribute("aria-expanded","false");
   b.innerHTML='Voir le détail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   b.addEventListener("click",function(){var o=c.classList.toggle("m3-open");b.setAttribute("aria-expanded",o?"true":"false");b.firstChild.nodeValue=o?"Masquer le détail ":"Voir le détail ";});c.insertBefore(b,more);});}
+
+/* Mentions légales : ouverture au toucher, et automatique quand on suit le lien « Mentions légales » */
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".lg-tog");if(t){var l=t.closest(".legal");var o=l.classList.toggle("lg-open");t.setAttribute("aria-expanded",o?"true":"false");return;}
+  var a=e.target.closest&&e.target.closest('a[href="#legal"]');if(a){var lg=document.getElementById("legal");if(lg){lg.classList.add("lg-open");var tg=lg.querySelector(".lg-tog");if(tg)tg.setAttribute("aria-expanded","true");}}},true);
+if(location.hash==="#legal"){var lgx=document.getElementById("legal");if(lgx)lgx.classList.add("lg-open");}
 function mbarSync(){eloyM3();var c=document.querySelector("#mbar .mb-cta");if(c){var m=[].slice.call(document.querySelectorAll("main")).find(function(x){return !x.hidden;});var rs=m&&m.querySelector("#rsim");
   /* Libellés : « Obtenir un devis » (assurance), « Demander une étude » (financement pro, patrimoine), « Simuler mon rachat » (rachat), « Faire ma demande » (accueil, cabinet, guides) */
   if(VIEW==="page"&&PAGE.querySelector("#p-demande")){var t=(PAGE.querySelector(".p-hero .ctas .btn.primary")||{}).textContent||"";c.textContent=/étude/i.test(t)?"Demander une étude":"Obtenir un devis";c.setAttribute("href","#p-demande");}
