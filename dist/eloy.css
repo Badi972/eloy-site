@@ -1715,6 +1715,8 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   #accueil .sols{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
   #accueil .hsol{flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:16px 12px 18px;border-radius:16px;text-align:center}
   #accueil .hsol>*{align-items:center;text-align:center}
+  #accueil .hsol{padding-left:8px;padding-right:8px}
+  #accueil .hsol .sol-t{align-self:stretch;width:auto;max-width:none;padding:0;text-wrap:balance}
   #accueil .hsol{position:relative}
   #accueil .hsol .sol-go{display:grid;position:absolute;top:10px;right:10px;width:28px;height:28px}
   #accueil .hsol .sol-go svg{width:14px;height:14px}
@@ -1743,3 +1745,5 @@ main .ty .ty-ok{animation:eloyOkPop .45s ease-out both,eloyOkPulse 1.3s ease-out
 button.is-sent{position:relative}
 button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;animation:eloySentPulse 1.3s ease-out 3}
 @media (prefers-reduced-motion:reduce){main .ty .ty-ok,button.is-sent::after{animation:none}}
+
+@media (max-width:374px){#accueil .hsol .sol-t{font-size:15.25px}#accueil .hsol{padding-left:6px;padding-right:6px}}
