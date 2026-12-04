@@ -1757,6 +1757,18 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
 
 /* Accueil mobile : « Votre cabinet indépendant » sur une ligne (03/12/2026) */
 @media (max-width:760px){#accueil h1{font-size:min(28px,calc((100vw - 60px) / 12.9));text-wrap:balance}#accueil h1 .h1-a{white-space:nowrap}}
+
+/* Accueil mobile allégé (03/12/2026) : cartes métiers repliées, photo du cabinet réduite */
+@media (max-width:760px){
+  #a-solutions .m3-c{gap:10px;padding:22px 20px}
+  #a-solutions .m3-c:not(.m3-open)>:is(p:not(.m3-k):not(.m3-more),ul,.m3-for){display:none}
+  #a-solutions .m3-tog{display:flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--blue);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  #a-solutions .m3-tog svg{width:16px;height:16px;transition:transform .2s}
+  #a-solutions .m3-open .m3-tog svg{transform:rotate(180deg)}
+  #a-cabinet .cab-photo{max-width:200px;margin:0 auto}
+  #a-cabinet .cab-photo img{width:100%;height:auto}
+}
+@media (min-width:761px){#a-solutions .m3-tog{display:none}}
 </style>
 
 <header class="top">
@@ -1823,7 +1835,7 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
           <p>Fort de plus de 10 ans d'expérience dans les secteurs bancaire et assurantiel, Bradley Village a créé ce cabinet avec une conviction forte : <strong>chaque client mérite une solution pensée pour son profil et sa situation, pas une offre standard.</strong></p>
         </div>
       </div>
-      <div class="eng cab-pillars">
+      <div class="eng cab-pillars" data-fold="300" data-fold-l="Lire la suite">
         <div><span class="eng-ic ben-ic"><svg class="duo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f1" d="M32 6 12 13v15c0 14 8.6 24.6 20 29 11.4-4.4 20-15 20-29V13Z"/><path d="M22 30h20M32 22v20"/><path d="M22 30l-4 8a4 4 0 0 0 8 0ZM42 30l-4 8a4 4 0 0 0 8 0Z"/><circle class="f2" cx="32" cy="20" r="3.5"/></svg></span><h3>Un cabinet indépendant, à vos côtés</h3><p>Courtier en assurance indépendant, Eloy n'est lié à aucun assureur en particulier. Pour le crédit, nous intervenons comme intermédiaire spécialisé, avec les banques partenaires de notre mandant. Dans les deux cas, nous sélectionnons la solution qui vous correspond réellement.</p></div>
         <div><span class="eng-ic ben-ic"><svg class="duo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f1" d="M32 50S12 38 12 24a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26Z"/><path class="f2" d="M4 44c6 0 10 2 14 6h10a3 3 0 0 1 0 6H16M60 44c-6 0-10 2-14 6H36a3 3 0 0 0 0 6h12"/></svg></span><h3>L'humain au cœur de notre métier</h3><p>Eloy est avant tout un cabinet de proximité. Nous connaissons les réalités et les spécificités de nos territoires, et nous les intégrons dans chacun de nos conseils. Pour vous simplifier la vie, nous restons aussi joignables et pleinement opérationnels à distance.</p></div>
         <div><span class="eng-ic ben-ic"><svg class="duo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f1" cx="20" cy="18" r="8"/><path class="f1" d="M4 52c0-9.4 7.2-17 16-17s16 7.6 16 17Z"/><rect class="f2" x="36" y="30" width="24" height="20" rx="3"/><path d="M43 30v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M36 39h24"/></svg></span><h3>Particuliers et professionnels</h3><p>Assurances, rachat de crédits, financement professionnel : nous vous accompagnons sur l'ensemble de vos besoins, dans votre vie privée comme dans votre activité.</p></div>
@@ -1837,7 +1849,7 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
     <div class="wrap">
       <h2>Votre courtier en Martinique, en Guadeloupe et en Guyane</h2>
       <p class="rc-lede">Notre cabinet est installé au Lamentin, en Martinique. Par téléphone, WhatsApp, e-mail et signature électronique, nous accompagnons nos clients des trois territoires sans qu'ils aient à se déplacer.</p>
-      <div class="rc-cols rc-docs" data-fold="320" data-fold-l="Voir toutes les pièces">
+      <div class="rc-cols rc-docs" data-fold="200" data-fold-l="Voir les trois territoires">
         <div><h3><a href="#guide-courtier-assurance-credit-martinique">Martinique</a></h3><p>Le cabinet vous reçoit sur rendez-vous au Lamentin, à l'immeuble Lina's. Fort-de-France, Le Robert, Le François, Ducos, Sainte-Anne : nous intervenons dans toute l'île.</p></div>
         <div><h3><a href="#guide-courtier-assurance-credit-guadeloupe">Guadeloupe</a></h3><p>Pointe-à-Pitre, Les Abymes, Baie-Mahault, Le Gosier, Basse-Terre : un suivi complet à distance, avec les mêmes partenaires et les mêmes délais.</p></div>
         <div><h3><a href="#guide-courtier-assurance-credit-guyane">Guyane</a></h3><p>Cayenne, Matoury, Rémire-Montjoly, Kourou, Saint-Laurent-du-Maroni : assurances, rachat de crédits et financement pro, entièrement à distance.</p></div>
@@ -4447,7 +4459,12 @@ function eloyToc(){var old=document.getElementById("tocRow");if(old)old.remove()
     links.forEach(function(a,i){if(i===act){if(!a.hasAttribute("aria-current")){a.setAttribute("aria-current","true");row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});}}else a.removeAttribute("aria-current");});};
   addEventListener("scroll",cur,{passive:true});}
 
-function mbarSync(){var c=document.querySelector("#mbar .mb-cta");if(c){var m=[].slice.call(document.querySelectorAll("main")).find(function(x){return !x.hidden;});var rs=m&&m.querySelector("#rsim");
+
+/* Accueil mobile : bouton « Voir le détail » sur chaque carte métier (le texte reste dans la page pour Google) */
+function eloyM3(){document.querySelectorAll("#a-solutions .m3-c:not([data-m3])").forEach(function(c){var more=c.querySelector(".m3-more");if(!more)return;c.setAttribute("data-m3","");var b=document.createElement("button");b.type="button";b.className="m3-tog";b.setAttribute("aria-expanded","false");
+  b.innerHTML='Voir le détail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  b.addEventListener("click",function(){var o=c.classList.toggle("m3-open");b.setAttribute("aria-expanded",o?"true":"false");b.firstChild.nodeValue=o?"Masquer le détail ":"Voir le détail ";});c.insertBefore(b,more);});}
+function mbarSync(){eloyM3();var c=document.querySelector("#mbar .mb-cta");if(c){var m=[].slice.call(document.querySelectorAll("main")).find(function(x){return !x.hidden;});var rs=m&&m.querySelector("#rsim");
   /* Libellés : « Obtenir un devis » (assurance), « Demander une étude » (financement pro, patrimoine), « Simuler mon rachat » (rachat), « Faire ma demande » (accueil, cabinet, guides) */
   if(VIEW==="page"&&PAGE.querySelector("#p-demande")){var t=(PAGE.querySelector(".p-hero .ctas .btn.primary")||{}).textContent||"";c.textContent=/étude/i.test(t)?"Demander une étude":"Obtenir un devis";c.setAttribute("href","#p-demande");}
   else if(rs&&rs.offsetParent!==null){c.textContent="Simuler mon rachat";c.setAttribute("href","#rsim");}

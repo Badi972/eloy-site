@@ -1750,3 +1750,15 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
 
 /* Accueil mobile : « Votre cabinet indépendant » sur une ligne (03/12/2026) */
 @media (max-width:760px){#accueil h1{font-size:min(28px,calc((100vw - 60px) / 12.9));text-wrap:balance}#accueil h1 .h1-a{white-space:nowrap}}
+
+/* Accueil mobile allégé (03/12/2026) : cartes métiers repliées, photo du cabinet réduite */
+@media (max-width:760px){
+  #a-solutions .m3-c{gap:10px;padding:22px 20px}
+  #a-solutions .m3-c:not(.m3-open)>:is(p:not(.m3-k):not(.m3-more),ul,.m3-for){display:none}
+  #a-solutions .m3-tog{display:flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--blue);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  #a-solutions .m3-tog svg{width:16px;height:16px;transition:transform .2s}
+  #a-solutions .m3-open .m3-tog svg{transform:rotate(180deg)}
+  #a-cabinet .cab-photo{max-width:200px;margin:0 auto}
+  #a-cabinet .cab-photo img{width:100%;height:auto}
+}
+@media (min-width:761px){#a-solutions .m3-tog{display:none}}
