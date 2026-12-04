@@ -1711,6 +1711,7 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   .a-mcta .st-stars{color:var(--star);letter-spacing:1px}
   .a-mcta b{color:var(--navy)}
   #accueil .a-proof li:has(.g-rev),#accueil .a-hero .a-callback{display:none}
+  #accueil .a-proof li{text-align:left}
   #accueil .sols{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
   #accueil .hsol{flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:16px 12px 18px;border-radius:16px;text-align:center}
   #accueil .hsol>*{align-items:center;text-align:center}
