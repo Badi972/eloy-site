@@ -1773,3 +1773,16 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
   .legal:not(.lg-open) .lg-more{display:none}
   .legal .lg-more{display:flex;flex-direction:column;gap:6px}
 }
+
+/* Bandeau cookies plus compact sur mobile (04/12/2026) */
+@media (max-width:760px){
+  .ckb{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
+  .ckb>p{font-size:13px;line-height:1.45}
+  .ckb-btns{gap:8px}
+  .ckb-btns .btn{min-height:40px;padding:8px 12px;font-size:14px}
+  .ckb-perso{font-size:13px;padding:0;line-height:1.3}
+}
+/* Menu ordinateur : « Le cabinet » et « Contact » (04/12/2026) */
+.spaces a.nav-a{font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:12px;white-space:nowrap}
+.spaces a.nav-a:hover{background:var(--tint)}
+@media (max-width:900px){.top nav.spaces a.nav-a{display:block;font-size:16px;padding:13px 12px}}

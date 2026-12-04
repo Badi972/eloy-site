@@ -1780,6 +1780,19 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
   .legal:not(.lg-open) .lg-more{display:none}
   .legal .lg-more{display:flex;flex-direction:column;gap:6px}
 }
+
+/* Bandeau cookies plus compact sur mobile (04/12/2026) */
+@media (max-width:760px){
+  .ckb{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
+  .ckb>p{font-size:13px;line-height:1.45}
+  .ckb-btns{gap:8px}
+  .ckb-btns .btn{min-height:40px;padding:8px 12px;font-size:14px}
+  .ckb-perso{font-size:13px;padding:0;line-height:1.3}
+}
+/* Menu ordinateur : « Le cabinet » et « Contact » (04/12/2026) */
+.spaces a.nav-a{font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:12px;white-space:nowrap}
+.spaces a.nav-a:hover{background:var(--tint)}
+@media (max-width:900px){.top nav.spaces a.nav-a{display:block;font-size:16px;padding:13px 12px}}
 </style>
 
 <header class="top">
@@ -1792,6 +1805,8 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
       <button type="button" class="mm-btn" id="mf-btn" aria-expanded="false" aria-controls="mega-fin" aria-pressed="false">Financement pro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <button type="button" class="mm-btn" id="mp-btn" aria-expanded="false" aria-controls="mega-pat" aria-pressed="false">Patrimoine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <button type="button" id="gd-btn" aria-pressed="false">Guides</button>
+      <a class="nav-a" href="#le-cabinet">Le cabinet</a>
+      <a class="nav-a" href="#contact">Contact</a>
     </nav>
     <div class="head-actions"><a class="btn primary head-cta" href="#a-contact">Être rappelé</a><button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="aud" aria-label="Ouvrir le menu"><svg class="b-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="b-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   </div>
@@ -5005,6 +5020,8 @@ document.addEventListener("submit",e=>{const f=e.target.closest(".cform");if(!f)
 (function(){
   const B=document.getElementById("ckb"),OPT=document.getElementById("ckb-opt"),AUD=document.getElementById("ck-aud"),PUB=document.getElementById("ck-pub"),KEY="eloy-cookies",HASPUB=!!(ELOY_META_PIXEL||ELOY_GADS);
   if(HASPUB){document.getElementById("ck-pub-l").hidden=false;document.getElementById("ckb-txt").firstChild.textContent="Avec votre accord, nous utilisons des cookies de mesure d'audience et de mesure des publicités, pour améliorer le site et savoir quelles annonces amènent des demandes. Vous pouvez changer d'avis à tout moment. ";}
+  /* Mobile : bandeau cookies plus court (04/12/2026), même information, choix détaillé dans « Personnaliser » */
+  if(window.innerWidth<=760){document.getElementById("ckb-txt").firstChild.textContent=HASPUB?"Avec votre accord, nous mesurons l'audience du site et l'efficacité de nos publicités. ":"Avec votre accord, nous mesurons l'audience du site. ";}
   const read=()=>{try{const c=JSON.parse(localStorage.getItem(KEY)||"null");return c&&Date.now()-c.t<182*864e5?c:null;}catch(e){return null;}};
   const write=(aud,pub)=>{try{localStorage.setItem(KEY,JSON.stringify({aud,pub,t:Date.now()}));}catch(e){}apply(aud,pub);B.hidden=true;};
   const apply=(aud,pub)=>{ window.ELOY_AUDIENCE=!!aud; window.ELOY_PUB=!!pub; try{eloyTags(!!aud,!!pub);}catch(e){} };
