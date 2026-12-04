@@ -1753,7 +1753,7 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   <div class="mega" id="mega-fin" hidden><div class="mega-in mega-small" id="mega-fin-in"></div></div>
   <div class="mega" id="mega-pat" hidden><div class="mega-in mega-small" id="mega-pat-in"></div></div>
 </header>
-<nav id="mbar" aria-label="Contacter Eloy"><a class="mb-tel" href="tel:+596696332909"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Appeler</a><a class="mb-cta" href="#a-contact">Obtenir un devis</a></nav>
+<nav id="mbar" aria-label="Contacter Eloy"><a class="mb-tel" href="tel:+596696332909"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Appeler</a><a class="mb-cta" href="#a-contact">Faire ma demande</a></nav>
 
 
 
@@ -4424,9 +4424,12 @@ function eloyToc(){var old=document.getElementById("tocRow");if(old)old.remove()
     links.forEach(function(a,i){if(i===act){if(!a.hasAttribute("aria-current")){a.setAttribute("aria-current","true");row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});}}else a.removeAttribute("aria-current");});};
   addEventListener("scroll",cur,{passive:true});}
 function mbarSync(){var c=document.querySelector("#mbar .mb-cta");if(c){var m=[].slice.call(document.querySelectorAll("main")).find(function(x){return !x.hidden;});var rs=m&&m.querySelector("#rsim");
-  if(VIEW==="page"&&PAGE.querySelector("#p-demande")){c.textContent="Obtenir un devis";c.setAttribute("href","#p-demande");}
+  /* Libellés : « Obtenir un devis » (assurance), « Demander une étude » (financement pro, patrimoine), « Simuler mon rachat » (rachat), « Faire ma demande » (accueil, cabinet, guides) */
+  if(VIEW==="page"&&PAGE.querySelector("#p-demande")){var t=(PAGE.querySelector(".p-hero .ctas .btn.primary")||{}).textContent||"";c.textContent=/étude/i.test(t)?"Demander une étude":"Obtenir un devis";c.setAttribute("href","#p-demande");}
   else if(rs&&rs.offsetParent!==null){c.textContent="Simuler mon rachat";c.setAttribute("href","#rsim");}
-  else{var f=m&&[].slice.call(m.querySelectorAll("#p-demande,[id$='contact'],[id$='-form'],[id$='demande']")).find(function(x){return x.offsetParent!==null;});var id=f?f.id:"a-contact";c.textContent=id==="pf-form"?"Devenir partenaire":"Obtenir un devis";c.setAttribute("href","#"+id);}}
+  else{var f=m&&[].slice.call(m.querySelectorAll("#p-demande,[id$='contact'],[id$='-form'],[id$='demande']")).find(function(x){return x.offsetParent!==null;});var id=f?f.id:"a-contact";
+    var where=(location.pathname+location.hash).toLowerCase();
+    c.textContent=id==="pf-form"?"Devenir partenaire":VIEW==="patri"||(VIEW==="space"&&/financement/.test(where))?"Demander une étude":VIEW==="space"&&/assurance/.test(where)?"Obtenir un devis":"Faire ma demande";c.setAttribute("href","#"+id);}}
   eloyFold();eloyToc();}
 document.addEventListener("focusin",function(e){if(e.target.matches&&e.target.matches("input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select"))document.body.classList.add("kb");});
 document.addEventListener("focusout",function(){document.body.classList.remove("kb");});
