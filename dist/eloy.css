@@ -1748,5 +1748,5 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
 
 @media (max-width:374px){#accueil .hsol .sol-t{font-size:15.25px}#accueil .hsol{padding-left:6px;padding-right:6px}}
 
-/* Accueil mobile : « Votre cabinet indépendant » sur une ligne (03/12/2026) */
-@media (max-width:760px){#accueil h1{font-size:min(28px,calc((100vw - 60px) / 12.9));text-wrap:balance}#accueil h1 .h1-a{white-space:nowrap}}
+/* Accueil mobile : titre sur 2 lignes, « Votre cabinet indépendant » / « d'assurance et de financement » (03/12/2026) */
+@media (max-width:760px){#accueil h1{font-size:min(28px,calc((100vw - 60px) / 14.8))}#accueil h1 .h1-a,#accueil h1 .h1-b{white-space:nowrap}#accueil h1 .h1-b{display:inline-block}}
