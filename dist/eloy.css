@@ -1730,8 +1730,11 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   body:has(#tocRow:not([hidden])) :is(#p-gar,#p-ex,#p-nc,#p-who,#p-docs,#p-qr,#p-demande){scroll-margin-top:130px}
 }
 
-/* Pulsation du bouton d'envoi quand le formulaire est complet (03/12/2026) */
-@keyframes eloyPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cta) 60%,transparent)}55%{box-shadow:0 0 0 12px color-mix(in srgb,var(--cta) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cta) 0%,transparent)}}
-button.is-ready{position:relative}
-button.is-ready::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;animation:eloyPulse 1.8s ease-out infinite}
-@media (prefers-reduced-motion:reduce){button.is-ready::after{animation:none}}
+/* Pulsation de confirmation après l'envoi réussi d'un formulaire (03/12/2026) */
+@keyframes eloyOkPop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes eloyOkPulse{0%{box-shadow:0 0 0 0 rgba(27,102,247,.45)}70%{box-shadow:0 0 0 18px rgba(27,102,247,0)}100%{box-shadow:0 0 0 0 rgba(27,102,247,0)}}
+@keyframes eloySentPulse{0%{box-shadow:0 0 0 0 rgba(232,93,4,.55)}70%{box-shadow:0 0 0 14px rgba(232,93,4,0)}100%{box-shadow:0 0 0 0 rgba(232,93,4,0)}}
+main .ty .ty-ok{animation:eloyOkPop .45s ease-out both,eloyOkPulse 1.3s ease-out .45s 3}
+button.is-sent{position:relative}
+button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;animation:eloySentPulse 1.3s ease-out 3}
+@media (prefers-reduced-motion:reduce){main .ty .ty-ok,button.is-sent::after{animation:none}}
