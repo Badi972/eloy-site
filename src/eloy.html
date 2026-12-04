@@ -1708,9 +1708,7 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   #mbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap}
   #mbar svg{width:19px;height:19px;flex:none}
   #mbar .mb-tel{background:var(--blue-soft);color:var(--navy)}
-  #mbar .mb-cta{background:var(--cta);color:#fff;animation:mbPulse 2.8s ease-out 1.2s infinite}
-  @keyframes mbPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cta) 55%,transparent)}45%{box-shadow:0 0 0 10px color-mix(in srgb,var(--cta) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cta) 0%,transparent)}}
-  @media (prefers-reduced-motion:reduce){#mbar .mb-cta{animation:none}}
+  #mbar .mb-cta{background:var(--cta);color:#fff}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   body:has(.ckb:not([hidden])) #mbar,body.kb #mbar,body:has(#rsBar:not([hidden])) #mbar{display:none}
   .p-bar{display:none!important}
@@ -1738,6 +1736,12 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   #tocRow a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
   body:has(#tocRow:not([hidden])) :is(#p-gar,#p-ex,#p-nc,#p-who,#p-docs,#p-qr,#p-demande){scroll-margin-top:130px}
 }
+
+/* Pulsation du bouton d'envoi quand le formulaire est complet (03/12/2026) */
+@keyframes eloyPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cta) 60%,transparent)}55%{box-shadow:0 0 0 12px color-mix(in srgb,var(--cta) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cta) 0%,transparent)}}
+button.is-ready{position:relative}
+button.is-ready::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;animation:eloyPulse 1.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){button.is-ready::after{animation:none}}
 </style>
 
 <header class="top">
@@ -4427,6 +4431,18 @@ function eloyToc(){var old=document.getElementById("tocRow");if(old)old.remove()
   var cur=function(){if(!row.isConnected){removeEventListener("scroll",cur);return;}var act=null;secs.forEach(function(sec,i){if(sec&&sec.getBoundingClientRect().top<160)act=i;});
     links.forEach(function(a,i){if(i===act){if(!a.hasAttribute("aria-current")){a.setAttribute("aria-current","true");row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});}}else a.removeAttribute("aria-current");});};
   addEventListener("scroll",cur,{passive:true});}
+
+/* Pulsation du bouton d'envoi dès que les champs obligatoires sont remplis (petit formulaire de rappel et formulaires complets) */
+function eloyReady(f){if(!f||!f.querySelector)return;var btn=[].slice.call(f.querySelectorAll('button[type="submit"]')).pop();if(!btn)return;
+  var vis=function(el){return el.offsetParent!==null&&el.tabIndex!==-1&&el.getAttribute("aria-hidden")!=="true";};
+  var fields=[].slice.call(f.querySelectorAll("input,select,textarea")).filter(vis);var req=fields.filter(function(el){return el.required;});
+  var need=req.length?req:fields.filter(function(el){return /^(text|tel|email|checkbox)$/.test(el.type);});
+  var ok=need.length>0&&need.every(function(el){if(el.type==="checkbox")return el.checked;var v=(el.value||"").trim();if(!v)return false;
+    if(el.type==="tel")return v.replace(/\D/g,"").length>=10;if(el.type==="email")return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);return true;});
+  btn.classList.toggle("is-ready",ok&&!btn.disabled);}
+["input","change"].forEach(function(t){document.addEventListener(t,function(e){if(e.target&&e.target.form)eloyReady(e.target.form);},true);});
+document.addEventListener("submit",function(e){var b=e.target.querySelector&&e.target.querySelector("button.is-ready");if(b)b.classList.remove("is-ready");},true);
+document.addEventListener("reset",function(e){setTimeout(function(){eloyReady(e.target);},0);},true);
 function mbarSync(){var c=document.querySelector("#mbar .mb-cta");if(c){var m=[].slice.call(document.querySelectorAll("main")).find(function(x){return !x.hidden;});var rs=m&&m.querySelector("#rsim");
   /* Libellés : « Obtenir un devis » (assurance), « Demander une étude » (financement pro, patrimoine), « Simuler mon rachat » (rachat), « Faire ma demande » (accueil, cabinet, guides) */
   if(VIEW==="page"&&PAGE.querySelector("#p-demande")){var t=(PAGE.querySelector(".p-hero .ctas .btn.primary")||{}).textContent||"";c.textContent=/étude/i.test(t)?"Demander une étude":"Obtenir un devis";c.setAttribute("href","#p-demande");}
