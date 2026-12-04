@@ -1715,8 +1715,9 @@ main :is(.ben-ic,.gar-ic,.qt-ic,.fi-ic,.sol2-ic,.pat-ic,.ic) > svg.duo .f2{fill:
   #accueil .sols{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
   #accueil .hsol{flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:16px 12px 18px;border-radius:16px;text-align:center}
   #accueil .hsol>*{align-items:center;text-align:center}
-  #accueil .hsol .sol-go{display:grid;position:static;order:3;width:34px;height:34px;margin-top:auto;flex:none}
-  #accueil .hsol .sol-go svg{width:16px;height:16px}
+  #accueil .hsol{position:relative}
+  #accueil .hsol .sol-go{display:grid;position:absolute;top:10px;right:10px;width:28px;height:28px}
+  #accueil .hsol .sol-go svg{width:14px;height:14px}
   #accueil .hsol{transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent}
   #accueil .hsol:active{transform:scale(.96)}
   #accueil .hsol:active .sol-go{background:var(--blue);color:#fff}
