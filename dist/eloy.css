@@ -1786,3 +1786,13 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
 .spaces a.nav-a{font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:12px;white-space:nowrap}
 .spaces a.nav-a:hover{background:var(--tint)}
 @media (max-width:900px){.top nav.spaces a.nav-a{display:block;font-size:16px;padding:13px 12px}}
+
+/* Sommaire collant des fiches aussi sur ordinateur (04/12/2026) */
+@media (min-width:761px){
+  #tocRow{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:9px 20px 11px;border-top:1px solid var(--line)}
+  #tocRow[hidden]{display:none}
+  #tocRow a{font-size:13.5px;font-weight:700;color:var(--navy);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none}
+  #tocRow a:hover{border-color:var(--blue);color:var(--blue)}
+  #tocRow a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+  body:has(#tocRow:not([hidden])) :is(#p-gar,#p-ex,#p-nc,#p-who,#p-docs,#p-qr,#p-demande){scroll-margin-top:200px}
+}

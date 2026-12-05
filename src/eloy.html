@@ -1793,6 +1793,16 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
 .spaces a.nav-a{font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:12px;white-space:nowrap}
 .spaces a.nav-a:hover{background:var(--tint)}
 @media (max-width:900px){.top nav.spaces a.nav-a{display:block;font-size:16px;padding:13px 12px}}
+
+/* Sommaire collant des fiches aussi sur ordinateur (04/12/2026) */
+@media (min-width:761px){
+  #tocRow{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:9px 20px 11px;border-top:1px solid var(--line)}
+  #tocRow[hidden]{display:none}
+  #tocRow a{font-size:13.5px;font-weight:700;color:var(--navy);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none}
+  #tocRow a:hover{border-color:var(--blue);color:var(--blue)}
+  #tocRow a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+  body:has(#tocRow:not([hidden])) :is(#p-gar,#p-ex,#p-nc,#p-who,#p-docs,#p-qr,#p-demande){scroll-margin-top:200px}
+}
 </style>
 
 <header class="top">
@@ -4481,7 +4491,7 @@ function eloyFold(root){if(innerWidth>760)return;(root||document).querySelectorA
   el.classList.add("fold");el.style.maxHeight=lim+"px";var b=document.createElement("button");b.type="button";b.className="fold-btn";b.setAttribute("aria-expanded","false");
   b.innerHTML=(el.getAttribute("data-fold-l")||"Voir la suite")+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   b.addEventListener("click",function(){el.classList.remove("fold");el.style.maxHeight="";b.remove();});el.insertAdjacentElement("afterend",b);});}
-function eloyToc(){var old=document.getElementById("tocRow");if(old)old.remove();if(VIEW!=="page"||innerWidth>760)return;var src=PAGE.querySelector(".p-toc");if(!src||!("IntersectionObserver" in window))return;
+function eloyToc(){var old=document.getElementById("tocRow");if(old)old.remove();if(VIEW!=="page")return;var src=PAGE.querySelector(".p-toc");if(!src||!("IntersectionObserver" in window))return;
   var row=document.createElement("div");row.id="tocRow";row.setAttribute("role","navigation");row.setAttribute("aria-label","Sommaire de la page");row.hidden=true;row.innerHTML=src.innerHTML;document.querySelector("header.top").appendChild(row);
   new IntersectionObserver(function(e){row.hidden=e[0].isIntersecting||e[0].boundingClientRect.top>0;},{threshold:0}).observe(src);
   var links=[].slice.call(row.querySelectorAll("a")),secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1));});
