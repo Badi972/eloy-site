@@ -70,6 +70,11 @@ Avant toute rédaction : charger la compétence **eloy-charte-contenu** (règles
 - E-mail de Bradley : `bradleyvillages@gmail.com` (récapitulatifs, envoyés depuis son Gmail connecté).
 - Vidéos motion design : file `tools/motion/file.json` ; scripts `tools/motion/videos/<slug>.json` (format : `tools/motion/videos/girardin-industriel.json`) ;
   vidéos finales `media/motion/<date>-<slug>.mp4` + `-couverture.jpg` (servies par jsDelivr comme les visuels).
+- **Poids du dépôt (règle du 04/12/2026)** : jsDelivr refuse les dépôts de plus de 50 Mo, et le site est servi par ce dépôt
+  (le 04/12/2026, le site s'est affiché 4 min sans script). Les vidéos ne restent dans le dépôt que le temps de la programmation :
+  dès que les posts Metricool sont créés (ils pointent vers le sha, donc rien ne casse), copier la vidéo et sa couverture dans Drive
+  « Vidéos réseaux sociaux » (`1ZARrUXHOge0RCckVtW8rSXviCzsBrkPu`, connecteur limité à 7,5 Mo par fichier), puis `git rm` dans un commit suivant.
+  Même chose pour `media/facecam/`. Contrôle à chaque paquet : `du -sh --exclude=.git .` doit rester sous 40 Mo.
 - Carrousels : JSON `tools/articles/_carrousels/<date>-<slug>.json`, images `dist/img/carrousels/<date>/01.png …`.
 - Vidéos face caméra : dossier Google Drive « Eloy – Vidéos face caméra » (`1FyExyyHNLxC7_sf4eoXd9JvfNUoVndTA`, dans « 1. ELOY & ASSURANCES »).
   Suivi dans `tools/articles/facecam.json` : {"deja_programmees": [fileId, …], "scripts": [{date, sujet, script}]}.
