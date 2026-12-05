@@ -164,7 +164,7 @@ cfg = {'markup': markup, 'scripts': scripts, 'ld': SITE_LD, 'title': title, 'des
        # Allègement (22/11/2026) : seul un index léger reste dans eloy.js ; les questionnaires complets partent dans dist/q.json
        'questionnaires': {k: {f: v[f] for f in ('titre', 'produit', 'aussi', 'declencheurs', 'intro', 'pdf') if f in v} for k, v in _QFULL.items()},
        'cmsBase': json.load(open(os.path.join(ROOT, 'tools', 'cms_base.json'))),
-       # Questionnaires PDF sans version en ligne (événementiel : exposant, foires, congrès, audiovisuel), servis par ?pdf=<clé> (10/11/2026)
+       # Questionnaires PDF sans version en ligne (événementiel : foires, congrès, audiovisuel), servis par ?pdf=<clé> (10/11/2026)
        'pdfs': json.load(open(os.path.join(ROOT, 'tools', 'pdfs.json'), encoding='utf-8')),
        # Types de demande qui déclenchent un mail automatique au client (relais-demandes.gs) : message « regardez vos indésirables » (10/11/2026)
        'mailTypes': sorted({t for arr in re.findall(r'"declencheurs": (\[[^\]]*\])', open(os.path.join(ROOT, 'tools', 'apps-script', 'relais-demandes.gs'), encoding='utf-8').read()) for t in json.loads(arr)})}

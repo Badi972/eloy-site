@@ -14551,7 +14551,7 @@ function nouvellesDemandes_() {
         catch (e) { Logger.log('Envoi PDF : ' + e); statut = 'Erreur envoi PDF'; }
       }
     } else if (ficheParDemande(d.type) && ficheParDemande(d.type).cle === 'evenementiel' && EVT_PDF[d.qe]) {
-      /* Événementiel sans questionnaire en ligne (exposant, foires et salons, congrès, audiovisuel) : lien vers le PDF de la compagnie (10/11/2026) */
+      /* Événementiel sans questionnaire en ligne (foires et salons, congrès, audiovisuel ; exposants plus assurés depuis le 04/12/2026) : lien vers le PDF de la compagnie (10/11/2026) */
       d.type = d.type + ' | ' + d.qe; ligne[2] = d.type;
       if (!emailValide_(d.email)) statut = 'E-mail invalide';
       else if (dejaEnvoye_(sh, d.email, d.type)) statut = 'Doublon';
@@ -14959,7 +14959,6 @@ function envoyerLien_(d, relance, msgClient, site) {
    Choisis selon la ligne « Questionnaire à envoyer » de la demande du site. Le client télécharge le PDF (lien vers le site du cabinet,
    qui redirige vers le fichier : pas de pièce jointe dans le premier mail) et le renvoie daté et signé avec ses pièces. */
 var EVT_PDF = {
-  'Exposant unique': { cle: 'evt-exposant', quoi: 'votre stand', pieces: [['Les pièces à joindre', ['extrait Kbis de moins de 3 mois', 'liste et valeur des biens exposés', 'budget de votre participation (stand, décoration, transport)']], ['Selon votre situation', ['note détaillée des sinistres de plus de 2 000 € des 3 dernières années, s\'il y en a eu']]] },
   'Foires et salons': { cle: 'evt-foires', quoi: 'votre foire ou votre salon', pieces: [['Les pièces à joindre', ['extrait Kbis de moins de 3 mois', 'convention de mise à disposition ou contrat de location du lieu', 'programme de la manifestation (ou lien vers son site)', 'budget prévisionnel : frais engagés et recettes prévues']], ['Selon votre situation', ['liste et valeur du matériel à assurer, si vous souhaitez la garantie matériel', 'état des lieux d\'entrée, si le lieu est loué ou mis à disposition', 'note détaillée des sinistres de plus de 2 000 € des 3 dernières années, s\'il y en a eu']]] },
   'Congrès-séminaires': { cle: 'evt-congres', quoi: 'votre congrès ou votre séminaire', pieces: [['Les pièces à joindre', ['extrait Kbis de moins de 3 mois', 'convention de mise à disposition ou contrat de location du lieu', 'programme (ou lien vers son site)', 'budget prévisionnel : frais engagés et recettes prévues']], ['Selon votre situation', ['liste et valeur du matériel à assurer, si vous souhaitez la garantie matériel', 'liste des intervenants dont l\'absence ferait annuler l\'événement (nom et rôle), si vous souhaitez cette garantie', 'note détaillée des sinistres de plus de 2 000 € des 3 dernières années, s\'il y en a eu']]] },
   'Audiovisuel': { cle: 'evt-audiovisuel', quoi: 'votre production', pieces: [['Les pièces à joindre', ['extrait Kbis de moins de 3 mois', 'devis détaillé de la production', 'plan de travail', 'copies des contrats des personnes à garantir', 'synopsis ou scénario']], ['Selon votre situation', ['note détaillée des sinistres de plus de 2 000 € des 3 dernières années, s\'il y en a eu']]] }
