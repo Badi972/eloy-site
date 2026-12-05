@@ -5076,7 +5076,10 @@ var k=get(),el=document.getElementById("rcCible");if(el&&C[k]){el.textContent=C[
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.fi[data-fi]");if(a)pro(a.dataset.fi);});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="cfb-msg")e.target.dataset.auto="0";});
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="cfb-obj")e.target.dataset.auto="0";});
-function chk(){var t=document.getElementById("top");if(t&&t.dataset.aud==="pro"){pro("");return;}var sel=document.getElementById("cfb-obj"),msg=document.getElementById("cfb-msg");if(sel&&sel.dataset.auto==="1"){sel.value="";sel.dataset.auto="0";}if(msg&&msg.dataset.auto==="1"){msg.value="";msg.dataset.auto="0";}}
+/* « Votre besoin » pré-rempli selon l'espace affiché (04/12/2026) : rachat → Regroupement de crédits, assurances pro / particuliers, financement pro */
+function need(t){var a=t&&t.dataset.aud;if(a==="credit")return "Regroupement de crédits";if(a==="assur")return (typeof state!=="undefined"&&state.sub==="pro")?"Assurance professionnelle":"Assurance particulier";return "";}
+function chk(){var t=document.getElementById("top");if(t&&t.dataset.aud==="pro"){pro("");return;}var sel=document.getElementById("cfb-obj"),msg=document.getElementById("cfb-msg"),n=need(t);if(msg&&msg.dataset.auto==="1"){msg.value="";msg.dataset.auto="0";}
+  if(sel&&n){if(!sel.value||sel.dataset.auto==="1"){sel.value=n;sel.dataset.auto="1";}return;}if(sel&&sel.dataset.auto==="1"){sel.value="";sel.dataset.auto="0";}}
 window.addEventListener("hashchange",function(){setTimeout(chk,0);});chk();setTimeout(chk,300);
 var t=document.getElementById("top");if(t&&"MutationObserver" in window)new MutationObserver(chk).observe(t,{attributes:true,attributeFilter:["data-aud"]});})();</script>
 <script>(function(){var t=30;var f=function(n){return Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g," ");};
