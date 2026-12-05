@@ -5,7 +5,8 @@ Usage : python3 tools/visuels.py tools/articles/2026-10-29-slug.json dist/img/ph
   <date>-43.png   1200 x 900  (4:3)  Google Business
   <date>-916.png  1080 x 1920 (9:16), plus <date>-916.jpg pour TikTok (qui refuse le PNG)
 Textes : visuel.titre, visuel.sous_titre et visuel.rubrique (sinon la rubrique « cat » de l'article).
-Charte : bleu #1B66F7, bleu clair #EAF1FE, encre #0B1220, Plus Jakarta Sans, logo blanc, « y » en filigrane.
+Charte : bleu #1B66F7, bleu clair #EAF1FE, encre #0B1220, Plus Jakarta Sans, logo blanc, « y » en filigrane,
+et un trait orange Eloy #E85D04 au-dessus de la rubrique (charte : bleu, blanc ET orange sur chaque visuel).
 """
 import html, json, os, subprocess, sys
 from playwright.sync_api import sync_playwright
@@ -36,7 +37,7 @@ FORMATS = [
 
 def page(w, h, mode, s):
     band = f"""<div class="band"><img class="wm" src="file://{img}/y-blanc.svg">
-      <div class="k">{E(rub)}</div><h1>{E(titre)}</h1>{f'<p>{E(sous)}</p>' if sous else ''}
+      <div class="o"></div><div class="k">{E(rub)}</div><h1>{E(titre)}</h1>{f'<p>{E(sous)}</p>' if sous else ''}
       <div class="f"><img class="logo" src="file://{img}/logo-blanc.svg"><div class="c"><span>eloy-assurances-patrimoine.fr</span><span>06 96 33 29 09</span></div></div></div>"""
     if mode == 'haut':
         lay = f""".r{{display:flex;flex-direction:column}} .ph{{height:{s['photo']}px;flex:none}}
@@ -51,6 +52,7 @@ def page(w, h, mode, s):
     .ph::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,0) 70%,rgba(11,18,32,.18))}}
     .band{{position:relative;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}}
     .wm{{position:absolute;height:135%;right:-30%;top:-18%;opacity:.11;filter:blur(2.5px)}}
+    .o{{position:relative;width:{int(s['k']*2.6)}px;height:{max(5,int(s['k']*0.26))}px;border-radius:3px;background:#E85D04;margin-bottom:{int(s['k']*0.6)}px}}
     .k{{position:relative;font-size:{s['k']}px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#EAF1FE}}
     h1{{position:relative;margin:{int(s['k']*0.7)}px 0 0;font-size:{s['h1']}px;line-height:1.06;font-weight:800;letter-spacing:-.015em;text-wrap:balance}}
     p{{position:relative;margin:{int(s['p']*0.7)}px 0 0;font-size:{s['p']}px;line-height:1.35;font-weight:500;color:#EAF1FE;text-wrap:pretty}}

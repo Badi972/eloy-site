@@ -87,10 +87,10 @@
    "ordre": 1,
    "page": "/credits/rachat",
    "par": "claude",
+   "slug": "pret-personnel-ou-regroupement-de-credits",
    "statut": "publie",
    "titre": "Prêt personnel ou regroupement de crédits : que choisir pour financer un projet ?",
-   "id": "t-2026-12-10",
-   "slug": "pret-personnel-ou-regroupement-de-credits"
+   "id": "t-2026-12-10"
   },
   {
    "angle": "Ce qui change au départ à la retraite (fin de la mutuelle d'entreprise), postes à privilégier (hospitalisation, optique, dentaire, audition), comment comparer les besoins sans payer pour l'inutile.",
@@ -100,9 +100,10 @@
    "ordre": 2,
    "page": "/solutions/mutuelle-sante",
    "par": "claude",
-   "statut": "a_faire",
+   "statut": "programme",
    "titre": "Mutuelle santé à la retraite : bien choisir ses garanties",
-   "id": "t-2026-12-17"
+   "id": "t-2026-12-17",
+   "slug": "mutuelle-sante-retraite"
   },
   {
    "angle": "Obligation d'assurance du locataire, garanties minimales et utiles, attestation à fournir, cas des colocations et des meublés.",

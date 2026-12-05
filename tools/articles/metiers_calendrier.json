@@ -43,12 +43,12 @@
     },
     {
       "ordre": 5,
-      "date": null,
+      "date": "2026-12-11",
       "metier": "couvreur",
       "mot_cle": "assurance décennale couvreur",
       "titre_indicatif": "Assurance décennale couvreur : toitures en tôle, cyclones et étanchéité",
       "page_cible": "/solutions/rc-decennale",
-      "statut": "a_faire",
+      "statut": "programme",
       "slug": "assurance-decennale-couvreur"
     },
     {

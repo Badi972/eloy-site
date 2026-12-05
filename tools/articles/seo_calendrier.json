@@ -111,7 +111,8 @@
       "mot_cle": "mutuelle entreprise Martinique",
       "titre_indicatif": "Mutuelle d'entreprise en Martinique : obligations et mise en place",
       "page_cible": "/solutions/mutuelle-sante-collective",
-      "statut": "a_faire"
+      "statut": "programme",
+      "slug": "mutuelle-entreprise-martinique"
     },
     {
       "ordre": 13,
@@ -299,7 +300,7 @@
       "mot_cle": "garantie financière d'achèvement promoteur",
       "titre_indicatif": "Garantie financière d'achèvement : l'obtenir quand on est promoteur aux Antilles-Guyane",
       "page_cible": "/solutions/garantie-financiere-achevement",
-      "statut": "a_faire",
+      "statut": "programme",
       "source": "idee",
       "slug": "garantie-financiere-achevement-promoteur",
       "note": "Idée de Bradley du 20/11/2026 (nouvelles fiches construction et risques techniques). Pas de conditions d'acceptation fixes chez les garants : chaque dossier est étudié au cas par cas (Bradley, 21/11/2026). L'article explique ce que le garant regarde (expérience, fonds propres, ventes signées, financement) sans aucun seuil ni taux. Ne jamais citer d'assureur ni de partenaire ; aucun tarif, taux ni condition d'acceptation inventés."
