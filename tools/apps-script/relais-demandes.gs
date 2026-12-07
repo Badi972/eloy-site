@@ -14765,7 +14765,10 @@ function choixQuestionnaires_() {
     } else if (f.declencheurs && f.declencheurs.length) l.push(['Questionnaire en ligne', maj(f.court), f.declencheurs[0]]);
   }
   for (var j in PIECES) l.push(['Éléments à transmettre', maj(PIECES[j].court), PIECES[j].declencheurs[0]]);
-  return l;
+  /* un seul bloc par groupe (07/12/2026 : « Questionnaire en ligne » apparaissait deux fois, coupé par le maritime) */
+  var ordre = [];
+  l.forEach(function (c) { if (ordre.indexOf(c[0]) < 0) ordre.push(c[0]); });
+  return ordre.reduce(function (r, g) { return r.concat(l.filter(function (c) { return c[0] === g; })); }, []);
 }
 function boutonsAvis_(d, id, statut) {
   if (!emailValide_(d.email) || estRachat_(d.type) || !id) return '';
@@ -14848,7 +14851,7 @@ function avisDemande_(d, m, statut) {
     .filter(function (x) { return !/^Type de demande\s*:/i.test(x); });
   var nom = String(d.nom || '').trim() || '(nom non indiqué)';
   var suite = estRachat_(d.type) ? (statut === 'Lien envoyé' ? 'lien de l\'étude complète envoyé au client' : statut === 'Lien prévu' ? 'fiche découverte proposée sur le site ; lien envoyé au client 15 minutes après la demande, sauf si la fiche est déjà reçue' : statut) :
-    (ficheParDemande(d.type) || pjParDemande(d.type) || evtPdf_(d.type)) ? (statut === 'Lien envoyé' ? 'questionnaire envoyé au client' : statut === 'Lien prévu' ? 'questionnaire proposé sur le site ; lien envoyé au client 15 minutes après la demande, sauf si le questionnaire est déjà reçu' : statut) : 'à traiter';
+    (ficheParDemande(d.type) || pjParDemande(d.type) || evtPdf_(d.type)) ? (statut === 'Lien envoyé' ? (pjParDemande(d.type) && !ficheParDemande(d.type) ? 'mail des éléments à transmettre envoyé au client' : 'questionnaire envoyé au client') : statut === 'Lien prévu' ? 'questionnaire proposé sur le site ; lien envoyé au client 15 minutes après la demande, sauf si le questionnaire est déjà reçu' : statut) : 'à traiter';
   var F = 'font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#0B1220;line-height:1.55';
   var tel = String(d.tel || '').replace(/[^\d+]/g, '');
   var h = '<div style="' + F + '"><table style="border-collapse:collapse;' + F + '">' +
