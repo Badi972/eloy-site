@@ -15299,7 +15299,16 @@ function clientDuFil_(th) {
     if (estCabinet_(m.getFrom())) envoyes = envoyes.concat(adresses_(m.getTo()), adresses_(m.getCc()));
     else recus = recus.concat(adresses_(m.getFrom()));
   });
-  return envoyes.concat(recus).filter(function (a) { return emailValide_(a) && !estCabinet_(a) && !AVIS.EXCLUS.test(a); })[0] || '';
+  return envoyes.concat(recus).filter(function (a) { return emailValide_(a) && !estCabinet_(a) && !AVIS.EXCLUS.test(a) && !compagnieAvis_(a); })[0] || '';
+}
+/* Compagnies, grossistes, plateformes et partenaires : jamais de demande d'avis (Bradley, 06/12/2026).
+   Le 05/12, des avis étaient partis à Helvetia et à iChange (iAssure), et le 19/11 à Contralia, pour des fils rangés en AFN.
+   Même liste que le suivi des dossiers (script « Formulaire contrats Eloy », SUIVI_COMPAGNIES), plus les plateformes. */
+var AVIS_DOMAINES = /(^|[.-])(spvie|utwin|leaderinsurance|leader-souscription|albingia|kase|wekase|amdm|add-value|addvalue|horizon-assurances|coopergay|helvetia|ediifice|edifice|ocealiz|april|aprilcourtage|swisslife|othua|service-now|groupama|allianz|axa|generali|gfa|mma|euromaf|smabtp|hiscox|cnp|malakoff|harmonie|alptis|apivia|eurodommages|aviva|abeille|metlife|zurich|chubb|axeria|maxance|netvox|wakam|stello|premista|simply-miob|creditdom|sofidom|afrfinancement|synaaps|iassure|contralia|markel|cap100|cap100finance|kobalt|motards|yousign|docuseal|docusign|opensign|assurevo|coverbay|solocal|pagesjaunes)([.-]|$)/i;
+var AVIS_ADRESSES = ['gfacaraibeshs@gmail.com'];
+function compagnieAvis_(a) {
+  a = String(a || '').toLowerCase();
+  return AVIS_ADRESSES.indexOf(a) >= 0 || AVIS_DOMAINES.test(a.split('@')[1] || '');
 }
 function avisGoogle_() {
   var p = PropertiesService.getScriptProperties(), url = p.getProperty('AVIS_URL');
