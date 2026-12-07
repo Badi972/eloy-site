@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.pre/
+.astro/
+public/assets/
+public/llms.txt
+.verify/

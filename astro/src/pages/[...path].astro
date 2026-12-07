@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import { allPages } from '../lib/pages.js';
+
+export function getStaticPaths() {
+  return allPages().map(pg => ({
+    params: { path: pg.path === '/' ? undefined : pg.path.slice(1) },
+    props: { pg },
+  }));
+}
+const { pg } = Astro.props;
+---
+<Page pg={pg} canonicalPath={pg.path} />
