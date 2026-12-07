@@ -144,6 +144,9 @@ title = NEW_T; scripts = [x.replace(OLD_T, NEW_T) for x in scripts]
 # 21/11/2026 (Bradley) : les 3 métiers dans le titre Google, « courtier » reste dans la description et le H1 ; 62 caractères pour ne pas être coupé
 T3 = "Assurance, rachat de crédit, financement pro | Antilles-Guyane"
 title = T3; scripts = [x.replace(NEW_T, T3) for x in scripts]
+# 07/12/2026 (Bradley, après l'audit SEO) : retour de « courtier » et des territoires dans le titre (69 car., limite Bing 70)
+T4 = "Courtier assurance et rachat de crédit | Martinique Guadeloupe Guyane"
+title = T4; scripts = [x.replace(T3, T4) for x in scripts]
 runtime = open(os.path.join(ROOT, 'tools', 'runtime.js'), encoding='utf-8').read()
 # Questionnaires en ligne (07/11/2026) : ?questionnaire=habitation, voir tools/questionnaires.js
 _Q = open(os.path.join(ROOT, 'tools', 'questionnaires.js'), encoding='utf-8').read()
