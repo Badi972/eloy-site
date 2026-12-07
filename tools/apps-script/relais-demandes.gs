@@ -3,7 +3,7 @@
  * À installer dans le compte Google eloy.assurances@gmail.com (celui qui reçoit les demandes du site).
  *
  * Toutes les 5 minutes :
- *  1. lit les nouvelles demandes envoyées par le site (mails « New form submission on Webflow ») ;
+ *  1. lit les nouvelles demandes envoyées par le site (mails Webflow « New form submission… » ou « Nouvelle demande site Eloy – … ») ;
  *  2. pour un produit qui a un questionnaire en ligne, envoie au client un mail avec le lien du questionnaire ;
  *     (questionnaire maritime : lien pré-rempli avec le métier, PDF du métier) ; pour les listes de pièces, le mail des éléments à transmettre ;
  *  3. relance une fois le client après 48 h s'il n'a pas rempli le questionnaire (entre 8 h et 19 h) ;
@@ -21,7 +21,8 @@ var CFG = {
   FUSEAU: 'America/Martinique',
   BOITE: 'eloy.assurances@gmail.com',
   FEUILLE: 'Eloy – Demandes du site',
-  RECHERCHE: 'from:no-reply-forms@webflow.com subject:"New form submission" newer_than:3d'
+  /* Objet du mail Webflow : « New form submission… » (site Webflow) ou « Nouvelle demande site Eloy – … » (site Netlify, 07/12/2026) */
+  RECHERCHE: 'from:no-reply-forms@webflow.com subject:("New form submission" OR "Nouvelle demande site Eloy") newer_than:3d'
 };
 
 /* FICHES:début (généré par tools/apps-script/fiches.py depuis tools/questionnaires.json, ne pas modifier à la main) */
