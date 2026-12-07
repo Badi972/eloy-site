@@ -187,7 +187,8 @@
       "o": [
        "Moi-même",
        "Une société (SCI, SARL…)",
-       "Une autre personne"
+       "Une autre personne",
+       "Une indivision (héritiers)"
       ],
       "req": 1
      },
@@ -224,6 +225,45 @@
        "Une autre personne"
       ],
       "s": "Personne au nom de qui est le contrat"
+     },
+     {
+      "k": "indiv_defunt",
+      "l": "Nom et prénom de la personne décédée",
+      "req": 1,
+      "show": [
+       "au_nom",
+       "Une indivision (héritiers)"
+      ],
+      "s": "Succession de",
+      "h": "Le contrat est établi au nom de sa succession, représentée par vous."
+     },
+     {
+      "k": "indiv_heritiers",
+      "l": "Noms et prénoms des héritiers",
+      "type": "textarea",
+      "req": 1,
+      "show": [
+       "au_nom",
+       "Une indivision (héritiers)"
+      ],
+      "s": "Héritiers",
+      "h": "Un nom par ligne, vous compris."
+     },
+     {
+      "k": "indiv_succession",
+      "l": "Où en est la succession chez le notaire ?",
+      "type": "radio",
+      "req": 1,
+      "o": [
+       "Réglée",
+       "En cours",
+       "Pas encore commencée"
+      ],
+      "show": [
+       "au_nom",
+       "Une indivision (héritiers)"
+      ],
+      "s": "Succession chez le notaire"
      },
      {
       "k": "autres_assures",
