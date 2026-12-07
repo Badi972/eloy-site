@@ -4,7 +4,8 @@
 import { DOMAIN, INDEX } from '../lib/pages.js';
 const { pg, canonicalPath, noindex = false } = Astro.props;
 const canonical = DOMAIN + (canonicalPath === '/' ? '/' : canonicalPath);
-const robots = INDEX && !noindex ? 'index, follow' : 'noindex, nofollow';
+// Sur le vrai domaine : la consigne de la page (le script du site met « noindex, follow » sur l'espace client)
+const robots = INDEX && !noindex ? (pg.robots || 'index, follow') : 'noindex, nofollow';
 const og = DOMAIN + '/assets/img/og-eloy.jpg';
 const lds = pg.lds.map(x => ({ id: x.id, text: x.text.replace(/<\/script/gi, '<\\/script') }));
 ---

@@ -97,6 +97,7 @@ async function render(page, p) {
       tok: window.__ELOY.tok,
       title: document.title,
       desc: md ? md.getAttribute('content') : '',
+      robots: (document.querySelector('meta[name="robots"]') || { content: '' }).content || '',
       lds: lds.map(x => ({ id: x.id, text: abs(x.text) })),
       htmlClass: document.documentElement.className,
       bodyAttrs: [...document.body.attributes].map(a => [a.name, abs(a.value)]),
