@@ -1,0 +1,100 @@
+{
+ "_info": "FAQ ajoutées aux guides (lot 3, 08/12/2026). Réponses reprises uniquement du texte de chaque guide, sans seuil d'acceptation chiffré des assureurs. Appliquées par tools/ajouter_faq_guides.py.",
+ "rachat-credit-refuse": [
+  ["Pourquoi mon rachat de crédits a-t-il été refusé ?", "Les causes les plus fréquentes : un endettement trop élevé ou un reste à vivre insuffisant après le regroupement, des revenus non retenus, des incidents bancaires, une inscription au FICP ou au FCC, l'âge en fin de prêt, une situation en cours (divorce, indivision) ou un dossier incomplet."],
+  ["Un refus d'une banque est-il définitif ?", "Non. Chaque banque spécialisée a ses propres règles : un dossier refusé par l'une peut être accepté par une autre, sans rien changer. L'intérêt est de présenter le dossier à la banque dont les critères correspondent à votre profil."],
+  ["Comment améliorer mon dossier après un refus ?", "Assainissez vos comptes et présentez trois mois de relevés sans incident, empruntez à deux avec un co-emprunteur aux revenus stables, apportez une garantie sur votre bien, ajustez le projet (moins de trésorerie, autre durée) et complétez les justificatifs manquants."],
+  ["Quand puis-je représenter mon dossier ?", "En général pas avant trois à six mois auprès de la même banque. Un crédit qui se termine, une titularisation, une embauche en CDI, un divorce prononcé ou trois mois de comptes sans rejet changent souvent la réponse."],
+  ["Que faire si le rachat de crédits reste impossible ?", "Négocier avec vos prêteurs, demander un échéancier pour vos dettes d'impôts ou de cotisations, vous faire accompagner par un Point conseil budget, ou déposer un dossier auprès de la commission de surendettement, dont l'IEDOM assure le secrétariat aux Antilles-Guyane. Ces démarches sont gratuites."]
+ ],
+ "rc-pro-obligatoire": [
+  ["La RC Pro est-elle obligatoire ?", "Pour de nombreuses professions réglementées, oui : professionnels de santé libéraux, avocats, notaires, experts-comptables, agents immobiliers, syndics, diagnostiqueurs, courtiers en assurance et en crédit, architectes, géomètres-experts, agences de voyages. Pour les autres métiers, elle reste vivement conseillée."],
+  ["Que couvre la RC Pro ?", "Les dommages que vous, vos salariés ou vos sous-traitants causez à des tiers dans votre activité : dommages corporels, dommages matériels et dommages immatériels, comme une perte financière de votre client après une erreur, un oubli, un retard ou un mauvais conseil. Elle prend aussi en charge votre défense."],
+  ["Qu'est-ce que la RC Pro ne couvre pas ?", "Les dommages causés volontairement, les amendes, les dommages à vos propres locaux, matériel ou marchandises, les désordres relevant de la décennale et les activités non déclarées à l'assureur."],
+  ["Pourquoi souscrire une RC Pro si elle n'est pas obligatoire ?", "Parce que de nombreux clients, donneurs d'ordre et marchés publics la demandent avant de signer, qu'un seul sinistre peut dépasser votre chiffre d'affaires, et qu'elle prend en charge votre défense même face à une réclamation injustifiée."],
+  ["Quels documents pour un devis de RC Pro ?", "En général votre Kbis ou votre avis de situation, votre contrat actuel si vous en avez un, et votre relevé de sinistralité. Le tarif dépend de votre activité, de votre chiffre d'affaires, de vos sinistres et des montants de garantie choisis."]
+ ],
+ "transporteur-limites-reserves": [
+  ["Le transporteur est-il toujours responsable des marchandises ?", "Il est présumé responsable des pertes, avaries et retards entre la prise en charge et la livraison. Pour s'en dégager, il doit prouver une cause d'exonération : force majeure, vice propre de la marchandise, faute de l'expéditeur ou du destinataire, emballage insuffisant."],
+  ["L'indemnité du transporteur est-elle plafonnée ?", "Oui, selon le mode de transport : au kilo et par colis en transport routier, par colis ou au kilo en transport maritime, et en général au prix du transport en cas de retard. Ces plafonds sont souvent bien inférieurs à la valeur réelle de la marchandise."],
+  ["Quand les plafonds ne s'appliquent-ils plus ?", "En cas de déclaration de valeur par l'expéditeur, contre un supplément de prix, et en cas de faute intentionnelle ou inexcusable du transporteur. Signalez à votre assureur les déclarations de valeur que vous acceptez."],
+  ["Quels délais pour contester une livraison ?", "En transport routier national, 3 jours hors jours fériés pour confirmer la protestation par lettre recommandée ; en transport maritime, 3 jours pour les dommages non apparents. L'action contre le transporteur se prescrit en général par un an."]
+ ],
+ "decennale-bureau-etudes": [
+  ["Un bureau d'études techniques doit-il avoir une décennale ?", "Oui s'il est missionné directement par le maître d'ouvrage : il est alors constructeur au sens de la loi. En sous-traitance d'un architecte ou d'une entreprise, l'obligation légale ne s'applique pas envers le maître d'ouvrage, mais une assurance adaptée reste indispensable."],
+  ["Quelles missions faut-il déclarer à l'assureur ?", "Toutes : structure, béton armé, charpente, fluides, études thermiques et énergétiques, voirie et réseaux divers, études de sol si vous les réalisez, suivi d'exécution et visa des plans, avec le montant d'honoraires correspondant."],
+  ["Quelles règles propres aux départements d'outre-mer ?", "Les règles parasismiques, en particulier en Martinique et en Guadeloupe, la résistance aux vents cycloniques, la réglementation thermique, acoustique et aération propre aux DOM, et les contraintes de corrosion et d'humidité."],
+  ["Comment limiter les risques ?", "Formalisez chaque mission par écrit avec ses limites, conservez vos notes de calcul et vos hypothèses, vérifiez la couverture des missions en cotraitance et informez votre assureur des opérations importantes ou des techniques non courantes."]
+ ],
+ "prevoyance-pharmacien": [
+  ["Combien touche un pharmacien titulaire en arrêt de travail ?", "Rien pendant les 3 jours de carence, puis la CPAM verse environ la moitié de vos revenus journaliers jusqu'au 90e jour. Au-delà, plus rien : la CAVP ne verse aucune indemnité journalière."],
+  ["Qui paie le remplaçant pendant mon arrêt ?", "Vous. Une officine ne peut pas ouvrir sans pharmacien : vous devez être remplacé par un pharmacien diplômé, inscrit à l'Ordre, et son salaire s'ajoute à vos charges. Les indemnités journalières de votre prévoyance servent à le financer."],
+  ["Comment calibrer ma prévoyance ?", "Calez vos indemnités journalières sur le coût réel d'un remplaçant, charges comprises, en plus de vos besoins personnels. Choisissez une franchise courte et une durée d'indemnisation longue, puisque la CAVP ne prend jamais le relais."],
+  ["Les adjoints d'officine dépendent-ils de la CAVP ?", "Non. La CAVP concerne les pharmaciens libéraux : titulaires d'officine, associés exploitants et biologistes en laboratoire. Les pharmaciens salariés relèvent du régime général."],
+  ["Le capital décès de la CAVP suffit-il ?", "Rarement. Il ne suffit pas à rembourser le prêt de l'officine : pensez aussi à l'assurance de ce prêt et à un capital ou des rentes pour vos proches à la hauteur de vos revenus."]
+ ],
+ "marchandise-abimee-livraison": [
+  ["Que faire si la marchandise est abîmée à la livraison ?", "Vérifiez le nombre de colis et leur état avant de signer, contrôlez le scellé du conteneur, notez des réserves précises et datées sur le bon de livraison, faites-les contresigner par le chauffeur et photographiez les dommages."],
+  ["« Sous réserve de déballage » suffit-il ?", "Non. Ces mentions vagues n'ont en principe aucune valeur : décrivez précisément ce que vous constatez (colis manquants, nature et emplacement des dommages)."],
+  ["Quels délais pour confirmer une réclamation ?", "En transport routier national, 3 jours hors jours fériés par lettre recommandée ; en transport maritime, 3 jours pour les dommages non apparents ; en transport international par route, 7 jours pour les dommages non apparents."],
+  ["Puis-je jeter ou revendre la marchandise abîmée ?", "Non, pas avant l'expertise ni sans l'accord de l'assureur. Gardez les emballages et les marchandises, et prévenez immédiatement votre assureur, qui peut mandater un expert."],
+  ["Quels documents rassembler ?", "La facture commerciale et la liste de colisage, le document de transport, le bon de livraison avec les réserves, les photos et le rapport d'expertise, et la lettre de réclamation au transporteur."]
+ ],
+ "rcpro-agent-immobilier": [
+  ["La RC Pro est-elle obligatoire pour un agent immobilier ?", "Oui. La carte professionnelle, délivrée par la chambre de commerce et d'industrie, n'est accordée et renouvelée qu'avec une attestation de RC Pro. Les agents commerciaux qui travaillent pour une agence doivent aussi être assurés."],
+  ["Quelles erreurs sont le plus souvent reprochées ?", "En transaction : mandat irrégulier, information incomplète, surface erronée, clause mal rédigée. En gestion locative : locataire insolvable faute de vérifications, dépôt de garantie mal géré, révision de loyer oubliée. En syndic : assemblée générale irrégulière, travaux urgents non engagés, assurance de l'immeuble non renouvelée."],
+  ["La garantie financière est-elle aussi obligatoire ?", "Oui, dès que vous détenez des fonds pour le compte de vos clients."],
+  ["Quelles garanties ajouter à la RC Pro ?", "La protection juridique pour vos litiges, la cyber-assurance car vous détenez des données personnelles et financières sensibles, et la RC des mandataires sociaux si vous dirigez une société."]
+ ],
+ "decennale-resiliee-refusee": [
+  ["Pourquoi une décennale est-elle résiliée ou refusée ?", "Des sinistres trop nombreux ou trop coûteux, des cotisations impayées, des activités hors contrat ou une fausse déclaration, une part de sous-traitance trop importante, ou une entreprise ancienne jamais assurée ou dont l'assurance s'est interrompue trop longtemps."],
+  ["Comment se réassurer après une résiliation ?", "Présentez un dossier complet et transparent (motif de la résiliation, sinistralité, mesures prises), tournez-vous vers des assureurs qui acceptent les profils résiliés, recentrez-vous sur vos métiers principaux et régularisez vos dettes de cotisations."],
+  ["Qu'est-ce que le Bureau central de tarification ?", "Un recours prévu par la loi : il peut obliger un assureur à vous couvrir pour les garanties obligatoires, à un tarif qu'il fixe. Il faut d'abord avoir essuyé le refus ou le silence de 45 jours d'un assureur qui pratique ce risque, puis le saisir dans les 15 jours."],
+  ["Puis-je continuer à travailler en attendant ?", "Non. Travailler sans décennale expose à des sanctions pénales et vous rend personnellement responsable de tous les dommages. Mieux vaut suspendre temporairement certains chantiers."]
+ ],
+ "homme-cle-difference-prevoyance-associes": [
+  ["Quelle différence entre assurance homme clé et prévoyance du dirigeant ?", "L'homme clé protège l'entreprise : le capital va à la société. La prévoyance remplace les revenus du dirigeant et protège ses proches : le capital va à la famille. Un dirigeant qui porte son entreprise a souvent besoin des deux."],
+  ["À quoi sert l'assurance croisée entre associés ?", "Chaque associé s'assure au profit des autres. Au décès de l'un d'eux, les survivants reçoivent un capital pour racheter ses parts aux héritiers : l'entreprise garde son équilibre et la famille est payée rapidement."],
+  ["L'assurance emprunteur ne suffit-elle pas ?", "Non. Elle rembourse le prêt à la banque, mais ne compense ni la perte d'activité de l'entreprise, ni les besoins de la famille. L'homme clé peut la compléter."],
+  ["Comment éviter les doublons et les trous de garantie ?", "Faites le point une fois pour toutes : qui serait touché, et pour combien, si vous ou votre associé disparaissiez demain ? Nous construisons avec vous un ensemble cohérent."]
+ ],
+ "rachat-credit-revenus": [
+  ["Quels revenus sont pris en compte pour un rachat de crédits ?", "Les revenus réguliers, durables et justifiés : salaires, traitements, revenus d'indépendant, retraites, loyers déclarés et certains revenus sociaux. Un revenu qui manque à l'une de ces conditions est écarté ou pris en compte avec une décote."],
+  ["Les primes et les heures supplémentaires sont-elles retenues ?", "Le 13e mois et les primes fixes, oui, s'ils figurent au contrat ou reviennent chaque année. Les heures supplémentaires, si elles sont prévues au contrat ou régulières. Les commissions et le variable, avec un recul suffisant sur vos avis d'imposition."],
+  ["Les loyers que je perçois comptent-ils ?", "Oui s'ils sont déclarés et visibles sur vos comptes, en général avec une décote pour la location nue. La location saisonnière n'est acceptée que par certaines banques, avec plusieurs années de recul."],
+  ["Les allocations et les pensions sont-elles retenues ?", "Cela varie d'une banque à l'autre : les allocations familiales le sont en général jusqu'à un certain âge de l'enfant, la pension alimentaire si elle est fixée par jugement et déclarée. Les aides au logement et les allocations chômage le sont rarement."],
+  ["Qu'est-ce qui n'est presque jamais retenu ?", "Les indemnités d'arrêt maladie en cours, les revenus non déclarés ou en espèces, les aides ponctuelles de la famille et les gains de jeux."]
+ ],
+ "rachat-credit-incidents": [
+  ["Peut-on faire un rachat de crédits avec un découvert ?", "Oui. Un découvert régulier et des commissions d'intervention ne ferment pas la porte. Le découvert peut même être intégré au regroupement, et votre compte repart à zéro."],
+  ["Les rejets de prélèvement bloquent-ils le dossier ?", "Ils sont très surveillés, mais les banques ne les traitent pas toutes de la même façon : certaines n'en acceptent aucun, d'autres en tolèrent ou ne comptent pas ceux qui sont régularisés. Un rejet sur le loyer ou le prêt immobilier pèse plus lourd."],
+  ["Que faire en cas de mensualité de crédit impayée ?", "Agir vite. Après deux mensualités consécutives impayées, la banque peut vous inscrire au FICP, ce qui rend en pratique tout rachat impossible. Tant que vous n'êtes pas fiché et que le crédit n'est pas au contentieux, une solution reste souvent possible."],
+  ["Dans quels cas le rachat de crédits est-il impossible ?", "Avec une inscription au FICP ou au FCC, un dossier de surendettement en cours, un crédit au contentieux chez la plupart des banques, ou une saisie sur salaire en cours. La commission de surendettement, dont l'IEDOM assure le secrétariat, peut alors vous accompagner gratuitement."],
+  ["Comment préparer un dossier qui passe ?", "Agissez dès les premiers rejets, régularisez en priorité le loyer et les mensualités de crédit, évitez tout nouveau crédit renouvelable pendant les trois mois étudiés et fournissez les relevés de tous vos comptes."]
+ ],
+ "rcpro-transporteur": [
+  ["L'assurance de mon camion couvre-t-elle les marchandises transportées ?", "Non. Elle couvre les dommages causés aux tiers lors d'un accident de la circulation. Les marchandises qui vous sont confiées relèvent de la responsabilité civile du transporteur, une assurance spécifique."],
+  ["Que couvre la RC du transporteur ?", "La perte, le vol, l'avarie et, selon le contrat, le retard des marchandises qui vous sont confiées, avec des limites adaptées aux marchandises que vous transportez."],
+  ["Un logisticien est-il responsable des marchandises stockées ?", "Oui, comme dépositaire. Votre contrat doit couvrir les marchandises confiées pendant leur séjour dans vos locaux (incendie, dégât des eaux, vol, cyclone), pas seulement pendant le transport."],
+  ["Quels risques propres aux îles ?", "Les ruptures de charge entre le port, l'entrepôt et le client, les marchandises sensibles à la chaleur ou à l'humidité, les livraisons entre îles ou vers l'Hexagone qui relèvent d'autres régimes, et la saison cyclonique."]
+ ],
+ "rachat-credit-fonctionnaire": [
+  ["Les fonctionnaires peuvent-ils faire un rachat de crédits plus facilement ?", "Ils ont un profil que les banques apprécient : un emploi stable et des revenus réguliers, dans les trois fonctions publiques. Les contractuels en CDI sont étudiés comme des salariés en CDI."],
+  ["La majoration de traitement outre-mer est-elle prise en compte ?", "Oui, dès qu'elle figure sur vos bulletins de salaire. Mais elle n'entre pas dans le calcul de la pension : si le prêt dépasse votre départ à la retraite, la banque regarde aussi vos revenus futurs, plus bas."],
+  ["Quelles pièces fournir en tant que fonctionnaire ?", "Vos 3 derniers bulletins de salaire et celui de décembre, vos 2 derniers avis d'imposition, les relevés de tous vos comptes, les tableaux d'amortissement de vos prêts, et vos pièces d'identité, de domicile et RIB. À partir de 59 ans, un relevé de carrière peut être demandé."],
+  ["De quel délai de réflexion je dispose après l'offre ?", "14 jours de rétractation pour un regroupement de crédits à la consommation, ou 10 jours de réflexion si la part immobilière est majoritaire."],
+  ["Quelles erreurs éviter ?", "Allonger la durée sans regarder le coût total, oublier la baisse de revenus à la retraite, laisser des rejets de prélèvement avant la demande, et verser de l'argent avant l'obtention du prêt : c'est interdit."]
+ ],
+ "rcms-liquidation-insuffisance-actif": [
+  ["Le dirigeant peut-il payer les dettes de sa société en liquidation ?", "Oui. Si le tribunal retient une faute de gestion ayant contribué à l'insuffisance d'actif, il peut condamner le dirigeant à en supporter tout ou partie sur ses biens personnels. Depuis 2016, une simple négligence ne suffit pas."],
+  ["Quelles fautes sont le plus souvent reprochées ?", "La déclaration tardive de la cessation des paiements (au-delà de 45 jours), la poursuite d'une activité déficitaire, une comptabilité absente ou irrégulière, des prélèvements excessifs et le non-paiement prolongé des dettes fiscales et sociales."],
+  ["Que couvre la RC des mandataires sociaux ?", "Vos frais de défense face au liquidateur dès la réclamation et, selon les contrats, la condamnation au comblement de passif, hors fautes intentionnelles. La faillite personnelle, l'interdiction de gérer et les sanctions pénales ne sont pas assurables."],
+  ["Quand souscrire la RCMS ?", "Quand tout va bien : un assureur ne couvre pas une situation déjà compromise. Pensez aussi à la garantie subséquente, qui vous couvre après la fin de votre mandat."]
+ ],
+ "girardin-secteurs": [
+  ["Quel matériel du BTP peut être financé en Girardin ?", "Engins de chantier, camions bennes, porte-engins, bétonnières, matériel de levage, coffrages, échafaudages et centrales à béton, utilisés sur des chantiers de votre territoire pendant toute la durée d'exploitation."],
+  ["Les navires de pêche sont-ils éligibles au Girardin ?", "Pas en Martinique, en Guadeloupe ni en Guyane : parmi les départements d'outre-mer, seule La Réunion y a droit. Ils restent finançables en crédit-bail."],
+  ["Les panneaux photovoltaïques sont-ils éligibles ?", "En principe non, sauf cas très particuliers. Chaque projet énergétique doit être vérifié."],
+  ["Un restaurant peut-il financer sa cuisine en Girardin ?", "La restauration seule est en principe exclue, sauf pour les maîtres-restaurateurs et le restaurant d'un hôtel classé. En dehors de ces cas, le crédit-bail reste ouvert."]
+ ]
+}
