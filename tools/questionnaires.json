@@ -250,6 +250,22 @@
       "h": "Un nom par ligne, vous compris."
      },
      {
+      "k": "indiv_qualite",
+      "l": "Vous agissez pour l'indivision en tant que",
+      "type": "radio",
+      "req": 1,
+      "o": [
+       "Héritier",
+       "Porte-fort (déclaration signée)",
+       "Mandataire (procuration des autres héritiers)"
+      ],
+      "show": [
+       "au_nom",
+       "Une indivision (héritiers)"
+      ],
+      "s": "Agit pour l'indivision en tant que"
+     },
+     {
       "k": "indiv_succession",
       "l": "Où en est la succession chez le notaire ?",
       "type": "radio",
@@ -264,6 +280,70 @@
        "Une indivision (héritiers)"
       ],
       "s": "Succession chez le notaire"
+     },
+     {
+      "k": "indiv_acte",
+      "l": "Avez-vous un acte de notoriété ou un certificat d'hérédité ?",
+      "type": "radio",
+      "req": 1,
+      "o": [
+       "Oui",
+       "Non",
+       "En cours chez le notaire"
+      ],
+      "show": [
+       "au_nom",
+       "Une indivision (héritiers)"
+      ],
+      "s": "Acte de notoriété ou certificat d'hérédité"
+     },
+     {
+      "k": "indiv_occupant",
+      "l": "Qui occupe le bien ?",
+      "type": "radio",
+      "req": 1,
+      "o": [
+       "Personne",
+       "Un héritier, gratuitement",
+       "Un locataire"
+      ],
+      "show": [
+       "au_nom",
+       "Une indivision (héritiers)"
+      ],
+      "s": "Occupant du bien"
+     },
+     {
+      "k": "indiv_occupant_nomme",
+      "l": "L'héritier qui occupe le bien doit-il être nommé au contrat ?",
+      "type": "radio",
+      "req": 1,
+      "o": [
+       "Oui",
+       "Non"
+      ],
+      "show": [
+       "indiv_occupant",
+       [
+        "Un héritier, gratuitement"
+       ]
+      ],
+      "s": "Occupant nommé au contrat"
+     },
+     {
+      "k": "indiv_mobilier",
+      "l": "Voulez-vous assurer le mobilier qui appartient à la succession ?",
+      "type": "radio",
+      "req": 1,
+      "o": [
+       "Oui",
+       "Non"
+      ],
+      "show": [
+       "au_nom",
+       "Une indivision (héritiers)"
+      ],
+      "s": "Mobilier de la succession à assurer"
      },
      {
       "k": "autres_assures",
@@ -1294,14 +1374,15 @@
       "w": 2,
       "h": "Meubles, électroménager, vêtements, matériel…",
       "show": [
-       "qualite|pno_meuble",
+       "qualite|pno_meuble|indiv_mobilier",
        [
         "Propriétaire ou copropriétaire occupant",
         "Locataire",
         "Locataire pour le compte du propriétaire",
         "Colocataire",
         "Usufruitier",
-        "Oui, meublé"
+        "Oui, meublé",
+        "Oui"
        ]
       ]
      },
