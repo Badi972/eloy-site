@@ -29,7 +29,16 @@ for (const [src, dst] of red) if (!pages.has(dst) && dst !== '/') throw new Erro
 fs.writeFileSync(path.join(OUT, '_redirects'), [...red].map(([s, d]) => `${s} ${d} 301`).join('\n') + '\n');
 
 // 2. sitemap.xml (toutes les pages, sauf la page d'erreur)
-const urls = [...pages].filter(p => p !== '/espace-client').sort().map(p => `  <url><loc>${DOMAIN}${p === '/' ? '/' : p}</loc></url>`);
+//    sans les doublons (src/lib/doublons.json) ; date de mise à jour (lastmod) pour les articles publiés (tools/articles)
+const DOUBLONS = JSON.parse(fs.readFileSync(path.join(ASTRO, 'src', 'lib', 'doublons.json'), 'utf8'));
+const lastmod = {};
+for (const f of fs.readdirSync(path.join(ROOT, 'tools', 'articles'))) {
+  if (!/^\d{4}-\d{2}-\d{2}-.+\.json$/.test(f)) continue;
+  const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'articles', f), 'utf8'));
+  if (a.statut === 'publie' && a.slug) lastmod['/guides/' + a.slug] = a.maj || a.date;
+}
+const urls = [...pages].filter(p => p !== '/espace-client' && !DOUBLONS[p]).sort()
+  .map(p => `  <url><loc>${DOMAIN}${p === '/' ? '/' : p}</loc>${pages.has(p) && lastmod[p] && fs.existsSync(path.join(PRE, encodeURIComponent(p) + '.json')) ? `<lastmod>${lastmod[p]}</lastmod>` : ''}</url>`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
 // 3. robots.txt : le vrai site s'ouvre à tous ; l'adresse de test Netlify reste hors des moteurs
@@ -52,4 +61,4 @@ const INDEXNOW = JSON.parse(fs.readFileSync(path.join(HERE, 'indexnow.json'), 'u
 fs.writeFileSync(path.join(OUT, `${INDEXNOW}.txt`), INDEXNOW);
 
 const html = fs.readdirSync(OUT, { recursive: true }).filter(f => String(f).endsWith('.html'));
-console.log(`postbuild : ${html.length} fichiers HTML, ${red.size} redirections, ${pages.size} adresses dans le sitemap, ${PROD ? 'INDEXATION OUVERTE' : 'noindex (adresse de test)'}`);
+console.log(`postbuild : ${html.length} fichiers HTML, ${red.size} redirections, ${urls.length} adresses dans le sitemap, ${PROD ? 'INDEXATION OUVERTE' : 'noindex (adresse de test)'}`);

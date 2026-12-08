@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import { allPages } from '../lib/pages.js';
+import DOUBLONS from '../lib/doublons.json';
 
 export function getStaticPaths() {
   return allPages().map(pg => ({
@@ -10,4 +11,4 @@ export function getStaticPaths() {
 }
 const { pg } = Astro.props;
 ---
-<Page pg={pg} canonicalPath={pg.path} />
+<Page pg={pg} canonicalPath={DOUBLONS[pg.path] || pg.path} />
