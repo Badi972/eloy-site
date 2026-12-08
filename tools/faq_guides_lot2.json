@@ -1,0 +1,104 @@
+{
+ "_info": "FAQ ajoutées aux guides (lot 2, 08/12/2026). Réponses reprises uniquement du texte de chaque guide, sans seuil d'acceptation chiffré. Appliquées par tools/ajouter_faq_guides.py.",
+ "courtier-rachat-credit": [
+  ["Que fait un courtier en rachat de crédits ?", "Il analyse votre situation complète, vous dit franchement si l'opération est intéressante, vous aide à réunir les bonnes pièces, choisit les banques spécialisées adaptées à votre profil, défend votre dossier et vous explique l'offre avant que vous ne signiez."],
+  ["Comment vérifier qu'un intermédiaire en crédit est sérieux ?", "Vérifiez d'abord son immatriculation sur orias.fr. Regardez aussi son expérience du rachat de crédits, les avis de ses clients, la clarté de sa rémunération annoncée par écrit et sa disponibilité."],
+  ["Faut-il payer un intermédiaire avant d'obtenir le prêt ?", "Non. Aucune somme ne peut vous être demandée avant le versement effectif des fonds (article L.519-6 du Code monétaire et financier). Une demande d'argent avant l'obtention du prêt est un signe classique d'arnaque."],
+  ["Comment est rémunéré un intermédiaire en crédit ?", "Par des frais d'intermédiation payés par le client, par une commission versée par la banque, ou les deux. Ces conditions vous sont communiquées par écrit avant tout engagement. Chez Eloy, l'étude est gratuite et les éventuels frais sont annoncés dès l'étude."],
+  ["Le rachat de crédits avec Eloy se fait-il à distance ?", "Oui, entièrement : simulation, étude, envoi des pièces depuis votre espace client, offre expliquée par votre conseiller et signature électronique. Vous restez libre de refuser l'offre, sans aucun frais."]
+ ],
+ "prevoyance-orthophoniste-podologue": [
+  ["Qui dépend de la CARPIMKO ?", "Les infirmiers, les masseurs-kinésithérapeutes, les pédicures-podologues, les orthophonistes et les orthoptistes qui exercent en libéral, remplaçants compris."],
+  ["Combien touche un orthophoniste ou un podologue en arrêt de travail ?", "Rien pendant les 3 jours de carence, puis la CPAM verse environ la moitié de vos revenus journaliers jusqu'au 90e jour. À partir du 91e jour, la CARPIMKO verse un forfait identique pour tous les affiliés, quels que soient leurs revenus, pendant 3 ans au maximum."],
+  ["Pourquoi une rente d'invalidité adaptée au métier ?", "Parce que vous pouvez ne plus pouvoir exercer sans être invalide au sens d'un barème général : la voix pour un orthophoniste, la vue pour un orthoptiste, les mains et le dos pour un podologue. Préférez un contrat qui apprécie l'invalidité au regard de votre métier."],
+  ["Contrat forfaitaire ou indemnitaire : lequel choisir ?", "Le forfaitaire verse le montant choisi, quoi qu'il arrive, et s'ajoute aux prestations obligatoires : il convient quand les revenus varient. L'indemnitaire verse votre perte réelle, prestations déduites : il peut suffire si vos revenus sont stables."],
+  ["Mes cotisations de prévoyance sont-elles déductibles ?", "Oui, si vous êtes imposé au régime de la déclaration contrôlée : vos cotisations de prévoyance Madelin sont déductibles dans la limite d'un plafond. En contrepartie, les indemnités perçues sont imposables."]
+ ],
+ "vehicule-pro-credit-bail-loa-lld": [
+  ["Quelle différence entre crédit-bail, LOA et LLD pour un véhicule professionnel ?", "Pour une entreprise, la LOA est en pratique un crédit-bail : vous louez le véhicule puis vous pouvez l'acheter pour sa valeur résiduelle. La LLD est une location sans option d'achat : vous rendez le véhicule en fin de contrat."],
+  ["Quelle formule choisir ?", "Le crédit-bail ou la LOA si vous gardez vos véhicules longtemps ou si vous roulez beaucoup, sans limite de kilométrage. La LLD si vous changez de véhicule tous les 3 ou 4 ans et voulez un budget tout compris avec l'entretien."],
+  ["La TVA des loyers est-elle récupérable ?", "Pour un véhicule utilitaire, la TVA sur les loyers est en principe récupérable et les loyers sont déductibles. Pour une voiture particulière, la TVA n'est en général pas récupérable, et une partie des loyers peut ne pas être déductible selon les émissions de CO2."],
+  ["Peut-on financer un véhicule avec le Girardin industriel ?", "Oui si votre activité est éligible, en combinant crédit-bail et Girardin. Les voitures particulières ne sont éligibles que si elles sont indispensables à l'activité, comme pour un taxi ou un loueur."],
+  ["Faut-il assurer le véhicule pendant tout le contrat ?", "Oui, c'est exigé par le financeur, pour toute la durée du contrat."]
+ ],
+ "rachat-credit-cout": [
+  ["Comment connaître le vrai coût d'un rachat de crédits ?", "Regardez deux indicateurs qui figurent obligatoirement dans l'offre : le TAEG, qui intègre les intérêts et tous les frais obligatoires, et le coût total du crédit sur toute la durée. Une mensualité plus basse sur une durée plus longue peut coûter plus cher au final."],
+  ["Quels frais s'ajoutent au taux ?", "Les frais de dossier de la banque, d'éventuels frais d'intermédiation, les indemnités de remboursement anticipé de vos anciens crédits, les frais de notaire en cas de garantie hypothécaire et l'assurance du nouveau prêt lorsqu'elle est exigée. Ils sont en général intégrés au nouveau prêt."],
+  ["Les indemnités de remboursement anticipé sont-elles plafonnées ?", "Oui, par la loi : pour un prêt immobilier, 6 mois d'intérêts au plus, dans la limite de 3 % du capital restant dû ; pour un crédit à la consommation, 1 % ou 0,5 % selon la durée restante, voire aucune indemnité sous certaines conditions ; aucune pour un crédit renouvelable."],
+  ["Dois-je payer quelque chose avant d'avoir reçu les fonds ?", "Non. Aucune somme ne peut vous être demandée avant le versement effectif des fonds : une étude ou une demande qui n'aboutit pas ne vous coûte rien."],
+  ["Comment limiter le coût de mon rachat de crédits ?", "Choisissez la mensualité qui rend votre budget confortable plutôt que la plus basse possible, limitez la trésorerie demandée et comparez le coût total de deux ou trois durées. Vous pourrez rembourser par anticipation plus tard si vos revenus augmentent."]
+ ],
+ "dommages-ouvrage-renovation-existants": [
+  ["Une extension ou une surélévation impose-t-elle une dommages-ouvrage ?", "Oui. Extension, surélévation, véranda maçonnée et reprise de structure, de charpente ou de fondations l'imposent. Le critère : les travaux relèvent-ils de la garantie décennale des entreprises ?"],
+  ["La dommages-ouvrage couvre-t-elle la partie ancienne de ma maison ?", "Seulement les parties anciennes totalement incorporées dans l'ouvrage neuf et devenues techniquement indivisibles, comme un mur ancien qui porte la surélévation. Le reste (façade, toiture conservée, pièces voisines) n'est pas couvert par la garantie obligatoire."],
+  ["Qu'est-ce que la garantie des dommages aux existants ?", "Une garantie complémentaire qui couvre les dommages subis par la partie ancienne du bâtiment lorsqu'ils sont causés par les nouveaux travaux : fissures dues à l'extension ou à la surélévation, infiltrations au raccord des toitures. Elle ne couvre pas l'usure ni les désordres antérieurs."],
+  ["Une climatisation ou des panneaux solaires ajoutés relèvent-ils de la décennale ?", "En principe non depuis l'arrêt de la Cour de cassation du 21 mars 2024 : un équipement installé sur un bâtiment existant relève de la responsabilité contractuelle de l'installateur, sauf s'il constitue lui-même un ouvrage. Vérifiez sa RC Pro avant de signer."],
+  ["Quand souscrire la dommages-ouvrage et ses options ?", "Avant l'ouverture du chantier. Faites aussi un état des lieux de la partie ancienne, avec photos, avant le début des travaux."]
+ ],
+ "assurance-consignataire-agent-maritime": [
+  ["Quels métiers sont concernés par cette assurance ?", "Les consignataires de navires et de cargaison, les agents maritimes (y compris ceux qui exercent seuls), les courtiers d'affrètement et les auxiliaires de transport maritime et fluvial."],
+  ["Quelles erreurs sont le plus souvent reprochées ?", "Une marchandise envoyée au mauvais port ou au mauvais destinataire, des documents incomplets ou erronés, une réserve oubliée à la réception, un retard dans les formalités qui immobilise le navire, ou des frais mis à la charge du navire après une erreur."],
+  ["Que couvre l'assurance d'un consignataire ou d'un agent maritime ?", "Votre responsabilité envers vos clients, les tiers et vos salariés, les dommages corporels, matériels et immatériels, la pollution accidentelle, les frais d'enquête et de défense, les mesures d'urgence et les frais de réacheminement après une erreur."],
+  ["Pourquoi éviter toute période sans assurance ?", "Parce que la garantie est en général déclenchée par la réclamation : c'est le contrat en cours au moment où l'on vous réclame qui intervient, notamment lors d'un changement de contrat."],
+  ["Dans quel délai déclarer un sinistre ?", "Dans le délai prévu au contrat, en général 5 jours ouvrés."]
+ ],
+ "rachat-credit-cdd": [
+  ["Peut-on faire un rachat de crédits en CDD ou en intérim ?", "Oui, mais les banques posent des conditions précises. La principale : être accompagné d'un co-emprunteur aux revenus stables, salarié en CDI, fonctionnaire titulaire ou retraité."],
+  ["Un contractuel ou un fonctionnaire stagiaire est-il considéré comme en CDI ?", "Selon son ancienneté, un contractuel de la fonction publique peut être considéré comme un salarié en CDI par certaines banques. La plupart des banques assimilent un fonctionnaire stagiaire à un titulaire, avec l'arrêté ou le décret de stage."],
+  ["Comment la banque calcule-t-elle les revenus en CDD ou en intérim ?", "Le plus souvent sur la moyenne des revenus des deux derniers avis d'imposition, plutôt que sur le dernier salaire. Certaines banques partent des derniers bulletins, avec un abattement."],
+  ["Quand faire la demande ?", "Pendant une mission ou un contrat en cours, jamais entre deux. Le bon moment : juste après un renouvellement de contrat, une titularisation ou une embauche en CDI, avec des comptes sans rejet de prélèvement."],
+  ["Que faire si le regroupement n'est pas possible tout de suite ?", "Votre conseiller vous explique pourquoi et à quel moment le dossier pourra être représenté. En cas de difficultés sérieuses, la commission de surendettement, dont l'IEDOM assure le secrétariat aux Antilles-Guyane, peut vous accompagner."]
+ ],
+ "prevoyance-sage-femme": [
+  ["Combien touche une sage-femme libérale en arrêt de travail ?", "Rien pendant les 3 jours de carence, puis la CPAM verse environ la moitié de vos revenus journaliers jusqu'au 90e jour. À partir du 91e jour, la CARCDSF verse un forfait identique pour toutes les sages-femmes, quels que soient leurs revenus, pendant 3 ans au maximum."],
+  ["La CARCDSF verse-t-elle une pension en cas d'invalidité partielle ?", "Non. La pension n'est versée que si vous êtes reconnue inapte et cessez définitivement votre activité. Une prévoyance adaptée prévoit une rente d'invalidité dès un taux partiel, appréciée au regard de votre métier."],
+  ["Le mal de dos et le burn-out sont-ils couverts ?", "Pas toujours : de nombreux contrats les excluent ou les limitent, sauf option spécifique. Ce sont des risques fréquents chez les sages-femmes : vérifiez-les en priorité, sans condition d'hospitalisation."],
+  ["Contrat forfaitaire ou indemnitaire : lequel choisir ?", "Le forfaitaire verse le montant choisi, quoi qu'il arrive, et convient quand les revenus varient (début d'activité, temps partiel, reprise après une maternité). L'indemnitaire verse votre perte réelle et peut suffire si vos revenus sont stables."],
+  ["Mes cotisations de prévoyance sont-elles déductibles ?", "Oui, si vous êtes imposée au réel : vos cotisations de prévoyance Madelin sont déductibles dans la limite d'un plafond. En contrepartie, les indemnités perçues sont imposables."]
+ ],
+ "assurance-homme-cle": [
+  ["À quoi sert l'assurance homme clé ?", "Elle verse un capital à l'entreprise si une personne indispensable décède ou devient totalement dépendante, pour compenser la perte d'activité : chiffre d'affaires perdu, recrutement d'un remplaçant, remboursement d'un emprunt, confiance des banques et des fournisseurs."],
+  ["Qui peut être assuré en homme clé ?", "Le dirigeant d'une société (gérant de SARL, président de SAS, dirigeant de SA), un associé qui porte une partie essentielle de l'activité ou un salarié au savoir-faire rare. L'exploitant d'une entreprise individuelle ne peut en général pas l'être : c'est la prévoyance du dirigeant qui le protège."],
+  ["Qui paie et qui reçoit le capital ?", "L'entreprise souscrit le contrat, paie les cotisations et reçoit le capital."],
+  ["Comment se passe l'adhésion ?", "La personne assurée remplit un questionnaire de santé ; selon le capital, l'assureur peut demander des examens médicaux et, pour les montants les plus élevés, des éléments financiers sur l'entreprise. Le tarif dépend de l'âge et il est réduit pour les non-fumeurs."],
+  ["Qu'est-ce qui n'est pas couvert ?", "Le suicide pendant la première année, les faits intentionnels, les accidents sous l'emprise de l'alcool ou de stupéfiants lorsque l'assuré est responsable, certains sports à risque et les problèmes de santé non déclarés à l'adhésion."]
+ ],
+ "rcpro-marchand-biens-promoteur": [
+  ["Un marchand de biens a-t-il besoin d'une décennale ?", "Pas pour un achat-revente sans travaux : la RC Pro est adaptée. Avec des travaux lourds ou sur la structure, en revendant le bien vous êtes considéré comme constructeur : votre responsabilité décennale peut être engagée et la dommages-ouvrage devient obligatoire."],
+  ["Quelles assurances pour un promoteur ?", "En tant que constructeur non réalisateur, vous devez être assuré en responsabilité décennale et souscrire une dommages-ouvrage pour chaque opération, en plus de votre RC Pro."],
+  ["Quelle responsabilité pour un aménageur lotisseur ?", "Elle peut être recherchée pour la viabilisation, les réseaux, la voirie ou l'information des acquéreurs de lots. Votre RC Pro doit couvrir votre activité d'aménagement, et les entreprises qui réalisent la voirie et les réseaux doivent être assurées."],
+  ["Quels points surveiller aux Antilles et en Guyane ?", "Les règles parasismiques et paracycloniques, y compris pour les rénovations lourdes, les terrains en pente, les risques de glissement et les sols argileux, et les zones exposées aux termites et à l'humidité."]
+ ],
+ "assurance-chantier-naval": [
+  ["Qu'assure un chantier naval ?", "Sa responsabilité envers les tiers et ses salariés, les dommages aux bateaux qui lui sont confiés, sa responsabilité après les travaux ou la livraison, la pollution accidentelle et sa défense. En option : navires en construction, bâtiments et engins, faute inexcusable."],
+  ["La garantie décennale s'applique-t-elle aux travaux sur un bateau ?", "Non. Un bateau n'est pas un ouvrage de construction. En revanche, le Code des transports rend le constructeur garant des vices cachés du navire, et le réparateur garant des vices cachés de ses travaux."],
+  ["Quels sont les sinistres les plus fréquents ?", "Un bateau qui tombe lors d'un levage, un incendie pendant des travaux de soudure ou de stratification, un moteur qui casse après une révision, une voie d'eau après des travaux sur la coque, ou un bateau en gardiennage endommagé par un cyclone."],
+  ["Le chantier est-il responsable des bateaux en gardiennage ?", "Oui. Comme dépositaire, vous devez rendre le bateau dans l'état où vous l'avez reçu. Rédigez des contrats de gardiennage clairs, qui indiquent la valeur du bateau, et établissez une procédure cyclone."]
+ ],
+ "importer-conteneur-antilles": [
+  ["Qui doit assurer la marchandise importée dans un conteneur ?", "Cela dépend de l'Incoterm. En EXW, FCA, FOB, CFR ou CPT, c'est vous, l'acheteur, qui supportez le risque pendant le transport. En CIF et CIP, le vendeur doit assurer. En DAP, DPU et DDP, il supporte le risque jusqu'à la livraison."],
+  ["L'assurance du fournisseur en CIF suffit-elle ?", "Pas toujours : le vendeur n'est tenu qu'à une garantie minimale, l'assureur est étranger, le montant peut être insuffisant et vous n'avez souvent pas le contrat. La contre-assurance vous protège si cette assurance ne suffit pas ou ne répond pas."],
+  ["Qu'est-ce qu'une assurance « de magasin à magasin » ?", "Une assurance qui couvre toutes les étapes du conteneur : chargement chez le fournisseur, attente et chargement au port, traversée, déchargement et dédouanement, puis livraison jusqu'à votre entrepôt."],
+  ["Que faire à l'arrivée du conteneur ?", "Inspectez le conteneur et notez des réserves écrites et précises si la marchandise est abîmée."]
+ ],
+ "assurance-professionnels-mer": [
+  ["Pourquoi une assurance spécifique pour les métiers de la mer ?", "Parce que les contrats de RC Pro classiques excluent en général les activités maritimes et portuaires, les navires et les marchandises transportées, et que ces métiers obéissent à des règles particulières : Code des transports, conventions internationales, usages des ports."],
+  ["Quelles garanties trouve-t-on dans la plupart des contrats ?", "La responsabilité civile envers les clients et les tiers, la responsabilité envers les salariés, la pollution accidentelle, les frais de défense et les mesures d'urgence, et en option les dommages à vos biens : bâtiments, matériel, engins, navires."],
+  ["Que risque-t-on en cas de déclaration incomplète ?", "En assurance maritime, une omission ou une déclaration inexacte qui diminue sensiblement l'opinion de l'assureur sur le risque peut entraîner l'annulation du contrat, même sans lien avec le sinistre (article L172-2 du Code des assurances)."],
+  ["Comment est fixée la cotisation ?", "Selon votre métier et vos activités réelles, votre chiffre d'affaires, souvent ajusté en fin d'année, vos navires, engins et bâtiments, vos antécédents de sinistres, et les plafonds et franchises négociés."],
+  ["Que faire en cas de sinistre ?", "Prévenez l'assureur dans le délai prévu (en général 5 jours ouvrés, 2 en cas de vol), prenez les mesures d'urgence, conservez les preuves et ne reconnaissez aucune responsabilité sans l'accord de l'assureur."]
+ ],
+ "prevoyance-taxi-vtc": [
+  ["Combien touche un chauffeur de taxi ou de VTC en arrêt de travail ?", "Rien pendant les 3 jours de carence, puis des indemnités journalières du régime des indépendants, dans la limite de 360 jours sur 3 ans. En micro-entreprise, elles sont calculées sur le chiffre d'affaires après abattement et peuvent être nulles avec un faible revenu."],
+  ["Un accident de la route est-il mieux indemnisé ?", "Non pour un indépendant : vous n'êtes pas couvert par le régime des accidents du travail, sauf assurance volontaire auprès de la CPAM. Vérifiez que votre prévoyance couvre les accidents de la route dès le premier jour."],
+  ["Que devient le crédit du véhicule pendant mon arrêt ?", "Il continue, comme l'assurance du véhicule, le remboursement de la licence et les abonnements aux plateformes. Une prévoyance adaptée verse des indemnités journalières pour continuer à payer votre véhicule et vos charges."],
+  ["Le mal de dos est-il couvert ?", "Pas toujours : de nombreux contrats excluent les affections du dos ou les limitent à l'hospitalisation, sauf option. C'est une cause d'arrêt fréquente chez les chauffeurs : vérifiez-la en priorité."],
+  ["Je suis président de SASU : ces règles s'appliquent-elles ?", "Non. En SAS ou en SASU, vous relevez du régime des salariés et vos droits sont différents."]
+ ],
+ "rcpro-courtier-travaux-renovation": [
+  ["Un courtier en travaux doit-il avoir une décennale ?", "Pas tant qu'il conseille, oriente ou met en relation : c'est la RC Pro. S'il signe les marchés à la place du client ou suit le chantier, il peut être assimilé à un maître d'œuvre, et la décennale devient obligatoire."],
+  ["Un architecte d'intérieur a-t-il besoin d'une décennale ?", "La RC Pro suffit pour la décoration et l'aménagement. Dès que vous touchez à la structure, aux réseaux ou à l'étanchéité, la décennale s'impose."],
+  ["Quelle assurance pour Mon Accompagnateur Rénov' ?", "Une RC Pro, exigée pour l'agrément. Votre mission d'accompagnement doit rester distincte de la réalisation des travaux."],
+  ["Quels risques couvre la RC Pro de ces métiers ?", "Par exemple un artisan recommandé qui n'était pas assuré ou qui disparaît, un budget de travaux largement dépassé, une préconisation énergétique qui ne produit pas les économies annoncées ou un dossier d'aide refusé à cause d'une erreur."]
+ ]
+}
