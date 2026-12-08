@@ -3,6 +3,7 @@ name: Site Netlify (Astro)
 # publiée telle quelle par Netlify (projet eloy-site-test, puis le vrai domaine après la bascule).
 # Une seule mise en ligne par jour (5 h 30, heure de Martinique), et seulement si le site a changé :
 # chaque mise en ligne Netlify coûte 15 crédits. Bouton « Run workflow » pour publier tout de suite (urgence).
+# Après chaque mise en ligne : IndexNow (Bing) pour les pages nouvelles ou modifiées (astro/scripts/indexnow.py).
 # Indexation : ELOY_PROD = "1" depuis la bascule du domaine le 08/12/2026 (mettre "0" pour revenir en noindex).
 on:
   schedule:
@@ -45,6 +46,7 @@ jobs:
         working-directory: astro
         run: node scripts/fonctions.mjs
       - name: Publier sur netlify-site (si le site a changé)
+        id: publier
         run: |
           set -e
           SRC=$(git rev-parse --short HEAD)
@@ -63,3 +65,10 @@ jobs:
           git add -A
           git commit -q -m "Site Eloy construit depuis main $SRC ($(date '+%d/%m/%Y %H:%M'))"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" netlify-site
+          echo "publie=1" >> "$GITHUB_OUTPUT"
+      - name: Prévenir Bing (IndexNow) des pages nouvelles ou modifiées
+        if: steps.publier.outputs.publie == '1'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: test -s /tmp/diff.txt && python3 astro/scripts/indexnow.py /tmp/diff.txt /tmp/site || echo "Rien à signaler."
+

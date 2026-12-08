@@ -89,7 +89,9 @@ from territoires import T as _T
 for _k, _v in _T.items():
     G[_k] = {f: x for f, x in _v.items() if f != 'slug'}
 # Articles hebdomadaires (19/10/2026) : un fichier JSON par article dans tools/articles/ (voir PROCEDURE.md).
-# Un article n'entre dans le site qu'a partir de sa date de publication ("date", AAAA-MM-JJ, heure de Martinique).
+# Un article n'entre dans le site qu'a partir de sa date de publication ("date", AAAA-MM-JJ, heure de Martinique)
+# ET seulement s'il a le statut "publie" (08/12/2026, site sur Netlify : la mise a jour automatique de 5 h 30 ne doit pas
+# publier un article "programme" avant que la tache du jour ait lu la reponse de Bradley ; c'est elle qui passe a "publie").
 import datetime as _dt
 _today = (_dt.datetime.utcnow() - _dt.timedelta(hours=4)).date().isoformat()
 _today = os.environ.get('ELOY_TODAY', _today)
@@ -98,7 +100,7 @@ for _fn in sorted(os.listdir(_adir)) if os.path.isdir(_adir) else []:
     if not _fn.endswith('.json') or _fn.startswith('_') or _fn in ('calendrier.json', 'seo_calendrier.json', 'facecam.json'):
         continue
     _a = json.load(open(os.path.join(_adir, _fn), encoding='utf-8'))
-    if _a.get('date', '9999') > _today or _a.get('statut') in ('annule', 'brouillon'):
+    if _a.get('date', '9999') > _today or _a.get('statut') != 'publie':
         continue
     _k = 'guide-' + _a['slug']
     G[_k] = {f: x for f, x in _a.items() if f not in ('slug', 'date', 'statut', 'posts', 'visuel')}

@@ -47,5 +47,9 @@ fs.writeFileSync(path.join(OUT, '__forms.html'), `<!DOCTYPE html><html lang="fr"
 <input name="bot-field"><input name="type"><input name="Nom"><input name="Telephone"><input name="Email"><textarea name="Message"></textarea><input name="Consentement"><input name="Page">
 </form></body></html>\n`);
 
+// 6. Clé IndexNow (Bing, Yandex…) : prévient les moteurs des pages nouvelles ou modifiées (astro/scripts/indexnow.py)
+const INDEXNOW = JSON.parse(fs.readFileSync(path.join(HERE, 'indexnow.json'), 'utf8')).key;
+fs.writeFileSync(path.join(OUT, `${INDEXNOW}.txt`), INDEXNOW);
+
 const html = fs.readdirSync(OUT, { recursive: true }).filter(f => String(f).endsWith('.html'));
 console.log(`postbuild : ${html.length} fichiers HTML, ${red.size} redirections, ${pages.size} adresses dans le sitemap, ${PROD ? 'INDEXATION OUVERTE' : 'noindex (adresse de test)'}`);

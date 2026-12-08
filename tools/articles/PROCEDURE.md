@@ -16,6 +16,37 @@
 >   brouillons) : ne **jamais dépasser 20 par mois civil**. S'il n'y a pas la place, ne pas programmer et le signaler à Bradley.
 > - En cas de doute, ne rien programmer dans Metricool et demander à Bradley.
 
+> ## ⚠️ SITE SUR NETLIFY DEPUIS LE 08/12/2026 — PLUS AUCUNE PUBLICATION DANS WEBFLOW — PRIME SUR TOUT LE RESTE
+> Le site n'est plus servi par Webflow. **Ne plus jamais** : mettre à jour le sha du script dans le pied de page Webflow, créer
+> d'élément CMS dans la collection Guides (`tools/articles/_cms/` ne sert plus), publier le site Webflow, réimporter `llms.txt`
+> dans Webflow, ni soumettre les pages à la main dans Bing. Partout où une tâche planifiée ou la suite de cette procédure dit
+> le contraire, c'est la section **PUBLIER SUR LE SITE** ci-dessous qui s'applique. Les textes affichés viennent **uniquement
+> du dépôt** (fichiers JSON des articles, `src/eloy.html`) : ils sont dans le HTML des pages, donc lisibles par Google et les IA.
+> **Règle du statut** : un article n'entre dans le site que s'il a `"statut": "publie"` **et** une date passée ou du jour.
+> Un article `programme` n'est donc jamais mis en ligne par la mise à jour automatique de 5 h 30 : c'est la tâche du jour
+> qui le passe à `publie` après avoir lu la réponse de Bradley.
+
+## PUBLIER SUR LE SITE (depuis le 08/12/2026)
+1. Lire la réponse de Bradley (STOP / corrections) et appliquer comme décrit pour le jour concerné.
+2. Passer l'article (ou les articles) à `"statut": "publie"` dans son fichier JSON, et le thème à `publie` (calendrier,
+   `seo_calendrier.json`, `metiers_calendrier.json`, Studio selon le cas). Ajouter la page dans `tools/llms.txt` (rubrique de
+   guides adaptée, nombre de guides mis à jour) : il est publié avec le site, rien à réimporter.
+3. `python3 tools/build.py src/eloy.html` (contrôle : la ligne `article <date> <slug>` doit apparaître), `node --check dist/eloy.js`,
+   commit, `git pull --rebase`, push sur `main`.
+4. `bash tools/publier_site.sh /guides/<slug> [/guides/<slug2> …]` : lance l'action GitHub « Site Netlify (Astro) »
+   (construction de toutes les pages, contrôles `verify.mjs` et `fonctions.mjs`, mise en ligne Netlify, puis **IndexNow** qui
+   prévient Bing des pages nouvelles ou modifiées), attend la fin (≈ 3 à 5 min) et vérifie que chaque page est dans la version
+   publiée avec son titre. Une seule exécution par jour de publication (chaque mise en ligne coûte 15 crédits Netlify sur 1 000
+   par mois) : regrouper toutes les pages du jour dans le même appel.
+   - Code de sortie non nul = rien n'a été publié (un contrôle a échoué) ou une page manque : ne pas réessayer en boucle,
+     garder les fichiers tels quels et l'expliquer à Bradley dans l'e-mail (lien de l'action donné par le script).
+5. Vérifier la page en ligne avec WebFetch (`https://www.eloy-assurances-patrimoine.fr/guides/<slug>`, titre attendu) ; si
+   WebFetch n'y arrive pas, la vérification du script (étape 4) suffit.
+6. E-mail court à Bradley : page(s) en ligne avec leur lien, et la ligne « Signalée à Bing (IndexNow) ». Plus de ligne
+   « À coller dans Bing Webmaster Tools », plus de llms.txt en pièce jointe.
+7. Sans publication urgente, une modification du site (correction, vidéo intégrée, titre) poussée sur `main` part toute seule
+   le lendemain à 5 h 30 ; `publier_site.sh` sans argument la met en ligne tout de suite.
+
 Trois tâches planifiées l'exécutent : **lundi 7 h 48** (préparer et programmer), **mercredi 7 h 48** (publier sur le site) et
 **« Eloy vidéo hebdo » lundi et mercredi 10 h 17** (vidéo motion design : préparation le lundi, corrections le mercredi ; c'est la seule qui a le connecteur ElevenLabs).
 Mode choisi par Bradley le 19/10/2026 : **fenêtre de correction**. Tout est prêt le lundi, programmé pour le **mercredi** ;
@@ -57,12 +88,9 @@ Avant toute rédaction : charger la compétence **eloy-charte-contenu** (règles
 - Dépôt : `Badi972/eloy-site` (public). Source du site : `src/eloy.html`. Build : `python3 tools/build.py src/eloy.html`.
 - Si le dépôt n'est pas présent dans la session : `add_repo` (owner `Badi972`, repo `eloy-site`, access `push`), puis le cloner dans `/home/claude/eloy-site`.
 - Commits : auteur et message en français, se terminer par les lignes d'attribution demandées par la session.
-- Webflow : site `6ac7ee656efb4461b521d118`, collection Guides `6ad4126c2c33849017db1843`,
-  domaines à publier `["6ad4580e190eda6036676b19","6ad4580d190eda6036676b13"]` + `publishToWebflowSubdomain: true`.
-  Premier appel MCP Webflow avec `session_id: "start"`.
-- Code de pied de page du site (Site settings → Custom code → Footer) : il contient le paragraphe `<p id="eloy-dir">…</p>`
-  (liens annuaires, à garder tel quel) puis le script `eloy.js` épinglé sur un commit. Pour mettre à jour : lire le code
-  actuel (`get_site_freeform_code`, location footer), remplacer **uniquement** le sha du script par le nouveau commit, réécrire.
+- Site : Netlify depuis le 08/12/2026 (voir PUBLIER SUR LE SITE et le doc du projet `claude/migration-astro-netlify.md`).
+  Construction des pages : dossier `astro/` ; mise en ligne : action GitHub « Site Netlify (Astro) » (`tools/publier_site.sh`).
+  Webflow (`6ac7ee656efb4461b521d118`) n'est plus utilisé : ne rien y publier.
 - Metricool : marque `blogId 7522889`, fuseau `America/Martinique`. Vérifier avec `getBrandSettings` les réseaux réellement
   connectés et ne programmer que ceux-là (gmb, facebook, instagram, linkedin, tiktok ; YouTube seulement s'il y a une vidéo).
   État au 19/10/2026 : gmb, facebook, instagram, linkedin (profil personnel de Bradley, pas encore la page entreprise), tiktok, youtube.
@@ -168,8 +196,8 @@ Les rubriques et guides existants se lisent dans `src/eloy.html` (objet `const G
       `<date>-43.png` (4:3), `<date>-916.png` (9:16). Les regarder (Read).
    Secours si Flora ou l'action échoue : `python3 tools/visuel.py "<titre>" "<sous_titre>" dist/img/posts/<date>.png` (visuel sans photo),
    à copier aussi en `-43` et `-916`.
-5. Passer le thème à `programme` dans `calendrier.json`. Build (`python3 tools/build.py src/eloy.html` : l'article daté du mercredi
-   n'apparaît pas encore sur le site), commit, push. Noter le sha.
+5. Passer le thème à `programme` dans `calendrier.json` (le fichier de l'article reste `"statut": "programme"` : il n'entre dans le
+   site que le jour de sa publication, quand la tâche le passe à `publie`). Build, commit, push. Noter le sha.
 6. Programmer dans Metricool pour **mercredi 09:00 (America/Martinique)** un post par réseau connecté, avec le texte du réseau et
    `media: ["https://cdn.jsdelivr.net/gh/Badi972/eloy-site@<sha>/dist/img/posts/<fichier>"]`, avec le bon format par réseau :
    Instagram, Facebook, LinkedIn → `<date>.png` (4:5) ; Google → `<date>-43.png` (4:3) ; TikTok → `<date>-916.jpg` (9:16, **JPG obligatoire : TikTok refuse le PNG**, incident du 21/10/2026)
@@ -256,14 +284,9 @@ Les rubriques et guides existants se lisent dans `src/eloy.html` (objet `const G
      Si elle vise la **vidéo** (traité par la tâche « Eloy vidéo hebdo » du mercredi 10 h 17) : corriger le script ; si le texte lu change, refaire voix + ancres + rendu ; sinon seulement le rendu ;
      push et mise à jour des posts Metricool du mardi. Si elle vise un **texte de publication** : le remplacer dans Metricool.
    - `valide` ou rien : publier tel quel.
-2. Build (l'article daté d'aujourd'hui entre dans le site), commit, push, noter le sha.
-3. Webflow : mettre à jour le sha du script dans le code de pied de page (voir Repères) ; créer l'élément CMS dans la collection
-   Guides avec le fieldData de `tools/articles/_cms/<slug>.json`, `isDraft: false` ; publier le site sur les domaines.
-4. Vérifier que `https://www.eloy-assurances-patrimoine.fr/guides/<slug>` répond (WebFetch) et que le titre est le bon.
-5. Passer l'article et le thème à `publie` (fichier, calendrier, thème du Studio), commit, push, entrée de journal
-   (« Article en ligne »). Envoyer à Bradley un e-mail court : article en ligne + lien, avec la ligne « À coller dans Bing Webmaster Tools → Soumission de l'URL : <lien> » (Bing activé par Bradley le 23/10/2026 ; IndexNow impossible sur Webflow).
-6. Une fois par mois (premier mercredi) : rappeler à Bradley de réimporter `llms.txt` si des articles ont été ajoutés
-   (Paramètres du site → SEO → LLMs.txt) et joindre la version à jour (les articles publiés ajoutés sous « Guides »).
+2. Section **PUBLIER SUR LE SITE** (statut `publie` dans le fichier, le calendrier et le thème du Studio, `llms.txt`, build,
+   commit, push, `tools/publier_site.sh /guides/<slug>`, vérification), puis entrée de journal (« Article en ligne ») et
+   e-mail court à Bradley (lien + « Signalée à Bing (IndexNow) »).
 
 ## ARTICLE SEO DU VENDREDI (2e article de la semaine, depuis le 23/10/2026)
 Décision de Bradley (23/10/2026) : passer à **2 articles par semaine**, le second ciblé sur un mot-clé local, toujours avec sa validation.
@@ -281,10 +304,8 @@ Décision de Bradley (23/10/2026) : passer à **2 articles par semaine**, le sec
   - commit et push.
 - **Vendredi 7 h 48** (tâche « Eloy article SEO – vendredi »), suivre les étapes de la section MERCREDI pour cet article :
   - lire la réponse de Bradley dans Gmail. STOP : passer l'article à `annule` et le post Google Business en brouillon. Corrections : les appliquer ;
-  - build, commit et push, sha du script dans le pied de page Webflow, élément CMS dans Guides, publication du site ;
-  - vérifier la page, passer le thème à `publie`, puis envoyer un e-mail court à Bradley, avec le lien de l'article à coller dans Bing Webmaster Tools → Soumission de l'URL ;
-  - ajouter l'article au fichier `llms.txt` (`tools/llms.txt`) et l'envoyer à Bradley en pièce jointe pour qu'il le réimporte ;
-  - tout texte publié doit être dans le CMS, donc lisible par Google et les IA.
+  - section **PUBLIER SUR LE SITE**, avec la page métier du jour dans le même build et le même `publier_site.sh` ;
+  - e-mail court à Bradley : liens des pages + « Signalées à Bing (IndexNow) ».
 
 ## PAGE MÉTIER DU VENDREDI (une par semaine, depuis le 13/11/2026)
 Décision de Bradley (07/11/2026) : une page par métier du bâtiment chaque semaine, rattachée au dossier
@@ -310,12 +331,9 @@ Décision de Bradley (07/11/2026) : une page par métier du bâtiment chaque sem
   - `verifier_article.py` jusqu'à « OK » ; thème à `programme` dans `metiers_calendrier.json` ; commit, push.
   - Elle est présentée dans l'e-mail unique du samedi, partie « Page métier du vendredi » (titre, mot-clé, texte complet).
 - **Publication (vendredi 7 h 48, tâche « Eloy article SEO – vendredi »)** : avec l'article SEO, dans le même build et la même publication
-  du site. STOP vendredi ou STOP métier : `annule`. Élément CMS dans Guides (`_cms/<slug>.json`, `isDraft: false`), puis compléter
-  `categorie`, `solution` et `guides-lies` en copiant les références de l'élément `decennale-liste-activites-batiment`
-  (`update_collection_items`), publier l'élément ; vérifier la page ; thème `publie` ; ajouter la page dans `llms.txt`
+  du site (section PUBLIER SUR LE SITE). STOP vendredi ou STOP métier : `annule`. Thème `publie` ; page ajoutée dans `llms.txt`
   (« Construction et décennale », nombre de guides mis à jour) ; ajouter le lien de la page dans le parcours « Par où commencer ? »
   du dossier `decennale-liste-activites-batiment` seulement si Bradley le demande (sinon le maillage passe par `rel`).
-  Le lien Bing de la page va dans le même e-mail que celui de l'article SEO.
 
 ## PRÉPARATION DU SAMEDI (depuis le 31/10/2026)
 Semaine préparée : lundi L = samedi + 2, mercredi M = samedi + 4, vendredi V = samedi + 6. Dans les sections LUNDI, ARTICLE SEO DU VENDREDI
@@ -365,9 +383,9 @@ et GUIDE DU LUNDI, lire « le mercredi qui vient » = M, « le vendredi qui vien
   - thème à `programme` (ou idée à `planifiee`) ; commit, push ; post Google Business programmé le **lundi à 9 h** ;
   - il est présenté dans l'e-mail unique du samedi (pas d'e-mail séparé).
 - **Publication (tâche du lundi, en tout premier)** : si un article daté d'aujourd'hui (lundi) existe, lire la réponse de Bradley dans Gmail
-  à l'e-mail du samedi (« [Eloy] Paquet de la semaine du JJ/MM … » ; STOP tout ou STOP lundi annule ce guide). STOP : `annule` + post Google en brouillon. Corrections : les appliquer. Puis comme le vendredi : build, commit, push,
-  sha du pied de page Webflow, élément CMS dans Guides, publication du site, vérification, thème `publie` (et idée `publiee`),
-  `llms.txt` mis à jour, e-mail court avec la ligne Bing. Ensuite seulement, continuer la tâche du lundi habituelle.
+  à l'e-mail du samedi (« [Eloy] Paquet de la semaine du JJ/MM … » ; STOP tout ou STOP lundi annule ce guide). STOP : `annule` + post Google en brouillon. Corrections : les appliquer. Puis section
+  PUBLIER SUR LE SITE (statut `publie`, thème `publie` et idée `publiee`, `llms.txt`, build, push, `publier_site.sh`, vérification),
+  e-mail court. Ensuite seulement, continuer la tâche du lundi habituelle.
 
 ## VIDÉO DE CHAQUE ARTICLE (depuis le 23/10/2026)
 Décision de Bradley : chaque article a sa vidéo face caméra, publiée sur YouTube (format classique) et intégrée à l'article ;
@@ -399,7 +417,7 @@ un extrait vertical part en Shorts, Reels, TikTok et LinkedIn. Il tourne en sér
 - **Intégration dans l'article** (au passage suivant, une fois la vidéo YouTube publiée) : trouver le lien YouTube (`getScheduledPosts`
   du jour de publication, post youtube publié). S'il n'apparaît pas, demander à Bradley dans l'e-mail de répondre avec le lien.
   Puis `python3 tools/video_article.py tools/articles/<fichier>.json <lien> <durée m:ss>` (durée : `ffprobe` sur l'extrait ne suffit pas,
-  prendre celle de YouTube ou la demander), build, commit, push, sha du pied de page Webflow, publication du site. Le site affiche alors un
+  prendre celle de YouTube ou la demander), build, commit, push (en ligne le lendemain 5 h 30, ou `publier_site.sh` le jour d'une publication). Le site affiche alors un
   lecteur léger sous l'introduction et ajoute les données VideoObject pour Google. Pour un guide plus ancien (objet GUIDES de `src/eloy.html`),
   ajouter le même champ `video` à l'entrée du guide.
 
@@ -410,7 +428,7 @@ un extrait vertical part en Shorts, Reels, TikTok et LinkedIn. Il tourne en sér
   - un seul h1.
 - Mettre une partie « Contrôle technique » dans le récapitulatif du lundi : le nombre de points « À corriger » et les 5 premiers. S'il n'y a aucun nouveau problème, une ligne « Aucun nouveau problème » suffit.
 - Ne rien corriger seul. Proposer les corrections (ancien → nouveau) ; Bradley valide comme pour les articles.
-- Les titres raccourcis dans le CMS le 22/10/2026 sont dans `tools/titres_google_guides.csv`. Mettre ce fichier à jour à chaque nouveau changement de titre fait dans le CMS.
+- Les titres Google se changent uniquement dans le dépôt (`mt` des articles, `const GUIDES` de `src/eloy.html`) depuis le 08/12/2026 ; le CMS Webflow ne sert plus.
 
 ## PAGES À RETRAVAILLER (à chaque export Search Console de Bradley, environ une fois par mois)
 - Quand Bradley envoie l'export (Pages.csv, Requêtes.csv), repérer :
@@ -422,7 +440,7 @@ un extrait vertical part en Shorts, Reels, TikTok et LinkedIn. Il tourne en sér
   - un intertitre et une question de FAQ sur la requête ;
   - liens depuis les pages proches ;
   - contenu local vérifié.
-- Montrer l'aperçu à Bradley et publier seulement après sa validation : code et CMS, empreintes `cms_base.json`, llms.txt si le titre change.
+- Montrer l'aperçu à Bradley et publier seulement après sa validation : dépôt (puis PUBLIER SUR LE SITE), llms.txt si le titre change.
 - Ajuster `seo_calendrier.json` si l'export révèle de nouvelles requêtes.
 
 ## Voix off (règles de Bradley au 20/10/2026)
@@ -442,6 +460,6 @@ un extrait vertical part en Shorts, Reels, TikTok et LinkedIn. Il tourne en sér
   à défaut, l'action « Medias Flora » (`media.yml`).
 
 ## En cas de problème
-Ne jamais publier un contenu refusé par `verifier_article.py`. Si une étape échoue (Webflow, Metricool, Gmail), terminer
+Ne jamais publier un contenu refusé par `verifier_article.py`. Si une étape échoue (mise en ligne Netlify, Metricool, Gmail), terminer
 les autres, puis écrire à Bradley ce qui a échoué et ce qu'il doit faire. Ne jamais toucher au paragraphe `eloy-dir`,
 au code d'en-tête du site ni aux autres pages.
