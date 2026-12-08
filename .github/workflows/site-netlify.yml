@@ -1,0 +1,65 @@
+name: Site Netlify (Astro)
+# Construit le site Eloy en pages HTML (dossier astro/), le vérifie, puis le pousse sur la branche netlify-site,
+# publiée telle quelle par Netlify (projet eloy-site-test, puis le vrai domaine après la bascule).
+# Une seule mise en ligne par jour (5 h 30, heure de Martinique), et seulement si le site a changé :
+# chaque mise en ligne Netlify coûte 15 crédits. Bouton « Run workflow » pour publier tout de suite (urgence).
+# Indexation : variable du dépôt ELOY_PROD = 1 au moment de la bascule du domaine (sinon noindex).
+on:
+  schedule:
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-netlify
+  cancel-in-progress: false
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: America/Martinique
+      ELOY_PROD: ${{ vars.ELOY_PROD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer
+        working-directory: astro
+        run: |
+          npm ci --no-audit --no-fund
+          test -x /usr/bin/google-chrome || npx playwright install --with-deps chromium
+      - name: Construire (toutes les pages)
+        working-directory: astro
+        run: npm run build
+      - name: Vérifier les pages
+        working-directory: astro
+        run: node scripts/verify.mjs
+      - name: Vérifier les fonctions
+        working-directory: astro
+        run: node scripts/fonctions.mjs
+      - name: Publier sur netlify-site (si le site a changé)
+        run: |
+          set -e
+          SRC=$(git rev-parse --short HEAD)
+          mkdir -p /tmp/site && cp -r astro/dist/. /tmp/site/
+          printf '# Site Eloy déjà construit : Netlify publie les fichiers tels quels\n[build]\n  publish = "."\n  command = "echo site deja construit"\n' > /tmp/site/netlify.toml
+          printf '# Site Eloy construit (Netlify)\n\nBranche générée par .github/workflows/site-netlify.yml à partir de main : ne pas modifier à la main.\n' > /tmp/site/README.md
+          if git fetch --depth=1 origin netlify-site; then
+            mkdir -p /tmp/actuel && git --work-tree=/tmp/actuel checkout FETCH_HEAD -- . && git reset -q
+            if diff -rq /tmp/actuel /tmp/site > /tmp/diff.txt; then echo "Site inchangé : pas de mise en ligne."; exit 0; fi
+            echo "Fichiers modifiés : $(wc -l < /tmp/diff.txt)"; head -20 /tmp/diff.txt
+          fi
+          cd /tmp/site
+          git init -q -b netlify-site
+          git config user.name "eloy-bot"
+          git config user.email "eloy-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Site Eloy construit depuis main $SRC ($(date '+%d/%m/%Y %H:%M'))"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" netlify-site
