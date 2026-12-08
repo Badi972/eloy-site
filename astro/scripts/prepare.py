@@ -18,7 +18,6 @@ ROOT = os.path.dirname(ASTRO)
 DIST = os.path.join(ROOT, 'dist')
 PUB = os.path.join(ASTRO, 'public')
 ASSETS = os.path.join(PUB, 'assets')
-WF_SITE = '6ac7ee656efb4461b521d118'   # site Webflow « Eloy V2 » : le service de formulaires Webflow envoie toujours les mails de demande
 
 if os.environ.get('ELOY_SKIP_BUILD') != '1':
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build.py'), os.path.join(ROOT, 'src', 'eloy.html')], cwd=ROOT)
@@ -43,7 +42,7 @@ def rep(code, old, new, n=1):
 
 
 # A. Envoi des demandes (08/12/2026) : script Google du cabinet (même mail, même relais), copie de secours Netlify Forms,
-#    et service de formulaires Webflow seulement si le script ne répond pas (tant que Webflow existe).
+#    qui prévient aussi par mail (notification Netlify). Plus de Webflow depuis le 08/12/2026 (résiliation).
 a = js.index('  function sendWebflow(kind, body) {')
 b = js.index('  var DEBUG = ', a)
 SEND = r'''  function sendWebflow(kind, body) {
@@ -75,23 +74,14 @@ SEND = r'''  function sendWebflow(kind, body) {
     n.append("Page", location.href);
     var nf = nativeFetch.call(W, "/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: n.toString() })
       .then(function (r) { rec.netlify = r.status; return r.ok; }).catch(function (e) { rec.netlifyErr = String(e); return false; });
-    /* 3. Si le script Google ne répond pas : service de formulaires Webflow (tant que l'abonnement Webflow existe) */
-    function webflow() {
-      var p = new URLSearchParams();
-      p.append("name", FW.name); p.append("pageId", FW.pageId); p.append("elementId", FW.elementId);
-      p.append("source", location.href); p.append("test", "false"); p.append("dolphin", "false");
-      Object.keys(F).forEach(function (k) { p.append("fields[" + k + "]", F[k]); });
-      return nativeFetch.call(W, "https://webflow.com/api/v1/form/" + WF_SITE, { method: "POST", body: p })
-        .then(function (r) { rec.webflow = r.status; return r.ok; })
-        .catch(function (e) { rec.webflowErr = String(e); return "inconnu"; });
-    }
     return gs.then(function (ok) {
       if (ok) {
         /* Traitement immédiat par le relais (sinon au prochain passage, toutes les 5 minutes) */
         try { nativeFetch.call(W, CFG.rachat, { mode: "no-cors" }); } catch (e) {}
         return true;
       }
-      return Promise.all([webflow(), nf]).then(function (res) { return res[0] === true || (res[0] === "inconnu" && res[1] === true); });
+      /* 3. Script Google indisponible : la demande est gardée par Netlify Forms, qui envoie un mail de notification au cabinet */
+      return nf;
     }).then(function (ok) {
       return nf.then(function () {
         rec.ok = ok;
@@ -103,7 +93,6 @@ SEND = r'''  function sendWebflow(kind, body) {
   }
 '''
 js = js[:a] + SEND + js[b:]
-js = rep(js, '  var FW = CFG.form;\n', '  var FW = CFG.form, WF_SITE = "%s";\n' % WF_SITE)
 # Le formulaire caché Webflow (jQuery) n'existe plus hors Webflow
 a = js.index('  D.body.insertAdjacentHTML("beforeend",\n    \'<div class="w-form" id="eloy-wf"')
 b = js.index('  var LBL = ', a)

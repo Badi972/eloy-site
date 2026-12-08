@@ -99,7 +99,7 @@ ok((await dl()).some(x => x.startsWith('event generate_lead')), 'GA4 : generate_
 ok((await fbq()).some(x => x.startsWith('track Lead')), 'Meta : Lead');
 ok(/votre demande est bien reçue/i.test(await page.innerText('body')), 'Message de confirmation affiché');
 await page.screenshot({ path: path.join(SHOTS, 'fonctions-demande.png') });
-{ // Secours : script Google indisponible -> service de formulaires Webflow
+{ // Secours : script Google indisponible -> demande gardée par Netlify Forms (Webflow résilié)
   scriptKo = true; const n0 = sent.length;
   await page.goto(O + '/solutions/responsabilite-civile-pro', { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
@@ -109,8 +109,9 @@ await page.screenshot({ path: path.join(SHOTS, 'fonctions-demande.png') });
   await page.check('#p-form [name=consentement]'); await page.click('#p-form button[type=submit], #p-form .btn[type=submit]');
   await page.waitForTimeout(1500);
   await page.screenshot({ path: path.join(SHOTS, 'fonctions-secours.png') });
-  const wf2 = sent.slice(n0).find(s => s[0] === 'webflow');
-  ok(wf2 && /fields%5BNom%5D=ESSAI\+Secours/.test(wf2[2]), 'Secours : Webflow utilisé si le script ne répond pas');
+  const nf2 = sent.slice(n0).find(s => s[0] === 'netlify');
+  ok(nf2 && /Nom=ESSAI\+Secours/.test(nf2[2]) && /Email=secours%40exemple\.fr/.test(nf2[2]), 'Secours : demande gardée par Netlify Forms si le script ne répond pas');
+  ok(!sent.slice(n0).some(s => s[0] === 'webflow'), 'Secours : aucun envoi vers Webflow');
   ok(/votre demande est bien reçue/i.test(await page.innerText('body')), 'Secours : message de confirmation affiché');
   scriptKo = false;
 }
