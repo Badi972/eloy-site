@@ -1,0 +1,7 @@
+---
+// Adresse inconnue : le site affiche l'accueil (comme sur Webflow), sans indexation
+import Page from '../layouts/Page.astro';
+import { page } from '../lib/pages.js';
+const pg = page('/');
+---
+<Page pg={pg} canonicalPath="/" noindex={true} />

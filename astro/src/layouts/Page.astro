@@ -1,0 +1,49 @@
+---
+// Une page du site Eloy : en-tête (titre, description, adresse canonique, données structurées) + contenu déjà écrit.
+// assets/eloy.js reprend ensuite la main (formulaires, simulateur, menus) en reconstruisant la même page.
+import { DOMAIN, INDEX } from '../lib/pages.js';
+const { pg, canonicalPath, noindex = false } = Astro.props;
+const canonical = DOMAIN + (canonicalPath === '/' ? '/' : canonicalPath);
+// Sur le vrai domaine : la consigne de la page (le script du site met « noindex, follow » sur l'espace client)
+const robots = INDEX && !noindex ? (pg.robots || 'index, follow') : 'noindex, nofollow';
+const og = DOMAIN + '/assets/img/og-eloy.jpg';
+const lds = pg.lds.map(x => ({ id: x.id, text: x.text.replace(/<\/script/gi, '<\\/script') }));
+---
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>{pg.title}</title>
+<meta name="description" content={pg.desc}>
+<link rel="canonical" href={canonical}>
+<meta name="robots" content={robots}>
+<meta property="og:site_name" content="Eloy">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={pg.title}>
+<meta property="og:description" content={pg.desc}>
+<meta property="og:image" content={og}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={pg.title}>
+<meta name="twitter:description" content={pg.desc}>
+<meta name="twitter:image" content={og}>
+<meta name="msvalidate.01" content="CF0CE5D8773BDD1EBA7A48EA618CD148">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/eloy.css">
+<link rel="preload" href="/assets/eloy.js" as="script">
+{lds.map(x => x.id
+  ? <script is:inline type="application/ld+json" id={x.id} set:html={x.text}></script>
+  : <script is:inline type="application/ld+json" set:html={x.text}></script>)}
+</head>
+<body>
+<Fragment set:html={pg.body} />
+<script is:inline src="/assets/eloy.js"></script>
+</body>
+</html>
