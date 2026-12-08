@@ -14470,33 +14470,52 @@ function installer() {
 }
 
 /* ---------- Traitement périodique ---------- */
+/* Temps d'exécution (08/12/2026) : Google arrête un passage au bout de 6 minutes. */
+var DEBUT_ = 0;
+function tropLong_(ms) { return DEBUT_ > 0 && Date.now() - DEBUT_ > (ms || 240000); }
+var FOND_ = [
+  ['Relances', function () { relancer_(); }],
+  ['Ventes croisées', function () { ventesCroisees_(); }],
+  ['Avis Google', function () { avisGoogle_(); }],
+  ['Anniversaires', function () { anniversaires_(); }],
+  ['Vœux', function () { voeux_(); }],
+  ['Campagne fiscale', function () { campagneFiscale_(); }],
+  ['Rachat de crédits', function () { racRelances_(); }],
+  ['Rangement des demandes', function () { rangerAvis_(); }],
+  ['Contacts Google', function () { contactsAuto_(true); }]
+];
 function traiter() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return -1;
+  DEBUT_ = Date.now();
   try {
     var n = nouvellesDemandes_();
     try { n += etiquettes_(); } catch (e) { Logger.log('Étiquettes : ' + e); }
-    try { liensPrevus_(); } catch (e) { Logger.log('Liens prévus : ' + e); }
+    if (!tropLong_(240000)) { try { liensPrevus_(); } catch (e) { Logger.log('Liens prévus : ' + e); } }
     /* Quota Gmail (décision de Bradley, 21/11/2026) : les demandes et les questionnaires restent traités toutes les 5 minutes,
        ainsi que la fiche contact des demandes du site (sans lecture Gmail). Les tâches de fond (relances, ventes croisées, avis,
        anniversaires, vœux, rangement, contacts tirés des mails) passent 2 fois par jour (décision de Bradley, 23/11/2026) : au premier passage après 10 h et 17 h (Martinique). */
     var pr = PropertiesService.getScriptProperties(), maintenant = new Date();
     var h = Number(Utilities.formatDate(maintenant, CFG.FUSEAU, 'H')), jour = Utilities.formatDate(maintenant, CFG.FUSEAU, 'yyyyMMdd');
     var creneau = h >= 17 ? jour + '-17h' : h >= 10 ? jour + '-10h' : '';
-    if (!creneau || pr.getProperty('TRAITER_FOND') === creneau) {
-      try { contactsAuto_(false); } catch (e) { Logger.log('Contacts Google : ' + e); }
+    /* 08/12/2026 : les tâches de fond ne passent plus toutes dans la même exécution (dépassements de 6 minutes).
+       Au début du créneau, la liste repart de zéro ; chaque passage en fait autant que possible en 2 min 30,
+       le reste passe 5 minutes plus tard. Une tâche n'est jamais lancée deux fois dans le même créneau. */
+    if (creneau && pr.getProperty('TRAITER_FOND') !== creneau) {
+      pr.setProperty('TRAITER_FOND', creneau);
+      pr.setProperty('FOND_ETAPE', '0');
+    }
+    var etape = Number(pr.getProperty('FOND_ETAPE') || FOND_.length);
+    if (etape >= FOND_.length) {
+      if (!tropLong_(240000)) { try { contactsAuto_(false); } catch (e) { Logger.log('Contacts Google : ' + e); } }
       return n;
     }
-    pr.setProperty('TRAITER_FOND', creneau);
-    relancer_();
-    try { ventesCroisees_(); } catch (e) { Logger.log('Ventes croisées : ' + e); }
-    try { avisGoogle_(); } catch (e) { Logger.log('Avis Google : ' + e); }
-    try { anniversaires_(); } catch (e) { Logger.log('Anniversaires : ' + e); }
-    try { voeux_(); } catch (e) { Logger.log('Vœux : ' + e); }
-    try { campagneFiscale_(); } catch (e) { Logger.log('Campagne fiscale : ' + e); }
-    try { racRelances_(); } catch (e) { Logger.log('Rachat de crédits : ' + e); }
-    try { rangerAvis_(); } catch (e) { Logger.log('Rangement des demandes : ' + e); }
-    try { contactsAuto_(true); } catch (e) { Logger.log('Contacts Google : ' + e); }
+    while (etape < FOND_.length && !tropLong_(150000)) {
+      var t = FOND_[etape];
+      etape++;
+      pr.setProperty('FOND_ETAPE', String(etape));
+      try { t[1](); } catch (e) { Logger.log(t[0] + ' : ' + e); }
+    }
     return n;
   } finally {
     lock.releaseLock();
@@ -14619,9 +14638,11 @@ function etiquettes_() {
   etiquette_(AUTO.FAIT);
   var liste = Object.keys(FICHES).map(function (k) { return FICHES[k]; }).concat(Object.keys(PJ).map(function (k) { return PJ[k]; }));
   liste.forEach(function (fiche) {
+    if (tropLong_(240000)) return;   /* le reste passe 5 minutes plus tard (les étiquettes restent en place) */
     var lab = GmailApp.getUserLabelByName(etiquetteDe_(fiche));
     if (!lab) { etiquette_(etiquetteDe_(fiche)); return; }
     lab.getThreads(0, 20).forEach(function (th) {
+      if (tropLong_(270000)) return;
       sh = sh || feuille_();
       var msgs = th.getMessages(), client = null;
       for (var i = msgs.length - 1; i >= 0 && !client; i--) if (!estCabinet_(msgs[i].getFrom())) client = msgs[i];
@@ -14650,6 +14671,7 @@ function etiquettes_() {
   var labR = GmailApp.getUserLabelByName(AUTO.PREFIXE + 'Rachat de crédits');
   if (!labR) etiquette_(AUTO.PREFIXE + 'Rachat de crédits');
   else labR.getThreads(0, 20).forEach(function (th) {
+    if (tropLong_(270000)) return;
     sh = sh || feuille_();
     var msgs = th.getMessages(), client = null;
     for (var i = msgs.length - 1; i >= 0 && !client; i--) if (!estCabinet_(msgs[i].getFrom())) client = msgs[i];
