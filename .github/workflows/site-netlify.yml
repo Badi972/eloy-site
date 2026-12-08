@@ -3,7 +3,7 @@ name: Site Netlify (Astro)
 # publiée telle quelle par Netlify (projet eloy-site-test, puis le vrai domaine après la bascule).
 # Une seule mise en ligne par jour (5 h 30, heure de Martinique), et seulement si le site a changé :
 # chaque mise en ligne Netlify coûte 15 crédits. Bouton « Run workflow » pour publier tout de suite (urgence).
-# Indexation : variable du dépôt ELOY_PROD = 1 au moment de la bascule du domaine (sinon noindex).
+# Indexation : ELOY_PROD = "1" depuis la bascule du domaine le 08/12/2026 (mettre "0" pour revenir en noindex).
 on:
   schedule:
     - cron: "30 9 * * *"
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 40
     env:
       TZ: America/Martinique
-      ELOY_PROD: ${{ vars.ELOY_PROD }}
+      ELOY_PROD: "1"
     steps:
       - uses: actions/checkout@v4
         with:
