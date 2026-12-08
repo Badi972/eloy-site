@@ -21,8 +21,9 @@ var CFG = {
   FUSEAU: 'America/Martinique',
   BOITE: 'eloy.assurances@gmail.com',
   FEUILLE: 'Eloy – Demandes du site',
-  /* Objet du mail Webflow : « New form submission… » (site Webflow) ou « Nouvelle demande site Eloy – … » (site Netlify, 07/12/2026) */
-  RECHERCHE: 'from:no-reply-forms@webflow.com subject:("New form submission" OR "Nouvelle demande site Eloy") newer_than:3d'
+  /* Mails des demandes du site : Webflow (« New form submission… » ou « Nouvelle demande site Eloy – … ») et, depuis le 08/12/2026,
+     mail envoyé par ce script lui-même (demandeSite_, objet « Nouvelle demande site Eloy – … ») */
+  RECHERCHE: 'newer_than:3d {(from:no-reply-forms@webflow.com subject:("New form submission" OR "Nouvelle demande site Eloy")) (from:eloy.assurances@gmail.com subject:"Nouvelle demande site Eloy")}'
 };
 
 /* FICHES:début (généré par tools/apps-script/fiches.py depuis tools/questionnaires.json, ne pas modifier à la main) */
@@ -16410,6 +16411,7 @@ function doPost(e) {
     else if (q.a === 'ko') r = racKo_(q);
     else if (q.a === 'ouvert') r = ouvert_(q);
     else if (q.a === 'bouton') r = boutonResultat_(q.p || {});   /* boutons de la notification « Demande – … » (03/12/2026) */
+    else if (q.a === 'demande') r = demandeSite_(q);   /* demande envoyée par le site (Netlify, 08/12/2026) */
     else r = { ok: false, err: 'Action inconnue' };
   } catch (err) {
     Logger.log('doPost : ' + err + '\n' + (err && err.stack || ''));
@@ -16818,3 +16820,28 @@ function brouillonModeleRachat() {
   GmailApp.createDraft('', 'Votre regroupement de crédits – étude à compléter', '', o);
 }
 function autoriserDrive() { Logger.log('Dossier des rachats : ' + racDossierRacine_().getUrl()); }
+
+/* ---------- Demandes envoyées directement par le site (08/12/2026, site sur Netlify) ----------
+   Le site poste { a: 'demande', f: { Nom, Telephone, Email, Message, Consentement }, form, page }.
+   Le script s'envoie le même mail que la notification Webflow (même contenu, objet « Nouvelle demande site Eloy – … »),
+   que nouvellesDemandes_ traite ensuite comme avant (feuille, mail au client, avis à Bradley, Assurevo).
+   essai: true → objet « Essai relais site Eloy – … », ignoré par le relais (pour tester sans créer de faux prospect). */
+function demandeSite_(q) {
+  var f = q.f || {};
+  function t(v, n) { return racTxt_(v, n).trim(); }
+  if (q.hp) return { ok: true };   /* pot de miel rempli : robot */
+  var F = { Nom: t(f.Nom, 200), Telephone: t(f.Telephone, 40), Email: t(f.Email, 200), Message: racTxt_(f.Message, 20000).replace(/\s*\n\s*/g, ' ').trim(), Consentement: t(f.Consentement || 'true', 10) };
+  if (!F.Nom || (!F.Telephone && !emailValide_(F.Email))) return { ok: false, err: 'Champs manquants' };
+  var c = CacheService.getScriptCache();
+  var cle = 'd:' + Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(F), Utilities.Charset.UTF_8));
+  if (c.get(cle)) return { ok: true, doublon: true };
+  c.put(cle, '1', 600);
+  var form = t(q.form || 'Demande de devis ou d\'etude', 100);
+  var lignes = ['Nom: ' + F.Nom, 'Telephone: ' + F.Telephone, 'Email: ' + F.Email, 'Message: ' + F.Message, 'Consentement: ' + F.Consentement];
+  var texte = 'You just got a form submission!\n\n*Form*\n' + form + '\n\n*Site*\nEloy V2\n\n*Submitted content*\n' + lignes.join('\n') + '\n';
+  var html = '<p>You just got a form submission!</p><p><b>Form</b><br>' + esc_(form) + '</p><p><b>Site</b><br>Eloy V2</p>' +
+    '<p><b>Submitted content</b><br>' + lignes.map(esc_).join('<br>') + '</p>';
+  GmailApp.sendEmail(CFG.BOITE, (q.essai === true ? 'Essai relais site Eloy – ' : 'Nouvelle demande site Eloy – ') + form, texte,
+    { htmlBody: html, name: 'Site Eloy', replyTo: emailValide_(F.Email) ? F.Email : CFG.BOITE });
+  return { ok: true };
+}

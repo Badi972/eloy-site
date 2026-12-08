@@ -28,6 +28,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 const sent = [], ext = [];
+let scriptKo = false;
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const O = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch(fs.existsSync('/usr/bin/google-chrome') ? { executablePath: '/usr/bin/google-chrome' } : {});
@@ -36,6 +37,11 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, l
 await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, async r => {
   const u = r.request().url();
   ext.push(u);
+  if (/script\.google\.com\/macros\//.test(u)) {
+    if (r.request().method() === 'POST') { sent.push(['script', u, r.request().postData()]);
+      return scriptKo ? r.abort() : r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }); }
+    sent.push(['ping', u, '']); return r.fulfill({ status: 200, body: 'ok' });
+  }
   if (/webflow\.com\/api\/v1\/form/.test(u)) { sent.push(['webflow', u, r.request().postData()]); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"msg":"ok","code":200}' }); }
   if (/googletagmanager\.com\/gtag\/js|connect\.facebook\.net/.test(u)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
   return r.abort();
@@ -82,14 +88,32 @@ await page.fill('#p-form [name=email]', 'essai@exemple.fr');
 await page.check('#p-form [name=consentement]');
 await page.click('#p-form button[type=submit], #p-form .btn[type=submit]');
 await page.waitForTimeout(1500);
-const wf = sent.find(s => s[0] === 'webflow'), nf = sent.find(s => s[0] === 'netlify');
-ok(wf && /fields%5BNom%5D=AUTOMATIQUE\+Essai/.test(wf[2]) && /fields%5BEmail%5D=essai%40exemple\.fr/.test(wf[2]), 'Demande envoyée au service de formulaires Webflow (Nom, Email…)');
-ok(wf && /fields%5BMessage%5D=Type\+de\+demande\+%3A\+RC\+D%C3%A9cennale/.test(wf[2]), 'Message de la demande : type, profession, territoire…');
+const gsr = sent.find(s => s[0] === 'script'), nf = sent.find(s => s[0] === 'netlify');
+let gj = {}; try { gj = JSON.parse(gsr[2]); } catch (e) {}
+ok(gj.a === 'demande' && gj.f && gj.f.Nom === 'AUTOMATIQUE Essai' && gj.f.Email === 'essai@exemple.fr' && gj.f.Telephone === '0696 00 00 00', 'Demande envoyée au script Google du cabinet (Nom, Téléphone, Email)');
+ok(gj.f && /Type de demande : RC Décennale/.test(gj.f.Message) && /Profession : Maçon/.test(gj.f.Message) && /Territoire : Martinique/.test(gj.f.Message), 'Message de la demande : type, profession, territoire…');
+ok(!sent.some(s => s[0] === 'webflow'), 'Webflow non utilisé quand le script répond');
+ok(sent.some(s => s[0] === 'ping'), 'Relais appelé pour un traitement immédiat');
 ok(nf && /form-name=demandes/.test(nf[2]), 'Copie de secours Netlify Forms');
 ok((await dl()).some(x => x.startsWith('event generate_lead')), 'GA4 : generate_lead');
 ok((await fbq()).some(x => x.startsWith('track Lead')), 'Meta : Lead');
 ok(/votre demande est bien reçue/i.test(await page.innerText('body')), 'Message de confirmation affiché');
 await page.screenshot({ path: path.join(SHOTS, 'fonctions-demande.png') });
+{ // Secours : script Google indisponible -> service de formulaires Webflow
+  scriptKo = true; const n0 = sent.length;
+  await page.goto(O + '/solutions/responsabilite-civile-pro', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  await page.fill('#p-form [name=prenom]', 'Secours'); await page.fill('#p-form [name=nom]', 'ESSAI');
+  await page.fill('#p-form [name=telephone]', '0696 00 00 01'); await page.fill('#p-form [name=profession]', 'Infirmier');
+  await page.selectOption('#p-form [name=territoire]', { label: 'Guadeloupe' }); await page.fill('#p-form [name=email]', 'secours@exemple.fr');
+  await page.check('#p-form [name=consentement]'); await page.click('#p-form button[type=submit], #p-form .btn[type=submit]');
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: path.join(SHOTS, 'fonctions-secours.png') });
+  const wf2 = sent.slice(n0).find(s => s[0] === 'webflow');
+  ok(wf2 && /fields%5BNom%5D=ESSAI\+Secours/.test(wf2[2]), 'Secours : Webflow utilisé si le script ne répond pas');
+  ok(/votre demande est bien reçue/i.test(await page.innerText('body')), 'Secours : message de confirmation affiché');
+  scriptKo = false;
+}
 
 // D. Simulateur de rachat de crédits
 await page.goto(O + '/credits/rachat#rsim', { waitUntil: 'networkidle' });

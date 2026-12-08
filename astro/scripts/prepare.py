@@ -42,8 +42,8 @@ def rep(code, old, new, n=1):
     return code.replace(old, new)
 
 
-# A. Envoi des demandes : même service de formulaires Webflow (mêmes mails, même relais Google), sans jQuery.
-#    Copie de secours dans Netlify Forms (formulaire « demandes »), pour ne jamais perdre une demande.
+# A. Envoi des demandes (08/12/2026) : script Google du cabinet (même mail, même relais), copie de secours Netlify Forms,
+#    et service de formulaires Webflow seulement si le script ne répond pas (tant que Webflow existe).
 a = js.index('  function sendWebflow(kind, body) {')
 b = js.index('  var DEBUG = ', a)
 SEND = r'''  function sendWebflow(kind, body) {
@@ -60,29 +60,45 @@ SEND = r'''  function sendWebflow(kind, body) {
     F.Message = lines.join("\n");
     var rec = { at: new Date().toISOString(), kind: kind, mode: "eloy-static" };
     (W.ELOY_LEAD_DEBUG = W.ELOY_LEAD_DEBUG || []).push(rec);
-    /* 1. Service de formulaires Webflow : le mail « New form submission » arrive comme avant */
-    var p = new URLSearchParams();
-    p.append("name", FW.name); p.append("pageId", FW.pageId); p.append("elementId", FW.elementId);
-    p.append("source", location.href); p.append("test", "false"); p.append("dolphin", "false");
-    Object.keys(F).forEach(function (k) { p.append("fields[" + k + "]", F[k]); });
-    var wf = nativeFetch.call(W, "https://webflow.com/api/v1/form/" + WF_SITE, { method: "POST", body: p })
-      .then(function (r) { rec.status = r.status; return r.text().then(function (t) { rec.resp = t.slice(0, 300); var ok = r.ok; try { var j = JSON.parse(t); if (j && j.code && j.code !== 200) ok = false; } catch (e) {} return ok; }); })
-      .catch(function (e) { rec.err = String(e); return "inconnu"; });
-    /* 2. Copie de secours dans Netlify Forms */
+    /* 1. Script Google du cabinet (relais) : il envoie à eloy.assurances le mail « Nouvelle demande site Eloy – … »
+          puis le traite comme avant (feuille, mail au client, avis, Assurevo). Depuis le 08/12/2026. */
+    var gs = (CFG.rachat ? nativeFetch.call(W, CFG.rachat, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ a: "demande", form: FW.name, page: location.href, f: F }) })
+      .then(function (r) { rec.script = r.status; return r.json(); })
+      .then(function (j) { rec.scriptRep = j; return !!(j && j.ok); })
+      : Promise.resolve(false))
+      .catch(function (e) { rec.scriptErr = String(e); return false; });
+    /* 2. Copie de secours dans Netlify Forms (formulaire « demandes ») */
     var n = new URLSearchParams();
     n.append("form-name", "demandes"); n.append("type", kind);
     Object.keys(F).forEach(function (k) { n.append(k, F[k]); });
     n.append("Page", location.href);
     var nf = nativeFetch.call(W, "/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: n.toString() })
       .then(function (r) { rec.netlify = r.status; return r.ok; }).catch(function (e) { rec.netlifyErr = String(e); return false; });
-    return Promise.all([wf, nf]).then(function (res) {
-      /* Webflow peut refuser la lecture de sa réponse (sécurité du navigateur) alors que la demande est bien partie :
-         dans ce cas, la copie Netlify fait foi */
-      var ok = res[0] === true || (res[0] === "inconnu" && res[1] === true);
-      rec.ok = ok;
-      try { console.log("[Eloy] envoi demande", rec); } catch (e) {}
-      if (!ok || DEBUG) diag(rec);
-      return ok;
+    /* 3. Si le script Google ne répond pas : service de formulaires Webflow (tant que l'abonnement Webflow existe) */
+    function webflow() {
+      var p = new URLSearchParams();
+      p.append("name", FW.name); p.append("pageId", FW.pageId); p.append("elementId", FW.elementId);
+      p.append("source", location.href); p.append("test", "false"); p.append("dolphin", "false");
+      Object.keys(F).forEach(function (k) { p.append("fields[" + k + "]", F[k]); });
+      return nativeFetch.call(W, "https://webflow.com/api/v1/form/" + WF_SITE, { method: "POST", body: p })
+        .then(function (r) { rec.webflow = r.status; return r.ok; })
+        .catch(function (e) { rec.webflowErr = String(e); return "inconnu"; });
+    }
+    return gs.then(function (ok) {
+      if (ok) {
+        /* Traitement immédiat par le relais (sinon au prochain passage, toutes les 5 minutes) */
+        try { nativeFetch.call(W, CFG.rachat, { mode: "no-cors" }); } catch (e) {}
+        return true;
+      }
+      return Promise.all([webflow(), nf]).then(function (res) { return res[0] === true || (res[0] === "inconnu" && res[1] === true); });
+    }).then(function (ok) {
+      return nf.then(function () {
+        rec.ok = ok;
+        try { console.log("[Eloy] envoi demande", rec); } catch (e) {}
+        if (!ok || DEBUG) diag(rec);
+        return ok;
+      });
     });
   }
 '''
