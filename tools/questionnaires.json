@@ -984,7 +984,8 @@
        "Résidence secondaire",
        "Loué à l'année",
        "Location saisonnière",
-       "Vacant"
+       "Vacant",
+       "Occupé gratuitement par un proche ou un héritier"
       ],
       "req": 1
      },

@@ -43,5 +43,11 @@ for sec in S:
             ks = f['show'][0].split('|')
             if 'indiv_mobilier' not in ks: f['show'][0] = '|'.join(ks + ['indiv_mobilier'])
             if 'Oui' not in f['show'][1]: f['show'][1].append('Oui')
+# Usage : logement habité gratuitement par un proche ou un héritier (Bradley, 08/12/2026, demande de Clarisse)
+USAGE_GRATUIT = 'Occupé gratuitement par un proche ou un héritier'
+for sec in S:
+    for f in sec['f']:
+        if f.get('k') == 'usage' and USAGE_GRATUIT not in f['o']:
+            f['o'].append(USAGE_GRATUIT)
 json.dump(Q, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok')
