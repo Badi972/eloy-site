@@ -20,7 +20,7 @@ Informations clés :
 - [Regroupement de crédits](https://www.eloy-assurances-patrimoine.fr/credits/rachat): rachat de crédits avec simulateur en ligne de la nouvelle mensualité.
 - [Financement professionnel](https://www.eloy-assurances-patrimoine.fr/financement-pro): crédit-bail et défiscalisation Girardin industriel pour financer le matériel des entreprises.
 - [Patrimoine](https://www.eloy-assurances-patrimoine.fr/patrimoine): assurance vie et plan d'épargne retraite (PER).
-- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 174 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
+- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 173 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
 - [Qui sommes-nous](https://www.eloy-assurances-patrimoine.fr/a-propos): le cabinet et son fondateur.
 - [Contact](https://www.eloy-assurances-patrimoine.fr/contact): coordonnées, horaires et accès au cabinet.
 
@@ -45,7 +45,7 @@ Informations clés :
 - [RC des mandataires sociaux](https://www.eloy-assurances-patrimoine.fr/solutions/rc-des-mandataires-sociaux): Protéger le patrimoine personnel des dirigeants en cas de faute de gestion.
 - [Protection juridique pro](https://www.eloy-assurances-patrimoine.fr/solutions/protection-juridique-pro): Litiges avec un client, un fournisseur, un salarié ou l'administration : vous n'êtes pas seul.
 - [Cyber risques](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-cyber): Piratage, rançongiciel, fuite de données : experts mobilisés et pertes prises en charge.
-- [Assurance maritime et portuaire](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-maritime-portuaire): Services maritimes, manutention, ports, chantiers navals et armateurs : des contrats conçus pour les métiers de la mer.
+- [Assurance maritime et portuaire](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-maritime-portuaire): Services maritimes, manutention, ports et armateurs : des contrats conçus pour les métiers de la mer.
 - [Assurance transporteurs et logisticiens](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-transporteurs-logisticiens): La responsabilité du transporteur, les marchandises confiées, vos locaux et vos véhicules.
 - [Assurance marchandises transportées](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-marchandises-transportees): Vos marchandises assurées pendant leur transport, par mer, par air ou par route.
 - [Assurance événementielle](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-evenementielle): Mariages, baptêmes, anniversaires, concerts, festivals, spectacles, manifestations sportives, congrès, foires, salons et tournages en Martinique, Guadeloupe et Guyane : annulation (dont indisponibilité d'une personne et intempéries en option), tous risques matériel, responsabilité civile de l'organisateur, individuelle accident. Contrat pour la durée de l'événement ou annuel.
@@ -276,13 +276,12 @@ Informations clés :
 
 ### Assurance maritime et portuaire
 
-- [Assurance maritime et portuaire : le guide](https://www.eloy-assurances-patrimoine.fr/guides/assurance-professionnels-mer): Consignataire, manutentionnaire, gestionnaire de port, chantier naval ou armateur en Martinique, Guadeloupe ou Guyane : les assurances propres à chaque métier de la mer, et comment monter votre dossier.
+- [Assurance maritime et portuaire : le guide](https://www.eloy-assurances-patrimoine.fr/guides/assurance-professionnels-mer): Consignataire, manutentionnaire, gestionnaire de port ou armateur en Martinique, Guadeloupe ou Guyane : les assurances propres à chaque métier de la mer, et comment monter votre dossier.
 - [Consignataire, agent maritime, courtier d'affrètement : quelle assurance responsabilité civile ?](https://www.eloy-assurances-patrimoine.fr/guides/assurance-consignataire-agent-maritime): Consignataire de navire ou de cargaison, agent maritime, courtier d'affrètement ou auxiliaire de transport en Martinique, Guadeloupe ou Guyane : vos responsabilités et l'assurance à prévoir.
 - [Manutention portuaire et terminaux : l'assurance du manutentionnaire](https://www.eloy-assurances-patrimoine.fr/guides/assurance-manutention-portuaire): Entreprise de manutention portuaire, opérateur de terminal ou d'entrepôt en Martinique, Guadeloupe ou Guyane : votre responsabilité sur la marchandise, vos engins et les garanties à prévoir.
 - [Ports, marinas, CCI : l'assurance de l'autorité portuaire](https://www.eloy-assurances-patrimoine.fr/guides/assurance-autorite-portuaire): Grand port maritime, port de commerce, de pêche ou de plaisance, CCI ou gestionnaire de port en Martinique, Guadeloupe ou Guyane : vos responsabilités et les garanties à prévoir.
-- [Chantier naval : assurer la construction, la réparation et le gardiennage des bateaux](https://www.eloy-assurances-patrimoine.fr/guides/assurance-chantier-naval): Chantier naval de construction ou de réparation en Martinique, Guadeloupe ou Guyane : votre responsabilité sur les bateaux confiés, après les travaux et après la livraison, et les garanties à prévoir.
 - [Armateur de navire à passagers : vedettes, promenades en mer, bateaux-taxis, plongée](https://www.eloy-assurances-patrimoine.fr/guides/assurance-navire-passagers): Armateur ou opérateur de navire à passagers en Martinique, Guadeloupe ou Guyane : assurance du navire, responsabilité envers les passagers, perte d'exploitation et dossier à préparer.
-- [Pollution accidentelle, responsabilité environnementale, préjudice écologique : ce que couvre votre contrat](https://www.eloy-assurances-patrimoine.fr/guides/pollution-maritime-responsabilite-environnementale): Port, terminal, chantier naval ou armateur en Martinique, Guadeloupe ou Guyane : la différence entre pollution accidentelle, responsabilité environnementale et préjudice écologique, et comment vous assurer.
+- [Pollution accidentelle, responsabilité environnementale, préjudice écologique : ce que couvre votre contrat](https://www.eloy-assurances-patrimoine.fr/guides/pollution-maritime-responsabilite-environnementale): Port, terminal ou armateur en Martinique, Guadeloupe ou Guyane : la différence entre pollution accidentelle, responsabilité environnementale et préjudice écologique, et comment vous assurer.
 
 ### Épargne et retraite
 - [Assurance vie Martinique et PER Martinique : comment ouvrir et qui peut vous aider](https://www.eloy-assurances-patrimoine.fr/guides/assurance-vie-per-martinique): Assurance vie Martinique et PER Martinique : réduction d'impôt DOM, retraite, transmission. Eloy est un cabinet de courtage installé au Lamentin.
