@@ -13810,8 +13810,6 @@ var FICHES = {
      "Port de pêche : tonnage, criée",
      "Port de plaisance : nombre d'anneaux, sous-traité ou concédé",
      "Arsenal",
-     "Réparation navale (cale de halage, élévateur, dock flottant, engins d'assèchement)",
-     "Réparation navale : activités sous-traitées et conditions de sous-traitance",
      "Services portuaires exercés : pilotage, remorquage, lamanage, dragage",
      "Collectivités concessionnaires : soutien aux entreprises, formation (nombre d'élèves, CA spécifique)"
     ]
@@ -13880,40 +13878,6 @@ var FICHES = {
      "Club nautique",
      "Organisation de feux d'artifice",
      "Précisions sur ces activités et autres activités complémentaires"
-    ]
-   ],
-   [
-    "Construction et réparation",
-    [
-     "CA TTC des 5 dernières années : construction, réparation et entretien, CA sous-traité, achats fournisseurs",
-     "Prévisions pour les 12 mois à venir",
-     "La construction est-elle suivie par une société de classification ?",
-     "Laquelle ?",
-     "Sous-traitants (au moins 5 % de la sous-traitance) : nom, date de début, capital RC garanti",
-     "Principaux fournisseurs",
-     "Négoce, CA des 5 dernières années : bateaux neufs (compte propre ou de tiers), occasion, magasin, entretien",
-     "Type d'unités construites et durée de construction",
-     "Cadence de production",
-     "Valeur finale par type d'unité",
-     "Nombre de navires construits en même temps",
-     "Valeur cumulée en risque sur un même site",
-     "Réparations effectuées (coque, moteur, révisions, changements de moteur ou d'hélices…)",
-     "Valeur maximale des unités réparées",
-     "Marques vendues en concession",
-     "Concession, gardiennage, navires en attente de vente : nombre d'unités à flot et sous hangar, capital en risque",
-     "Engins de levage : type et marque, année, entretien, puissance de levage, valeur",
-     "Engins navals du chantier : type et marque, année, entretien, valeur",
-     "Incendie et dégâts des eaux : déjà couverts ? capitaux"
-    ]
-   ],
-   [
-    "Garanties demandées",
-    [
-     "Dommages aux bateaux en cours de construction",
-     "RC bateaux à flot, séjours, essais ou démonstrations",
-     "RC du chef d'entreprise, exploitation à terre",
-     "RC après livraison",
-     "Cotisations complémentaires accidents du travail et maladies professionnelles"
     ]
    ],
    [
@@ -14070,7 +14034,7 @@ var FICHES = {
    ],
    [
     "autorités portuaires et gestionnaires de ports",
-    "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@2edead2eb6eafe55d1b7b1c5adc88ea16178249f/dist/docs/Eloy_Questionnaire_Autorites_Portuaires.pdf",
+    "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@4902854b31e6389d603f66954d92c7d39e7a1cc7/dist/docs/Eloy_Questionnaire_Autorites_Portuaires.pdf",
     [
      "Autorité portuaire ou gestionnaire de port"
     ]
@@ -14080,13 +14044,6 @@ var FICHES = {
     "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@2edead2eb6eafe55d1b7b1c5adc88ea16178249f/dist/docs/Eloy_Questionnaire_Ports_Plaisance_Marinas.pdf",
     [
      "Port de plaisance ou marina"
-    ]
-   ],
-   [
-    "chantiers navals",
-    "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@2edead2eb6eafe55d1b7b1c5adc88ea16178249f/dist/docs/Eloy_Questionnaire_Chantiers_Navals.pdf",
-    [
-     "Chantier naval (construction ou réparation)"
     ]
    ],
    [
