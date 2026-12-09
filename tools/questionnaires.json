@@ -22399,6 +22399,19 @@
     "t": "Valeurs à assurer",
     "f": [
      {
+      "k": "formule",
+      "l": "Formule souhaitée",
+      "type": "radio",
+      "req": 1,
+      "o": [
+       "Tiers",
+       "Tiers + vol partiel",
+       "Tous risques"
+      ],
+      "s": "Formule souhaitée",
+      "h": "Tous risques : un rapport d'expertise de moins de 6 mois et des photos extérieures et intérieures du bateau vous seront demandés."
+     },
+     {
       "k": "val_coque",
       "l": "Valeur de la coque, sans les moteurs (€)",
       "type": "number",
@@ -22536,7 +22549,8 @@
        "Non"
       ],
       "req": 1,
-      "s": "Location ou charter"
+      "s": "Location ou charter",
+      "h": "Si oui : un rapport d'expertise de moins de 6 mois et des photos extérieures et intérieures du bateau vous seront demandés."
      },
      {
       "k": "u_ecole",
@@ -22846,7 +22860,16 @@
     ]
    }
   ],
-  "pdf": "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@22d91b41b239887201df79a576ac9e0dba26587e/dist/docs/Eloy_Questionnaire_Plaisance.pdf"
+  "pdf": "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@22d91b41b239887201df79a576ac9e0dba26587e/dist/docs/Eloy_Questionnaire_Plaisance.pdf",
+  "pieces": [
+   [
+    "Si vous souhaitez une assurance tous risques, ou si le bateau est loué (avec ou sans skipper)",
+    [
+     "un rapport d'expertise de moins de 6 mois",
+     "des photos extérieures et intérieures du bateau"
+    ]
+   ]
+  ]
  },
  "evenementiel": {
   "titre": "Assurance événementielle",

@@ -11646,6 +11646,7 @@ var FICHES = {
    [
     "Valeurs à assurer",
     [
+     "Formule souhaitée",
      "Valeur de la coque",
      "Valeur des moteurs",
      "Valeur de l'annexe et de son moteur",
@@ -11729,7 +11730,15 @@ var FICHES = {
   "mi": {},
   "lim": [],
   "pdf": "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@22d91b41b239887201df79a576ac9e0dba26587e/dist/docs/Eloy_Questionnaire_Plaisance.pdf",
-  "pieces": [],
+  "pieces": [
+   [
+    "Si vous souhaitez une assurance tous risques, ou si le bateau est loué (avec ou sans skipper)",
+    [
+     "un rapport d'expertise de moins de 6 mois",
+     "des photos extérieures et intérieures du bateau"
+    ]
+   ]
+  ],
   "aussi": [],
   "pdfSelon": ""
  },
@@ -15967,6 +15976,9 @@ function reglesPlaisance_(rep, auj) {
   if (/^Non/.test(rep['Installation électrique conforme'] || '')) a.push('Installation électrique déclarée non conforme');
   if (/^Plus/.test(rep['Âge du gréement dormant'] || '')) a.push('Gréement dormant de plus de 10 ans : dernier contrôle par un professionnel ' + (rep['Dernier contrôle du gréement dormant'] ? 'le ' + rep['Dernier contrôle du gréement dormant'] : 'non indiqué'));
   if (/^Non/.test(rep['Bon état de navigation déclaré'] || '')) a.push('Le client ne déclare pas le bateau en bon état de navigation');
+  /* Règle du cabinet (Bradley, 09/12/2026) : tous risques ou bateau loué (avec ou sans skipper) = expertise de moins de 6 mois + photos */
+  var tr = /^Tous/.test(rep['Formule souhaitée'] || '');
+  if (tr || oui('Location ou charter')) a.push('Pièces à réclamer (' + [tr ? 'tous risques' : '', oui('Location ou charter') ? 'bateau loué' : ''].filter(String).join(' et ') + ') : rapport d\'expertise de moins de 6 mois + photos extérieures et intérieures du bateau');
 
   /* 2. GFA Caraïbes : hors règle de souscription (exclusions formelles et usages sans dérogation prévue) */
   if (engin) gfa.push('Engin exclu (pédalos, engins de plage, barques à rames, canoës, kayaks, jet-skis, planches, house-boats)');
@@ -16028,6 +16040,7 @@ function reglesPlaisance_(rep, auj) {
     var cgJ = age === null ? 'justificatifs selon l\'âge du bateau (année à demander)' : age <= 10 ? 'ni justificatif ni expertise (moins de 10 ans)' :
       age <= 15 ? 'questionnaire d\'auto-évaluation et justificatifs d\'entretien (11 à 15 ans)' : 'expertise obligatoire (16 à 30 ans)';
     i.push('Cooper Gay : tous risques seulement (pas d\'assurance au tiers) ; ' + cgJ);
+    if (rep['Formule souhaitée'] && !tr) i.push('Formule demandée « ' + rep['Formule souhaitée'] + ' » : Cooper Gay ne convient pas (tous risques seulement)');
   }
   if (/^Au-del/.test(rep['Zone de navigation habituelle'] || '')) i.push('Cooper Gay : navigation aux Antilles seulement (zone Caraïbes hors Porto Rico et États-Unis) : faire préciser la zone');
   if (moyens.length) i.push('Auto-évaluation, état « moyen » : ' + moyens.join(', '));
