@@ -34410,32 +34410,6 @@
       ]
      },
      {
-      "k": "a_reparation",
-      "l": "Réparation navale (cale de halage, élévateur, dock flottant, engins d'assèchement)",
-      "req": 0,
-      "type": "radio",
-      "o": [
-       "Oui",
-       "Non"
-      ],
-      "w": 2,
-      "show": [
-       "metier_mar",
-       [
-        "Autorité portuaire ou gestionnaire de port"
-       ]
-      ]
-     },
-     {
-      "k": "a_reparation_detail",
-      "l": "Réparation navale : activités sous-traitées et conditions de sous-traitance",
-      "req": 0,
-      "show": [
-       "a_reparation",
-       "Oui"
-      ]
-     },
-     {
       "k": "a_services_portuaires",
       "l": "Services portuaires exercés : pilotage, remorquage, lamanage, dragage",
       "req": 0,
@@ -36302,7 +36276,7 @@
    ],
    [
     "autorités portuaires et gestionnaires de ports",
-    "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@2edead2eb6eafe55d1b7b1c5adc88ea16178249f/dist/docs/Eloy_Questionnaire_Autorites_Portuaires.pdf",
+    "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@4902854b31e6389d603f66954d92c7d39e7a1cc7/dist/docs/Eloy_Questionnaire_Autorites_Portuaires.pdf",
     [
      "Autorité portuaire ou gestionnaire de port"
     ]
