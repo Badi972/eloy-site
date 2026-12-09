@@ -92,11 +92,6 @@ d.section("Autres activités portuaires", need=200)
 ligne(d, [('cb', "Port de pêche", .24), ('tf', "Tonnes", .4), ('cb', "Criée", .36)])
 ligne(d, [('cb', "Port de plaisance", .24), ('tf', "Anneaux", .4), ('cb', "Sous-traité / concédé", .36)])
 ligne(d, [('cb', "Arsenal", 1)])
-ligne(d, [('cb', "Réparation navale :", 1)])
-ligne(d, [('cb', "Gestion de cale de halage, élévateur / ascenseur à bateaux, dock flottant", .72), ('cb', "Activité sous-traitée", .28)], ind=20)
-ligne(d, [('tf', "Conditions de sous-traitance", 1)], ind=32)
-ligne(d, [('cb', "Mise à disposition d’engins d’assèchement (grues)", .72), ('cb', "Activité sous-traitée", .28)], ind=20)
-ligne(d, [('tf', "Conditions de sous-traitance", 1)], ind=32)
 ligne(d, [('cb', "Services portuaires :", 1)])
 ligne(d, [('cb', "Pilotage", .25), ('cb', "Remorquage", .25), ('cb', "Lamanage", .25), ('cb', "Dragage", .25)], ind=20)
 
@@ -111,8 +106,7 @@ d.row([("Nombre d’élèves", .26), ("Chiffre d’affaires spécifique (€)", 
 d.section("Mise à disposition des installations et de l’outillage portuaire", need=110)
 d.para("Joignez une copie des conditions de mise à disposition :", 7.6, INK)
 d.puces(["des installations portuaires : hangars, entrepôts, silos, terre-pleins, postes à quai ;",
-         "de l’outillage destiné au chargement et au déchargement des navires ;",
-         "de l’outillage destiné à la réparation navale."])
+         "de l’outillage destiné au chargement et au déchargement des navires."])
 d.para("Joignez également la liste des installations et outillages exploités par le port et/ou mis à disposition des usagers du port.",
        7.6, INK)
 
