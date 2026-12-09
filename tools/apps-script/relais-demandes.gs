@@ -65,7 +65,6 @@ var FICHES = {
     [
      "Pour ce bien, vous êtes",
      "Logement loué meublé",
-     "Bien loué meublé par le propriétaire",
      "Le contrat sera au nom de",
      "Société",
      "SIREN de la société",
@@ -75,9 +74,9 @@ var FICHES = {
      "Agit pour l'indivision en tant que",
      "Succession chez le notaire",
      "Acte de notoriété ou certificat d'hérédité",
-     "Occupant du bien",
+     "Occupation du logement",
      "Occupant nommé au contrat",
-     "Mobilier de la succession à assurer",
+     "Mobilier du propriétaire à assurer",
      "D'autres personnes sont-elles à assurer sur ce bien ?",
      "Nombre d'autres personnes à assurer",
      "Personne 1 – nom",
@@ -193,7 +192,6 @@ var FICHES = {
     [
      "Bien 2 – Pour ce bien, vous êtes",
      "Bien 2 – Logement loué meublé",
-     "Bien 2 – Bien loué meublé par le propriétaire",
      "Bien 2 – Le contrat sera au nom de",
      "Bien 2 – Société",
      "Bien 2 – SIREN de la société",
@@ -203,9 +201,9 @@ var FICHES = {
      "Bien 2 – Agit pour l'indivision en tant que",
      "Bien 2 – Succession chez le notaire",
      "Bien 2 – Acte de notoriété ou certificat d'hérédité",
-     "Bien 2 – Occupant du bien",
+     "Bien 2 – Occupation du logement",
      "Bien 2 – Occupant nommé au contrat",
-     "Bien 2 – Mobilier de la succession à assurer",
+     "Bien 2 – Mobilier du propriétaire à assurer",
      "Bien 2 – D'autres personnes sont-elles à assurer sur ce bien ?",
      "Bien 2 – Nombre d'autres personnes à assurer",
      "Bien 2 – Personne 1 – nom",
@@ -321,7 +319,6 @@ var FICHES = {
     [
      "Bien 3 – Pour ce bien, vous êtes",
      "Bien 3 – Logement loué meublé",
-     "Bien 3 – Bien loué meublé par le propriétaire",
      "Bien 3 – Le contrat sera au nom de",
      "Bien 3 – Société",
      "Bien 3 – SIREN de la société",
@@ -331,9 +328,9 @@ var FICHES = {
      "Bien 3 – Agit pour l'indivision en tant que",
      "Bien 3 – Succession chez le notaire",
      "Bien 3 – Acte de notoriété ou certificat d'hérédité",
-     "Bien 3 – Occupant du bien",
+     "Bien 3 – Occupation du logement",
      "Bien 3 – Occupant nommé au contrat",
-     "Bien 3 – Mobilier de la succession à assurer",
+     "Bien 3 – Mobilier du propriétaire à assurer",
      "Bien 3 – D'autres personnes sont-elles à assurer sur ce bien ?",
      "Bien 3 – Nombre d'autres personnes à assurer",
      "Bien 3 – Personne 1 – nom",
@@ -449,7 +446,6 @@ var FICHES = {
     [
      "Bien 4 – Pour ce bien, vous êtes",
      "Bien 4 – Logement loué meublé",
-     "Bien 4 – Bien loué meublé par le propriétaire",
      "Bien 4 – Le contrat sera au nom de",
      "Bien 4 – Société",
      "Bien 4 – SIREN de la société",
@@ -459,9 +455,9 @@ var FICHES = {
      "Bien 4 – Agit pour l'indivision en tant que",
      "Bien 4 – Succession chez le notaire",
      "Bien 4 – Acte de notoriété ou certificat d'hérédité",
-     "Bien 4 – Occupant du bien",
+     "Bien 4 – Occupation du logement",
      "Bien 4 – Occupant nommé au contrat",
-     "Bien 4 – Mobilier de la succession à assurer",
+     "Bien 4 – Mobilier du propriétaire à assurer",
      "Bien 4 – D'autres personnes sont-elles à assurer sur ce bien ?",
      "Bien 4 – Nombre d'autres personnes à assurer",
      "Bien 4 – Personne 1 – nom",
@@ -577,7 +573,6 @@ var FICHES = {
     [
      "Bien 5 – Pour ce bien, vous êtes",
      "Bien 5 – Logement loué meublé",
-     "Bien 5 – Bien loué meublé par le propriétaire",
      "Bien 5 – Le contrat sera au nom de",
      "Bien 5 – Société",
      "Bien 5 – SIREN de la société",
@@ -587,9 +582,9 @@ var FICHES = {
      "Bien 5 – Agit pour l'indivision en tant que",
      "Bien 5 – Succession chez le notaire",
      "Bien 5 – Acte de notoriété ou certificat d'hérédité",
-     "Bien 5 – Occupant du bien",
+     "Bien 5 – Occupation du logement",
      "Bien 5 – Occupant nommé au contrat",
-     "Bien 5 – Mobilier de la succession à assurer",
+     "Bien 5 – Mobilier du propriétaire à assurer",
      "Bien 5 – D'autres personnes sont-elles à assurer sur ce bien ?",
      "Bien 5 – Nombre d'autres personnes à assurer",
      "Bien 5 – Personne 1 – nom",
@@ -11539,206 +11534,6 @@ var FICHES = {
   "lim": [],
   "pdf": "",
   "pieces": [],
-  "aussi": [],
-  "pdfSelon": ""
- },
- "plaisance": {
-  "cle": "plaisance",
-  "demande": "Questionnaire assurance plaisance",
-  "court": "Plaisance",
-  "produit": "Assurance bateau de plaisance",
-  "mail": "assurance bateau",
-  "sujet": "Votre devis Assurance bateau",
-  "declencheurs": [
-   "Assurance bateau",
-   "Assurance plaisance",
-   "Assurance bateau de plaisance",
-   "Plaisance"
-  ],
-  "rubriques": [
-   [
-    "Vous",
-    [
-     "Date de naissance",
-     "Ville de naissance",
-     "Pays de naissance",
-     "Situation familiale",
-     "Profession",
-     "Adresse",
-     "Complément d'adresse",
-     "Code postal",
-     "Ville",
-     "Déjà propriétaire du bateau",
-     "Bateau au nom de",
-     "Nom et prénom du copropriétaire",
-     "Raison sociale",
-     "Numéro SIREN",
-     "Votre qualité dans la société",
-     "Personne politiquement exposée"
-    ]
-   ],
-   [
-    "Le bateau",
-    [
-     "Type de bateau",
-     "Précisez le type de bateau",
-     "Motorisation",
-     "Nom du bateau",
-     "Immatriculation",
-     "Constructeur (chantier)",
-     "Modèle",
-     "Année de construction",
-     "Longueur en mètres",
-     "Nombre de passagers autorisés",
-     "Construction",
-     "Matériau de la coque",
-     "Pavillon",
-     "Pavillon étranger",
-     "Nombre de moteurs",
-     "Puissance totale en CV",
-     "Marque et année des moteurs",
-     "Avez-vous une annexe ?",
-     "Annexe : marque, modèle, année et moteur",
-     "Remorque à assurer",
-     "Date du dernier rapport d'expertise"
-    ]
-   ],
-   [
-    "État du bateau (auto-évaluation)",
-    [
-     "État du pont",
-     "État de la coque",
-     "État des surfaces",
-     "État de la cale",
-     "État de la quille",
-     "État du safran",
-     "Bateau déjà sinistré",
-     "Sinistre entièrement réparé",
-     "Rigidité des ponts",
-     "Cloisons et liaison coque-pont",
-     "Présence de corrosion",
-     "Présence d'osmose",
-     "Cockpit et gouvernail",
-     "Hublots et pare-brise",
-     "Type de mât",
-     "Âge du gréement dormant",
-     "Dernier contrôle du gréement dormant",
-     "État du gréement dormant",
-     "État du gréement courant",
-     "État général des moteurs",
-     "État des capots",
-     "État des embases",
-     "État des hélices",
-     "Étanchéité des moteurs",
-     "Dernière révision des moteurs",
-     "Circuit électrique",
-     "Batteries",
-     "Anodes",
-     "Installation électrique conforme",
-     "Mouillage principal",
-     "Pompe de cale",
-     "Extincteur",
-     "Gilets, bouées et annexe",
-     "Radeau de survie",
-     "Bon état de navigation déclaré"
-    ]
-   ],
-   [
-    "Valeurs à assurer",
-    [
-     "Formule souhaitée",
-     "Valeur de la coque",
-     "Valeur des moteurs",
-     "Valeur de l'annexe et de son moteur",
-     "Valeur de la remorque",
-     "Valeur totale à assurer",
-     "Ces valeurs sont",
-     "Financement du bateau",
-     "Organisme de financement",
-     "Bateau gagé",
-     "Origine principale des fonds ayant servi à l'achat"
-    ]
-   ],
-   [
-    "Usage du bateau",
-    [
-     "Location ou charter",
-     "École de voile, croisière ou conduite",
-     "Autre usage professionnel ou commercial",
-     "Usage professionnel précisé",
-     "Usage par un club ou une association",
-     "Régates ou compétition",
-     "Résidence à bord",
-     "Équipage professionnel permanent"
-    ]
-   ],
-   [
-    "Navigation et stationnement",
-    [
-     "Port d'attache",
-     "Commune du port",
-     "Territoire du port",
-     "Stationnement habituel",
-     "Zone de navigation habituelle",
-     "Éloignement maximal d'un abri",
-     "Lieu en saison cyclonique",
-     "Mesures prises en cas d'alerte cyclonique"
-    ]
-   ],
-   [
-    "Votre expérience",
-    [
-     "Permis plaisance",
-     "Date d'obtention du permis",
-     "Propriétaire de bateaux depuis",
-     "Navigations, formations ou diplômes nautiques à signaler",
-     "Autres personnes qui pilotent le bateau (nom et permis)"
-    ]
-   ],
-   [
-    "Antécédents d'assurance",
-    [
-     "Déjà assuré pour un bateau",
-     "Bateau actuellement assuré",
-     "Contrat bateau résilié par un assureur",
-     "Sinistres sur 36 mois",
-     "Détail des sinistres",
-     "Condamnation déclarée",
-     "Date d'effet souhaitée"
-    ]
-   ]
-  ],
-  "alertes": [
-   "Personne politiquement exposée",
-   "Équipage professionnel permanent",
-   "Condamnation déclarée"
-  ],
-  "exclus": {},
-  "av": {
-   "Date de naissance": "birthDate",
-   "Profession": "profession",
-   "Adresse": "address",
-   "Code postal": "postalCode",
-   "Ville": "city",
-   "Bateau actuellement assuré": "currentlyInsured"
-  },
-  "siren": "Numéro SIREN",
-  "sirens": [
-   "Numéro SIREN"
-  ],
-  "metier": null,
-  "mi": {},
-  "lim": [],
-  "pdf": "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@22d91b41b239887201df79a576ac9e0dba26587e/dist/docs/Eloy_Questionnaire_Plaisance.pdf",
-  "pieces": [
-   [
-    "Si vous souhaitez une assurance tous risques, ou si le bateau est loué (avec ou sans skipper)",
-    [
-     "un rapport d'expertise de moins de 6 mois",
-     "des photos extérieures et intérieures du bateau"
-    ]
-   ]
-  ],
   "aussi": [],
   "pdfSelon": ""
  },

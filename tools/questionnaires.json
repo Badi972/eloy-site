@@ -162,25 +162,6 @@
       "h": "Meublé : le propriétaire vous loue aussi le mobilier."
      },
      {
-      "k": "pno_meuble",
-      "l": "Louez-vous ce logement meublé ?",
-      "type": "radio",
-      "req": 1,
-      "o": [
-       "Oui, meublé",
-       "Non, vide"
-      ],
-      "show": [
-       "qualite",
-       [
-        "Propriétaire ou copropriétaire non-occupant",
-        "Propriétaire non-occupant pour le compte du locataire"
-       ]
-      ],
-      "s": "Bien loué meublé par le propriétaire",
-      "h": "Meublé : le mobilier vous appartient, il peut être assuré avec le logement."
-     },
-     {
       "k": "au_nom",
       "l": "Le contrat sera au nom de",
       "type": "radio",
@@ -298,24 +279,30 @@
       "s": "Acte de notoriété ou certificat d'hérédité"
      },
      {
-      "k": "indiv_occupant",
-      "l": "Qui occupe le bien ?",
+      "k": "pno_occupation",
+      "l": "Comment ce logement est-il occupé ?",
       "type": "radio",
       "req": 1,
       "o": [
-       "Personne",
-       "Un héritier, gratuitement",
-       "Un locataire"
+       "Loué vide",
+       "Loué meublé",
+       "Location saisonnière",
+       "Occupé gratuitement (famille, héritier)",
+       "Vide (sans occupant)"
       ],
       "show": [
-       "au_nom",
-       "Une indivision (héritiers)"
+       "qualite|au_nom",
+       [
+        "Propriétaire ou copropriétaire non-occupant",
+        "Propriétaire non-occupant pour le compte du locataire",
+        "Une indivision (héritiers)"
+       ]
       ],
-      "s": "Occupant du bien"
+      "s": "Occupation du logement"
      },
      {
       "k": "indiv_occupant_nomme",
-      "l": "L'héritier qui occupe le bien doit-il être nommé au contrat ?",
+      "l": "La personne qui occupe le logement doit-elle être nommée au contrat ?",
       "type": "radio",
       "req": 1,
       "o": [
@@ -323,16 +310,16 @@
        "Non"
       ],
       "show": [
-       "indiv_occupant",
+       "pno_occupation",
        [
-        "Un héritier, gratuitement"
+        "Occupé gratuitement (famille, héritier)"
        ]
       ],
       "s": "Occupant nommé au contrat"
      },
      {
-      "k": "indiv_mobilier",
-      "l": "Voulez-vous assurer le mobilier qui appartient à la succession ?",
+      "k": "pno_mobilier",
+      "l": "Y a-t-il du mobilier vous appartenant à assurer dans ce logement ?",
       "type": "radio",
       "req": 1,
       "o": [
@@ -340,10 +327,15 @@
        "Non"
       ],
       "show": [
-       "au_nom",
-       "Une indivision (héritiers)"
+       "qualite|au_nom",
+       [
+        "Propriétaire ou copropriétaire non-occupant",
+        "Propriétaire non-occupant pour le compte du locataire",
+        "Une indivision (héritiers)"
+       ]
       ],
-      "s": "Mobilier de la succession à assurer"
+      "s": "Mobilier du propriétaire à assurer",
+      "h": "Location meublée, logement prêté à un proche, meubles laissés dans un logement vide… Pour une succession : le mobilier qui lui appartient."
      },
      {
       "k": "autres_assures",
@@ -987,7 +979,18 @@
        "Vacant",
        "Occupé gratuitement par un proche ou un héritier"
       ],
-      "req": 1
+      "req": 1,
+      "show": [
+       "qualite",
+       [
+        "Propriétaire ou copropriétaire occupant",
+        "Locataire",
+        "Locataire pour le compte du propriétaire",
+        "Colocataire",
+        "Usufruitier",
+        "Nu-propriétaire"
+       ]
+      ]
      },
      {
       "k": "meme_adresse",
@@ -1375,14 +1378,13 @@
       "w": 2,
       "h": "Meubles, électroménager, vêtements, matériel…",
       "show": [
-       "qualite|pno_meuble|indiv_mobilier",
+       "qualite|pno_mobilier",
        [
         "Propriétaire ou copropriétaire occupant",
         "Locataire",
         "Locataire pour le compte du propriétaire",
         "Colocataire",
         "Usufruitier",
-        "Oui, meublé",
         "Oui"
        ]
       ]
@@ -1394,14 +1396,14 @@
       "w": 2,
       "h": "Bijoux, montres, œuvres d'art…",
       "show": [
-       "qualite|pno_meuble",
+       "qualite|pno_mobilier",
        [
         "Propriétaire ou copropriétaire occupant",
         "Locataire",
         "Locataire pour le compte du propriétaire",
         "Colocataire",
         "Usufruitier",
-        "Oui, meublé"
+        "Oui"
        ]
       ]
      }
