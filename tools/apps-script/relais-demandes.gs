@@ -64,6 +64,7 @@ var FICHES = {
     "Vous et ce bien",
     [
      "Pour ce bien, vous êtes",
+     "Nombre de colocataires",
      "Logement loué meublé",
      "Le contrat sera au nom de",
      "Société",
@@ -191,6 +192,7 @@ var FICHES = {
     "Bien 2 – Vous et ce bien",
     [
      "Bien 2 – Pour ce bien, vous êtes",
+     "Bien 2 – Nombre de colocataires",
      "Bien 2 – Logement loué meublé",
      "Bien 2 – Le contrat sera au nom de",
      "Bien 2 – Société",
@@ -318,6 +320,7 @@ var FICHES = {
     "Bien 3 – Vous et ce bien",
     [
      "Bien 3 – Pour ce bien, vous êtes",
+     "Bien 3 – Nombre de colocataires",
      "Bien 3 – Logement loué meublé",
      "Bien 3 – Le contrat sera au nom de",
      "Bien 3 – Société",
@@ -445,6 +448,7 @@ var FICHES = {
     "Bien 4 – Vous et ce bien",
     [
      "Bien 4 – Pour ce bien, vous êtes",
+     "Bien 4 – Nombre de colocataires",
      "Bien 4 – Logement loué meublé",
      "Bien 4 – Le contrat sera au nom de",
      "Bien 4 – Société",
@@ -572,6 +576,7 @@ var FICHES = {
     "Bien 5 – Vous et ce bien",
     [
      "Bien 5 – Pour ce bien, vous êtes",
+     "Bien 5 – Nombre de colocataires",
      "Bien 5 – Logement loué meublé",
      "Bien 5 – Le contrat sera au nom de",
      "Bien 5 – Société",
@@ -823,7 +828,9 @@ var FICHES = {
      "Situation familiale",
      "Adresse personnelle",
      "Code postal",
-     "Ville"
+     "Ville",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -1039,7 +1046,9 @@ var FICHES = {
      "Adresse",
      "Complément d'adresse",
      "Code postal",
-     "Ville"
+     "Ville",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -1168,7 +1177,9 @@ var FICHES = {
      "Date de naissance",
      "Ville de naissance",
      "Pays de naissance",
-     "Situation familiale"
+     "Situation familiale",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -11562,7 +11573,9 @@ var FICHES = {
      "Situation familiale",
      "Adresse (siège pour une structure)",
      "Code postal",
-     "Ville"
+     "Ville",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -11807,7 +11820,9 @@ var FICHES = {
      "Adresse postale",
      "Code postal",
      "Ville",
-     "Qualité dans l'entreprise"
+     "Qualité dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -12034,7 +12049,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -12171,7 +12188,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -12373,7 +12392,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -12503,7 +12524,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -12640,7 +12663,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -12762,7 +12787,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -12988,7 +13015,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -13182,7 +13211,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -13358,7 +13389,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -13464,7 +13497,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -13908,7 +13943,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [
@@ -14036,7 +14073,9 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
-     "Votre fonction dans l'entreprise"
+     "Votre fonction dans l'entreprise",
+     "Portable du dirigeant",
+     "E-mail du dirigeant"
     ]
    ],
    [

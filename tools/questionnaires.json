@@ -142,6 +142,24 @@
       ]
      },
      {
+      "k": "nb_coloc",
+      "l": "Nombre de colocataires",
+      "type": "radio",
+      "req": 1,
+      "o": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "show": [
+       "qualite",
+       "Colocataire"
+      ],
+      "s": "Nombre de colocataires"
+     },
+     {
       "k": "meuble",
       "l": "Le logement que vous louez est-il meublé ?",
       "type": "radio",
@@ -1711,6 +1729,22 @@
       "req": 1,
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -8796,6 +8830,30 @@
       "req": 1,
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant",
+      "show": [
+       "souscripteur_type",
+       "Une société (SCI, entreprise, promoteur…)"
+      ]
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant",
+      "show": [
+       "souscripteur_type",
+       "Une société (SCI, entreprise, promoteur…)"
+      ]
      }
     ]
    },
@@ -9911,6 +9969,22 @@
       "type": "email",
       "req": 1,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -21666,6 +21740,36 @@
       "req": 1,
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant",
+      "show": [
+       "statut",
+       [
+        "Une association",
+        "Une entreprise"
+       ]
+      ]
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant",
+      "show": [
+       "statut",
+       [
+        "Une association",
+        "Une entreprise"
+       ]
+      ]
      }
     ]
    },
@@ -23466,6 +23570,22 @@
       "req": 1,
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -24293,6 +24413,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -25078,6 +25214,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -26177,6 +26329,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -26720,6 +26888,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -27333,6 +27517,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -27817,6 +28017,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -29400,6 +29616,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -30440,6 +30672,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -31250,6 +31498,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -31641,6 +31905,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -35037,6 +35317,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
@@ -35596,6 +35892,22 @@
       "type": "email",
       "w": 2,
       "p": "email"
+     },
+     {
+      "k": "tel_dirigeant",
+      "l": "Portable du dirigeant",
+      "type": "tel",
+      "req": 1,
+      "w": 2,
+      "s": "Portable du dirigeant"
+     },
+     {
+      "k": "email_dirigeant",
+      "l": "E-mail du dirigeant",
+      "type": "email",
+      "req": 1,
+      "w": 2,
+      "s": "E-mail du dirigeant"
      }
     ]
    },
