@@ -15886,12 +15886,17 @@ function recapHtml(d, corps) {
     return { l: l, g: g, titre: pre + 'Registre des entreprises' };
   });
   var tel = String(d.tel || '').replace(/\s/g, '');
+  var PASTILLE_ = 'display:inline-block;background:#ffffff;color:#0B1220;font-size:15px;font-weight:bold;text-decoration:none;border-radius:18px;padding:7px 14px;margin:6px 8px 0 0';
   var T = 'font-family:verdana,sans-serif;color:#0B1220';
   var h = '<div style="' + T + ';max-width:640px">' +
     '<div style="background:#1B66F7;color:#ffffff;border-radius:10px 10px 0 0;padding:16px 20px">' +
     '<div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.85">' + esc_(d.type) + '</div>' +
     '<div style="font-size:20px;font-weight:bold;margin-top:4px">' + esc_(d.nom) + '</div>' +
-    '<div style="font-size:13px;margin-top:6px">' + esc_(d.tel) + ' · ' + esc_(d.email) + '</div></div>' +
+    /* Coordonnées en pastilles blanches (Bradley, 10/12/2026) : Gmail mettait les liens en bleu sur fond bleu, illisibles */
+    '<div style="margin-top:8px">' +
+    (tel ? '<a href="tel:' + esc_(tel) + '" style="' + PASTILLE_ + '">' + esc_(d.tel) + '</a>' : '') +
+    (d.email ? '<a href="mailto:' + esc_(d.email) + '" style="' + PASTILLE_ + '">' + esc_(d.email) + '</a>' : '') +
+    '</div></div>' +
     '<div style="border:1px solid #DDE4F0;border-top:0;border-radius:0 0 10px 10px;padding:6px 20px 18px">';
   function blocRegistre(x) {
     if (!x.g) return;
