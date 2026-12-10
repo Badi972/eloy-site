@@ -15,8 +15,8 @@ Informations clés :
 ## Pages principales
 
 - [Accueil](https://www.eloy-assurances-patrimoine.fr/): présentation du cabinet et de toutes ses solutions.
-- [Assurances des particuliers](https://www.eloy-assurances-patrimoine.fr/assurances/particuliers): habitation, moto, dommages-ouvrage, emprunteur, mutuelle santé, décès, obsèques.
-- [Assurances des professionnels](https://www.eloy-assurances-patrimoine.fr/assurances/professionnels): responsabilité civile, décennale, santé et prévoyance du dirigeant et des salariés, cyber, maritime, transport.
+- [Assurances des particuliers](https://www.eloy-assurances-patrimoine.fr/assurances/particuliers): habitation, auto, moto, dommages-ouvrage, emprunteur, mutuelle santé, décès, obsèques.
+- [Assurances des professionnels](https://www.eloy-assurances-patrimoine.fr/assurances/professionnels): responsabilité civile, décennale, santé et prévoyance du dirigeant et des salariés, cyber, auto pro (utilitaires, taxis, VTC, flottes), maritime, transport.
 - [Regroupement de crédits](https://www.eloy-assurances-patrimoine.fr/credits/rachat): rachat de crédits avec simulateur en ligne de la nouvelle mensualité.
 - [Financement professionnel](https://www.eloy-assurances-patrimoine.fr/financement-pro): crédit-bail et défiscalisation Girardin industriel pour financer le matériel des entreprises.
 - [Patrimoine](https://www.eloy-assurances-patrimoine.fr/patrimoine): assurance vie et plan d'épargne retraite (PER).
@@ -47,6 +47,7 @@ Informations clés :
 - [Cyber risques](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-cyber): Piratage, rançongiciel, fuite de données : experts mobilisés et pertes prises en charge.
 - [Assurance maritime et portuaire](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-maritime-portuaire): Services maritimes, manutention, ports et armateurs : des contrats conçus pour les métiers de la mer.
 - [Assurance transporteurs et logisticiens](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-transporteurs-logisticiens): La responsabilité du transporteur, les marchandises confiées, vos locaux et vos véhicules.
+- [Assurance auto pro](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-auto-pro): Utilitaires, voitures de société, taxis, VTC, ambulances et flottes : vos véhicules de travail assurés.
 - [Assurance marchandises transportées](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-marchandises-transportees): Vos marchandises assurées pendant leur transport, par mer, par air ou par route.
 - [Assurance événementielle](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-evenementielle): Mariages, baptêmes, anniversaires, concerts, festivals, spectacles, manifestations sportives, congrès, foires, salons et tournages en Martinique, Guadeloupe et Guyane : annulation (dont indisponibilité d'une personne et intempéries en option), tous risques matériel, responsabilité civile de l'organisateur, individuelle accident. Contrat pour la durée de l'événement ou annuel.
 - [Mutuelle santé TNS](https://www.eloy-assurances-patrimoine.fr/solutions/mutuelle-sante-tns): La mutuelle des indépendants, avec des cotisations déductibles.
@@ -58,6 +59,7 @@ Informations clés :
 ## Assurances des particuliers
 
 - [Assurance habitation](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-habitation): Votre logement protégé, y compris en saison cyclonique.
+- [Assurance auto](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-auto): Votre voiture assurée du tiers au tous risques, avec la garantie du conducteur.
 - [Assurance moto](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-moto): Motos et quads de plus de 125 cm³, avec les garanties du pilote.
 - [Assurance dommages-ouvrage](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-dommages-ouvrage): Obligatoire avant d'ouvrir le chantier : vos dommages de construction réparés sans attendre.
 - [Assurance emprunteur](https://www.eloy-assurances-patrimoine.fr/solutions/assurance-emprunteur): Changez l'assurance de votre prêt à tout moment et payez souvent moins cher.
