@@ -1,6 +1,7 @@
 """Tableaux Excel joints aux mails « mutuelle santé collective » et « prévoyance collective ».
 python3 tools/xlsx/collectifs.py  ->  dist/docs/Eloy_Mutuelle_collective_liste_salaries.xlsx
                                        dist/docs/Eloy_Prevoyance_collective_liste_salaries.xlsx
+                                       dist/docs/Eloy_Mutuelle_Prevoyance_collectives_liste_salaries.xlsx
 Cases bleu clair = à remplir ; orange = manquante ; ligne d'exemple grisée non comptée ; 200 salariés."""
 import os
 from PIL import Image
@@ -240,10 +241,73 @@ def prevoyance():
     wb.active = 0
     return wb, 'Eloy_Prevoyance_collective_liste_salaries.xlsx'
 
+def sante_prevoyance():
+    """Tableau unique mutuelle santé + prévoyance collectives (Bradley, 11/12/2026) : chaque salarié saisi une seule fois."""
+    wb = Workbook()
+    age = ('formule', '=IF(C{r}="","",DATEDIF(C{r},TODAY(),"Y"))')
+    cols = [
+        ('Nom', 18, 'texte', True, 'DUPONT'), ('Prénom', 14, 'texte', True, 'Marie'),               # A B
+        ('Date de naissance', 13, 'date', True, '12/04/1985'), ('Âge', 7, age, False, ''),          # C D
+        ('Sexe', 8, ['F', 'H'], True, 'F'), ('Catégorie', 12, CAT, True, 'Non-cadre'),              # E F
+        ('Contrat', 15, CONTRAT, True, 'CDI'), ('Date d\'entrée', 13, 'date', True, '01/09/2021'),  # G H
+        ('Temps de travail', 13, TEMPS, True, 'Temps plein'),                                       # I
+        ('Situation familiale', 15, FAM, True, 'Marié ou pacsé'),                                   # J
+        ('Salaire brut annuel', 14, 'euros', True, 28000),                                          # K
+        ('Arrêt de travail ou invalidité en cours', 18, ['Non', 'Arrêt de travail', 'Invalidité'], True, 'Non'),  # L
+        ('Depuis le', 13, 'date', False, ''),                                                       # M
+        ('Enfants à charge', 10, 'nombre', True, 2),                                                # N
+        ('Mutuelle : adhésion ou dispense', 14, ['Adhère', 'Dispense'], True, 'Adhère'),            # O
+        ('Motif de la dispense', 30, ['Déjà couvert par ailleurs (conjoint, autre employeur)', 'CDD ou contrat court', 'Apprenti',
+                                      'Temps partiel', 'Bénéficiaire de la C2S', 'Contrat individuel en cours', 'Autre'], False, ''),  # P
+        ('Mutuelle : couverture souhaitée', 17, ['Salarié seul', 'Salarié + conjoint', 'Salarié + enfants', 'Famille'], True, 'Famille'),  # Q
+        ('Date de naissance du conjoint couvert', 15, 'date', False, '03/02/1984'),                 # R
+        ('Mutuelle : nombre d\'enfants à couvrir', 12, 'nombre', False, 2),                         # S
+    ]
+    extra_f = [('M', "('2 - Salariés'!$L$%d:$L$%d<>\"Non\")*('2 - Salariés'!$L$%d:$L$%d<>\"\")" % (D1, D2, D1, D2)),
+               ('P', "('2 - Salariés'!$O$%d:$O$%d=\"Dispense\")" % (D1, D2))]
+    PART = ['50 %', '60 %', '70 %', '80 %', '100 %', 'Autre']
+    onglet_entreprise(wb, 'Mutuelle santé et prévoyance collectives', [
+        IDENTITE,
+        ('Votre projet', [
+            ('Date d\'effet souhaitée', 'date'),
+            ('Salariés à couvrir', ['Tous les salariés', 'Cadres uniquement', 'Non-cadres uniquement', 'Cadres et non-cadres, chacun leur contrat']),
+            ('Mutuelle : couverture de la famille', ['Salarié seul', 'Famille obligatoire', 'Salarié seul, famille en option']),
+            ('Mutuelle : part payée par l\'employeur', PART),
+            ('Prévoyance : votre convention collective l\'impose-t-elle ?', ['Oui', 'Non', 'Je ne sais pas']),
+            ('Prévoyance : part payée par l\'employeur', PART),
+        ]),
+        ('Vos contrats actuels', [
+            ('Avez-vous déjà une mutuelle d\'entreprise ?', OUINON),
+            ('Mutuelle : assureur actuel', 'texte', False),
+            ('Mutuelle : cotisation mensuelle actuelle (total)', 'euros', False),
+            ('Avez-vous déjà une prévoyance d\'entreprise ?', OUINON),
+            ('Prévoyance : assureur actuel', 'texte', False),
+            ('Prévoyance : cotisation annuelle actuelle (total)', 'euros', False),
+            ('Prévoyance : sinistres indemnisés sur les 3 dernières années (nombre)', 'nombre', False),
+        ]),
+    ], [
+        ('Nombre de salariés listés', NB, None),
+        ('dont cadres', '=COUNTIF(%s,"Cadre")' % plage('F'), None),
+        ('dont non-cadres', '=COUNTIF(%s,"Non-cadre")' % plage('F'), None),
+        ('Âge moyen des salariés', '=IFERROR(AVERAGE(%s),"")' % plage('D'), '0.0'),
+        ('Masse salariale brute annuelle des cadres', '=SUMIF(%s,"Cadre",%s)' % (plage('F'), plage('K')), '#,##0 €'),
+        ('Masse salariale brute annuelle des non-cadres', '=SUMIF(%s,"Non-cadre",%s)' % (plage('F'), plage('K')), '#,##0 €'),
+        ('Salariés en arrêt de travail ou en invalidité', '=COUNTIF(%s,"Arrêt de travail")+COUNTIF(%s,"Invalidité")' % (plage('L'), plage('L')), None),
+        ('Mutuelle : salariés qui adhèrent', '=COUNTIF(%s,"Adhère")' % plage('O'), None),
+        ('Mutuelle : salariés en dispense', '=COUNTIF(%s,"Dispense")' % plage('O'), None),
+        ('Mutuelle : conjoints à couvrir', '=COUNTIF(%s,"Salarié + conjoint")+COUNTIF(%s,"Famille")' % (plage('Q'), plage('Q')), None),
+        ('Mutuelle : enfants à couvrir', '=SUM(%s)' % plage('S'), None),
+        ('Cases manquantes dans l\'onglet « 2 - Salariés »', manquantes(cols, extra_f), None),
+    ])
+    onglet_salaries(wb, 'Mutuelle santé et prévoyance collectives : liste des salariés', cols,
+                    [('M', 'OR($L{r}="Arrêt de travail",$L{r}="Invalidité")'), ('P', '$O{r}="Dispense"')])
+    wb.active = 0
+    return wb, 'Eloy_Mutuelle_Prevoyance_collectives_liste_salaries.xlsx'
+
 if __name__ == '__main__':
     os.makedirs(SORTIE, exist_ok=True)
     tmp = None
-    for fn in (mutuelle, prevoyance):
+    for fn in (mutuelle, prevoyance, sante_prevoyance):
         wb, nom = fn()
         for ws in wb.worksheets: tmp = logo(ws)
         wb.save(os.path.join(SORTIE, nom)); print(nom)
