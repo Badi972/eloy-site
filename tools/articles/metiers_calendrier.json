@@ -53,12 +53,12 @@
     },
     {
       "ordre": 6,
-      "date": null,
+      "date": "2026-12-18",
       "metier": "menuisier aluminium",
       "mot_cle": "assurance décennale menuisier aluminium",
       "titre_indicatif": "Assurance décennale menuiseries extérieures : fenêtres, baies, volets et vérandas",
       "page_cible": "/solutions/rc-decennale",
-      "statut": "a_faire",
+      "statut": "programme",
       "slug": "assurance-decennale-menuisier-aluminium"
     },
     {
