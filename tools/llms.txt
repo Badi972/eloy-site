@@ -20,7 +20,7 @@ Informations clés :
 - [Regroupement de crédits](https://www.eloy-assurances-patrimoine.fr/credits/rachat): rachat de crédits avec simulateur en ligne de la nouvelle mensualité.
 - [Financement professionnel](https://www.eloy-assurances-patrimoine.fr/financement-pro): crédit-bail et défiscalisation Girardin industriel pour financer le matériel des entreprises.
 - [Patrimoine](https://www.eloy-assurances-patrimoine.fr/patrimoine): assurance vie et plan d'épargne retraite (PER).
-- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 175 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
+- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 176 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
 - [Qui sommes-nous](https://www.eloy-assurances-patrimoine.fr/a-propos): le cabinet et son fondateur.
 - [Contact](https://www.eloy-assurances-patrimoine.fr/contact): coordonnées, horaires et accès au cabinet.
 
@@ -146,6 +146,7 @@ Informations clés :
 ### Responsabilité civile pro
 
 - [RC Pro : est-elle obligatoire pour votre métier et que couvre-t-elle ?](https://www.eloy-assurances-patrimoine.fr/guides/rc-pro-obligatoire): Responsabilité civile professionnelle : métiers où elle est obligatoire, ce qu'elle couvre, ce qu'elle exclut et ce qui fait varier son prix, aux Antilles et en Guyane.
+- [Assurance RC Pro en Martinique : obligations, garanties et démarches pour votre entreprise](https://www.eloy-assurances-patrimoine.fr/guides/assurance-rc-pro-martinique): Assurance RC Pro en Martinique : qui doit l'avoir, les garanties une par une, ce qui n'est pas couvert, le prix et les démarches. Étude gratuite chez Eloy.
 - [RC Pro de l'agent immobilier, de l'administrateur de biens et du syndic](https://www.eloy-assurances-patrimoine.fr/guides/rcpro-agent-immobilier): Agent immobilier, administrateur de biens ou syndic en Martinique, Guadeloupe ou Guyane : l'assurance RC Pro obligatoire pour la carte professionnelle, les erreurs typiques reprochées et les garanties à prévoir.
 - [Marchand de biens, promoteur, lotisseur : quelle assurance responsabilité civile ?](https://www.eloy-assurances-patrimoine.fr/guides/rcpro-marchand-biens-promoteur): Marchand de biens, promoteur ou aménageur lotisseur en Martinique, Guadeloupe ou Guyane : les responsabilités liées à vos opérations, avec ou sans travaux, et les assurances à prévoir.
 - [Diagnostiqueur immobilier : RC Pro obligatoire et options à prévoir](https://www.eloy-assurances-patrimoine.fr/guides/rcpro-diagnostiqueur): Diagnostiqueur immobilier en Martinique, Guadeloupe ou Guyane : l'assurance RC Pro obligatoire, les erreurs reprochées, et les options termites, état parasitaire et amiante avant travaux.
