@@ -11548,6 +11548,206 @@ var FICHES = {
   "aussi": [],
   "pdfSelon": ""
  },
+ "plaisance": {
+  "cle": "plaisance",
+  "demande": "Questionnaire assurance plaisance",
+  "court": "Plaisance",
+  "produit": "Assurance bateau de plaisance",
+  "mail": "assurance bateau",
+  "sujet": "Votre devis Assurance bateau",
+  "declencheurs": [
+   "Assurance bateau",
+   "Assurance plaisance",
+   "Assurance bateau de plaisance",
+   "Plaisance"
+  ],
+  "rubriques": [
+   [
+    "Vous",
+    [
+     "Date de naissance",
+     "Ville de naissance",
+     "Pays de naissance",
+     "Situation familiale",
+     "Profession",
+     "Adresse",
+     "Complément d'adresse",
+     "Code postal",
+     "Ville",
+     "Déjà propriétaire du bateau",
+     "Bateau au nom de",
+     "Nom et prénom du copropriétaire",
+     "Raison sociale",
+     "Numéro SIREN",
+     "Votre qualité dans la société",
+     "Personne politiquement exposée"
+    ]
+   ],
+   [
+    "Le bateau",
+    [
+     "Type de bateau",
+     "Précisez le type de bateau",
+     "Motorisation",
+     "Nom du bateau",
+     "Immatriculation",
+     "Constructeur (chantier)",
+     "Modèle",
+     "Année de construction",
+     "Longueur en mètres",
+     "Nombre de passagers autorisés",
+     "Construction",
+     "Matériau de la coque",
+     "Pavillon",
+     "Pavillon étranger",
+     "Nombre de moteurs",
+     "Puissance totale en CV",
+     "Marque et année des moteurs",
+     "Avez-vous une annexe ?",
+     "Annexe : marque, modèle, année et moteur",
+     "Remorque à assurer",
+     "Date du dernier rapport d'expertise"
+    ]
+   ],
+   [
+    "État du bateau (auto-évaluation)",
+    [
+     "État du pont",
+     "État de la coque",
+     "État des surfaces",
+     "État de la cale",
+     "État de la quille",
+     "État du safran",
+     "Bateau déjà sinistré",
+     "Sinistre entièrement réparé",
+     "Rigidité des ponts",
+     "Cloisons et liaison coque-pont",
+     "Présence de corrosion",
+     "Présence d'osmose",
+     "Cockpit et gouvernail",
+     "Hublots et pare-brise",
+     "Type de mât",
+     "Âge du gréement dormant",
+     "Dernier contrôle du gréement dormant",
+     "État du gréement dormant",
+     "État du gréement courant",
+     "État général des moteurs",
+     "État des capots",
+     "État des embases",
+     "État des hélices",
+     "Étanchéité des moteurs",
+     "Dernière révision des moteurs",
+     "Circuit électrique",
+     "Batteries",
+     "Anodes",
+     "Installation électrique conforme",
+     "Mouillage principal",
+     "Pompe de cale",
+     "Extincteur",
+     "Gilets, bouées et annexe",
+     "Radeau de survie",
+     "Bon état de navigation déclaré"
+    ]
+   ],
+   [
+    "Valeurs à assurer",
+    [
+     "Formule souhaitée",
+     "Valeur de la coque",
+     "Valeur des moteurs",
+     "Valeur de l'annexe et de son moteur",
+     "Valeur de la remorque",
+     "Valeur totale à assurer",
+     "Ces valeurs sont",
+     "Financement du bateau",
+     "Organisme de financement",
+     "Bateau gagé",
+     "Origine principale des fonds ayant servi à l'achat"
+    ]
+   ],
+   [
+    "Usage du bateau",
+    [
+     "Location ou charter",
+     "École de voile, croisière ou conduite",
+     "Autre usage professionnel ou commercial",
+     "Usage professionnel précisé",
+     "Usage par un club ou une association",
+     "Régates ou compétition",
+     "Résidence à bord",
+     "Équipage professionnel permanent"
+    ]
+   ],
+   [
+    "Navigation et stationnement",
+    [
+     "Port d'attache",
+     "Commune du port",
+     "Territoire du port",
+     "Stationnement habituel",
+     "Zone de navigation habituelle",
+     "Éloignement maximal d'un abri",
+     "Lieu en saison cyclonique",
+     "Mesures prises en cas d'alerte cyclonique"
+    ]
+   ],
+   [
+    "Votre expérience",
+    [
+     "Permis plaisance",
+     "Date d'obtention du permis",
+     "Propriétaire de bateaux depuis",
+     "Navigations, formations ou diplômes nautiques à signaler",
+     "Autres personnes qui pilotent le bateau (nom et permis)"
+    ]
+   ],
+   [
+    "Antécédents d'assurance",
+    [
+     "Déjà assuré pour un bateau",
+     "Bateau actuellement assuré",
+     "Contrat bateau résilié par un assureur",
+     "Sinistres sur 36 mois",
+     "Détail des sinistres",
+     "Condamnation déclarée",
+     "Date d'effet souhaitée"
+    ]
+   ]
+  ],
+  "alertes": [
+   "Personne politiquement exposée",
+   "Équipage professionnel permanent",
+   "Condamnation déclarée"
+  ],
+  "exclus": {},
+  "av": {
+   "Date de naissance": "birthDate",
+   "Profession": "profession",
+   "Adresse": "address",
+   "Code postal": "postalCode",
+   "Ville": "city",
+   "Bateau actuellement assuré": "currentlyInsured"
+  },
+  "siren": "Numéro SIREN",
+  "sirens": [
+   "Numéro SIREN"
+  ],
+  "metier": null,
+  "mi": {},
+  "lim": [],
+  "pdf": "https://cdn.jsdelivr.net/gh/Badi972/eloy-site@22d91b41b239887201df79a576ac9e0dba26587e/dist/docs/Eloy_Questionnaire_Plaisance.pdf",
+  "pieces": [
+   [
+    "Si vous souhaitez une assurance tous risques, ou si le bateau est loué (avec ou sans skipper)",
+    [
+     "un rapport d'expertise de moins de 6 mois",
+     "des photos extérieures et intérieures du bateau"
+    ]
+   ]
+  ],
+  "aussi": [],
+  "pdfSelon": ""
+ },
  "evenementiel": {
   "cle": "evenementiel",
   "demande": "Questionnaire assurance événementielle",
