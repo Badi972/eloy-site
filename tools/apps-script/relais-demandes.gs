@@ -14460,6 +14460,9 @@ function nouvellesDemandes_() {
     sh.appendRow(ligne);
     vus[m.getId()] = 1;
     memo.push(m.getId()); memoVus_(memo);
+    /* Mail brut du site (« Nouvelle demande site Eloy – … ») : simple relais, il ne reste pas dans la boîte de réception ;
+       Bradley ne reçoit que le récapitulatif « Demande – … » ou « Questionnaire … reçu » (15/12/2026) */
+    try { m.markRead(); var th_ = m.getThread(); th_.addLabel(etiquette_('0. NOTIFICATIONS DU SITE/Demandes reçues')); th_.moveToArchive(); } catch (e) { Logger.log('Rangement du mail du site : ' + e); }
     if (statut !== 'Doublon') envoyerAssurevo_(d, /^Questionnaire /i.test(d.type) ? (m.getBody() || m.getPlainBody()) : m.getPlainBody());
   });
   if (msgs.length) sh.autoResizeColumns(1, COLS.length);
@@ -14540,10 +14543,13 @@ function etiquettes_() {
 /* Le site envoie parfois deux fois la même demande à quelques secondes d'écart */
 /* Doublon = même questionnaire reçu deux fois à l'identique (ancien envoi en double du site).
    Un client qui remplit plusieurs questionnaires (ex. trois logements) n'est plus considéré comme un doublon. */
+/* Empreinte d'un contenu sans l'heure de l'accord de recontact (« oui, le 15/12/2026 11:14:09 », 15/12/2026) */
+function empreinte_(txt) {
+  var t = String(txt || '').replace(/Accord de recontact\s*:\s*oui,?\s*le\s*[\d\/.]+[\s,à]*[\d:]+/gi, 'Accord de recontact : oui').replace(/\s+/g, ' ');
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, t, Utilities.Charset.UTF_8));
+}
 function doublonContenu_(m) {
-  var corps = String(m.getPlainBody() || m.getBody()).replace(/\s+/g, ' ');
-  var h = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, corps, Utilities.Charset.UTF_8));
-  var c = CacheService.getScriptCache(), cle = 'q:' + h;
+  var c = CacheService.getScriptCache(), cle = 'q:' + empreinte_(m.getPlainBody() || m.getBody());
   if (c.get(cle)) return true;
   c.put(cle, '1', 21600);
   return false;
@@ -16704,10 +16710,14 @@ function demandeSite_(q) {
   if (q.hp) return { ok: true };   /* pot de miel rempli : robot */
   var F = { Nom: t(f.Nom, 200), Telephone: t(f.Telephone, 40), Email: t(f.Email, 200), Message: racTxt_(f.Message, 20000).replace(/\s*\n\s*/g, ' ').trim(), Consentement: t(f.Consentement || 'true', 10) };
   if (!F.Nom || (!F.Telephone && !emailValide_(F.Email))) return { ok: false, err: 'Champs manquants' };
-  var c = CacheService.getScriptCache();
-  var cle = 'd:' + Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(F), Utilities.Charset.UTF_8));
-  if (c.get(cle)) return { ok: true, doublon: true };
-  c.put(cle, '1', 600);
+  /* Doublon (même client, même contenu dans les 10 minutes) : l'heure de « Accord de recontact » est ignorée,
+     sinon un questionnaire renvoyé 3 secondes plus tard passait pour une nouvelle demande (LAPU, 15/12/2026) */
+  var c = CacheService.getScriptCache(), cle = 'd:' + empreinte_(JSON.stringify(F)), lk = LockService.getScriptLock();
+  lk.waitLock(10000);
+  try {
+    if (c.get(cle)) return { ok: true, doublon: true };
+    c.put(cle, '1', 600);
+  } finally { lk.releaseLock(); }
   var form = t(q.form || 'Demande de devis ou d\'etude', 100);
   var lignes = ['Nom: ' + F.Nom, 'Telephone: ' + F.Telephone, 'Email: ' + F.Email, 'Message: ' + F.Message, 'Consentement: ' + F.Consentement];
   var texte = 'You just got a form submission!\n\n*Form*\n' + form + '\n\n*Site*\nEloy V2\n\n*Submitted content*\n' + lignes.join('\n') + '\n';

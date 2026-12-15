@@ -41,8 +41,8 @@ def rep(code, old, new, n=1):
     return code.replace(old, new)
 
 
-# A. Envoi des demandes (08/12/2026) : script Google du cabinet (même mail, même relais), copie de secours Netlify Forms,
-#    qui prévient aussi par mail (notification Netlify). Plus de Webflow depuis le 08/12/2026 (résiliation).
+# A. Envoi des demandes (08/12/2026) : script Google du cabinet (même mail, même relais) ; copie de secours Netlify Forms
+#    (avec mail de notification Netlify) seulement si le script ne répond pas (15/12/2026). Plus de Webflow depuis le 08/12/2026 (résiliation).
 a = js.index('  function sendWebflow(kind, body) {')
 b = js.index('  var DEBUG = ', a)
 SEND = r'''  function sendWebflow(kind, body) {
@@ -67,13 +67,16 @@ SEND = r'''  function sendWebflow(kind, body) {
       .then(function (j) { rec.scriptRep = j; return !!(j && j.ok); })
       : Promise.resolve(false))
       .catch(function (e) { rec.scriptErr = String(e); return false; });
-    /* 2. Copie de secours dans Netlify Forms (formulaire « demandes ») */
-    var n = new URLSearchParams();
-    n.append("form-name", "demandes"); n.append("type", kind);
-    Object.keys(F).forEach(function (k) { n.append(k, F[k]); });
-    n.append("Page", location.href);
-    var nf = nativeFetch.call(W, "/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: n.toString() })
-      .then(function (r) { rec.netlify = r.status; return r.ok; }).catch(function (e) { rec.netlifyErr = String(e); return false; });
+    /* 2. Copie de secours dans Netlify Forms (formulaire « demandes »), qui prévient le cabinet par mail.
+          Seulement si le script Google n'a pas répondu (15/12/2026, Bradley : plus de mail en double quand tout marche). */
+    function secours() {
+      var n = new URLSearchParams();
+      n.append("form-name", "demandes"); n.append("type", kind);
+      Object.keys(F).forEach(function (k) { n.append(k, F[k]); });
+      n.append("Page", location.href);
+      return nativeFetch.call(W, "/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: n.toString() })
+        .then(function (r) { rec.netlify = r.status; return r.ok; }).catch(function (e) { rec.netlifyErr = String(e); return false; });
+    }
     return gs.then(function (ok) {
       if (ok) {
         /* Traitement immédiat par le relais (sinon au prochain passage, toutes les 5 minutes) */
@@ -81,14 +84,12 @@ SEND = r'''  function sendWebflow(kind, body) {
         return true;
       }
       /* 3. Script Google indisponible : la demande est gardée par Netlify Forms, qui envoie un mail de notification au cabinet */
-      return nf;
+      return secours();
     }).then(function (ok) {
-      return nf.then(function () {
-        rec.ok = ok;
-        try { console.log("[Eloy] envoi demande", rec); } catch (e) {}
-        if (!ok || DEBUG) diag(rec);
-        return ok;
-      });
+      rec.ok = ok;
+      try { console.log("[Eloy] envoi demande", rec); } catch (e) {}
+      if (!ok || DEBUG) diag(rec);
+      return ok;
     });
   }
 '''

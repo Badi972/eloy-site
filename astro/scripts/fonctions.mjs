@@ -94,7 +94,7 @@ ok(gj.a === 'demande' && gj.f && gj.f.Nom === 'AUTOMATIQUE Essai' && gj.f.Email 
 ok(gj.f && /Type de demande : RC Décennale/.test(gj.f.Message) && /Profession : Maçon/.test(gj.f.Message) && /Territoire : Martinique/.test(gj.f.Message), 'Message de la demande : type, profession, territoire…');
 ok(!sent.some(s => s[0] === 'webflow'), 'Webflow non utilisé quand le script répond');
 ok(sent.some(s => s[0] === 'ping'), 'Relais appelé pour un traitement immédiat');
-ok(nf && /form-name=demandes/.test(nf[2]), 'Copie de secours Netlify Forms');
+ok(!nf, 'Pas de copie Netlify quand le script répond (un seul mail au cabinet)');
 ok((await dl()).some(x => x.startsWith('event generate_lead')), 'GA4 : generate_lead');
 ok((await fbq()).some(x => x.startsWith('track Lead')), 'Meta : Lead');
 ok(/votre demande est bien reçue/i.test(await page.innerText('body')), 'Message de confirmation affiché');
