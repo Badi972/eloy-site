@@ -16313,7 +16313,7 @@ function racKo_(q) {
     ligne[C_RAC['Territoire'] - 1] = racTxt_(c.territoire, 40); ligne[C_RAC['Statut'] - 1] = racTxt_(c.statut, 80);
     ligne[C_RAC['Logement'] - 1] = racTxt_(c.logement, 80); ligne[C_RAC['Crédits à racheter'] - 1] = racTxt_(c.montant, 40);
     var email = racTxt_(c.email, 120).toLowerCase().trim(), envoye = '';
-    try { if (racKoMail_(sh, email, c)) envoye = ' – mail de refus envoyé le ' + Utilities.formatDate(new Date(), CFG.FUSEAU, 'dd/MM/yyyy HH:mm'); }
+    try { if (racKoMail_(sh, email, c, q.raison)) envoye = ' – mail de refus envoyé le ' + Utilities.formatDate(new Date(), CFG.FUSEAU, 'dd/MM/yyyy HH:mm'); }
     catch (e) { envoye = ' – mail de refus non envoyé (' + racTxt_(e && e.message, 80) + ')'; }
     ligne[C_RAC['État'] - 1] = 'Bloqué : ' + racTxt_(q.raison, 200) + envoye;
     sh.appendRow(ligne);
@@ -16323,7 +16323,7 @@ function racKo_(q) {
 
 /* Mail de refus envoyé automatiquement à un cas bloquant de la fiche rachat.
    Garde-fous (le formulaire est public) : adresse valide, un seul mail par adresse sur 30 jours, 20 mails par jour au maximum. */
-function racKoMail_(sh, email, c) {
+function racKoMail_(sh, email, c, raison) {
   if (!emailValide_(email)) return false;
   var limite = new Date(Date.now() - 30 * 864e5), deja = false;
   racRows_(sh).forEach(function (x) {
@@ -16334,7 +16334,7 @@ function racKoMail_(sh, email, c) {
   var p = PropertiesService.getScriptProperties(), jour = Utilities.formatDate(new Date(), CFG.FUSEAU, 'yyyyMMdd');
   var cpt = p.getProperty('RAC_KO_JOUR') === jour ? Number(p.getProperty('RAC_KO_NB') || 0) : 0;
   if (cpt >= 20) return false;
-  var M = racKoTexte_();
+  var M = racKoTexte_(raison);
   var F = 'font-family:verdana,sans-serif;font-size:small;color:#222222';
   var html = '<div dir="ltr"><div style="' + F + '">' + M.html + '</div><br><div style="' + F + '">Bien à vous,</div><br>' + sig_() + '</div>';
   var texte = M.texte + '\nBien à vous,\n\nBradley Village\nCourtier en assurances et crédits\n06 96 33 29 09\ncontact@eloy-assurances-patrimoine.fr\neloy-assurances-patrimoine.fr\n' +
@@ -16343,11 +16343,23 @@ function racKoMail_(sh, email, c) {
   p.setProperty('RAC_KO_JOUR', jour); p.setProperty('RAC_KO_NB', String(cpt + 1));
   return true;
 }
-function racKoTexte_() {
+/* Motif donné au client (16/12/2026, demande de Bradley) : seulement pour les deux critères du cabinet
+   (CDD sans co-emprunteur, moins de 8 000 €) ; les autres cas gardent le texte sans motif. */
+function racKoTexte_(raison) {
+  var r = String(raison || ''), motif = '', suite = '';
+  if (/CDD|contractuel/i.test(r)) {
+    motif = 'En CDD, en intérim ou en contrat non titulaire, les banques demandent un co-emprunteur en CDI, fonctionnaire ou retraité, votre conjoint par exemple, pour étudier un regroupement de crédits.';
+    suite = 'Si vous empruntez à deux, vous pouvez refaire votre demande en l\'indiquant.';
+  } else if (/8 000/.test(r)) {
+    motif = 'Un regroupement de crédits n\'est possible qu\'à partir de 8 000 € de crédits en cours : en dessous, les banques n\'étudient pas le dossier.';
+  }
+  var l = ['Bonjour,', '', 'Il n\'est pas possible de donner suite à votre demande de regroupement de crédits.'];
+  if (motif) l.push('', motif);
+  if (suite) l.push('', suite);
   return {
     sujet: 'Votre demande de regroupement de crédits',
-    html: 'Bonjour,<br><br>Merci de votre intérêt pour Eloy.<br><br>Après vérification des éléments indiqués, il n\'est pas possible de donner suite à votre demande de regroupement de crédits.<br>',
-    texte: 'Bonjour,\n\nMerci de votre intérêt pour Eloy.\n\nAprès vérification des éléments indiqués, il n\'est pas possible de donner suite à votre demande de regroupement de crédits.\n'
+    html: l.map(function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }).join('<br>') + '<br>',
+    texte: l.join('\n') + '\n'
   };
 }
 /* Test : envoie le mail de refus à la boîte du cabinet */

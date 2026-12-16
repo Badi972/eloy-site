@@ -357,6 +357,8 @@ ul.checks.a-checks{flex-direction:column;align-items:flex-start;gap:10px}
 #rsim .rs-top{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:9px}
 #rsim .subnote{font-size:13px;color:var(--ink-3);margin-top:8px}
 #rsim .subnote.warn{color:var(--warn)}
+#rsim .rs-ko{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FFF1E6;color:#7A3300;font-size:14px;line-height:1.5}
+#rsim .rs-ko a{color:#C94F02;font-weight:700}
 #rsim .check-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink-2);cursor:pointer}
 #rsim .check-row input{width:17px;height:17px;margin-top:2px;accent-color:var(--blue);flex:none}
 #rsim input[type=range]{width:100%;accent-color:var(--blue);height:26px}

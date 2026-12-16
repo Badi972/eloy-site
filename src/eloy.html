@@ -364,6 +364,8 @@ ul.checks.a-checks{flex-direction:column;align-items:flex-start;gap:10px}
 #rsim .rs-top{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:9px}
 #rsim .subnote{font-size:13px;color:var(--ink-3);margin-top:8px}
 #rsim .subnote.warn{color:var(--warn)}
+#rsim .rs-ko{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FFF1E6;color:#7A3300;font-size:14px;line-height:1.5}
+#rsim .rs-ko a{color:#C94F02;font-weight:700}
 #rsim .check-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink-2);cursor:pointer}
 #rsim .check-row input{width:17px;height:17px;margin-top:2px;accent-color:var(--blue);flex:none}
 #rsim input[type=range]{width:100%;accent-color:var(--blue);height:26px}
@@ -2169,6 +2171,7 @@ button.is-sent::after{content:"";position:absolute;inset:-1.5px;border-radius:in
               <div class="dti-note">Le repère vertical marque le seuil de vigilance de 35 %.</div>
             </div>
             <button type="button" class="btn primary rsim-cta" id="simSubmit" aria-expanded="false" aria-controls="rsLead">Recevoir mon étude gratuite <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+            <div class="subnote warn rs-ko" id="racKoNote" role="alert" hidden></div>
             <div class="result-cta-note">Gratuit et sans engagement. Votre simulation est jointe à votre demande, votre conseiller vous rappelle sous 24 h.</div>
             <form class="rs-alt-form" id="rsLead" hidden novalidate>
               <p class="rs-lead-t">Vos coordonnées pour recevoir votre étude</p>
@@ -3234,12 +3237,14 @@ const PRODUCTS = {
   rachat:{u:"Regroupement de crédits",label:"Regroupement de crédits",mode:"etude",ic:"merge",
     pitch:"Regroupez vos crédits en une seule mensualité adaptée à votre budget.",
     fields:[
-      {id:"profil",label:"Situation professionnelle",type:"select",options:["Fonctionnaire","Salarié du privé (CDI)","Retraité","Profession libérale / santé","Indépendant / chef d'entreprise","Autre"],required:true},
+      {id:"profil",label:"Situation professionnelle",type:"select",options:["Fonctionnaire","Salarié du privé (CDI)","Salarié en CDD ou intérim","Retraité","Profession libérale / santé","Indépendant / chef d'entreprise","Autre"],required:true},
+      {id:"coemp",label:"Empruntez-vous avec un co-emprunteur ?",type:"chips",options:["Non","Oui"],required:true,full:true,hint:"Votre conjoint, par exemple, en CDI, fonctionnaire ou retraité.",
+        koFn:(v,d)=>/CDD|intérim/.test(d.profil||"")&&v==="Non"?"En CDD ou en intérim, les banques demandent un co-emprunteur (votre conjoint, par exemple) en CDI, fonctionnaire ou retraité pour étudier un regroupement de crédits : nous ne pouvons pas donner suite sans co-emprunteur.":""},
       {id:"logement",label:"Vous êtes",type:"chips",options:["Propriétaire","Locataire","Hébergé"],required:true},
       {id:"revenus",label:"Revenus nets mensuels du foyer",type:"money",required:true,min:500,placeholder:"3 200"},
       {id:"mensualites",label:"Total de vos mensualités de crédit",type:"money",required:true,min:1,placeholder:"1 450",hint:"Tous crédits confondus, y compris immobilier."},
       {id:"nbcredits",label:"Nombre de crédits en cours",type:"chips",options:["1","2","3","4","5 ou plus"],required:true,full:true},
-      {id:"crd",label:"Capital restant dû total",type:"money",required:true,min:1000,placeholder:"38 000"},
+      {id:"crd",label:"Capital restant dû total",type:"money",required:true,min:1000,placeholder:"38 000",koFn:v=>+v<8000?"Un regroupement de crédits n'est possible qu'à partir de 8 000 € de crédits en cours : en dessous, les banques n'étudient pas le dossier.":""},
       {id:"treso",label:"Besoin de trésorerie en plus",type:"money",placeholder:"0",hint:"Pour un projet ou des travaux, si besoin."},
       {id:"immo",label:"Un crédit immobilier est-il en cours ?",type:"chips",options:["Non","Oui"],required:true,full:true},
       {id:"indivision",label:"Votre bien est-il en indivision (succession) ?",type:"chips",options:["Non","Oui","Non concerné"],required:true,full:true},
@@ -4338,6 +4343,7 @@ function validate(root,fields,values){
     else if(!empty&&f.pattern&&!f.pattern.test(String(v).replace(/\s/g,""))) msg=f.patternMsg;
     else if(!empty&&f.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg="L'adresse doit contenir un @ et un domaine, par exemple vous@exemple.fr.";
     else if(!empty&&f.type==="tel"&&String(v).replace(/\D/g,"").length<9) msg="Indiquez un numéro complet, par exemple 0696 12 34 56.";
+    if(!msg&&!empty&&f.koFn){const k=f.koFn(v,values);if(k)msg=k;}   /* demande hors critères : motif affiché, envoi bloqué (16/12/2026) */
     if(msg){setErr(w,msg);first=first||w;}else clearErr(w);
   });
   if(first){first.scrollIntoView({block:"center"});const i=first.querySelector("input,select,.chip");i&&i.focus({preventScroll:true});}
@@ -4973,6 +4979,13 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",(
     g('simLegal').textContent='Estimation indicative à '+rate.toFixed(2).replace('.',',')+' % (taux médian constaté chez nos banques partenaires pour votre situation) sur '+years+' ans, hors frais de dossier, frais d\'intermédiation et assurance. Offre soumise à l\'étude de votre dossier et à l\'accord de la banque. Le regroupement peut augmenter la durée et le coût total du crédit. Attention ! Un crédit coûte de l\'argent et doit être remboursé.';
     last={rate:rate,operation:a.operation,newMonthly:nm,dtiBefore:before,dtiAfter:after,years:years};
     g('rsWa').href='https://wa.me/596696332909?text='+encodeURIComponent(summary());
+    /* Demande hors critères (16/12/2026) : motif affiché, pas d'envoi possible */
+    var ko=statutPro==='cdd'&&!coEmprunteur?'En CDD ou en intérim, les banques demandent un co-emprunteur (votre conjoint, par exemple) en CDI, fonctionnaire ou retraité pour étudier un regroupement de crédits : nous ne pouvons pas donner suite sans co-emprunteur. <a href="/guides/rachat-credit-cdd">Voir notre guide du rachat de crédits en CDD</a>.'
+      :crd>0&&crd<8000?'Un regroupement de crédits n\'est possible qu\'à partir de 8 000 € de crédits en cours : en dessous, les banques n\'étudient pas le dossier.':'';
+    var kn=g('racKoNote');kn.innerHTML=ko;kn.hidden=!ko;
+    var cb=g('simSubmit'),lf=g('rsLead'),ctn=kn.nextElementSibling;
+    cb.style.display=ko?'none':'';g('rsWa').style.display=ko?'none':'';if(ctn)ctn.style.display=ko?'none':'';
+    if(ko){lf.hidden=true;cb.setAttribute('aria-expanded','false');}
   }
   var addBtn=g('simAdd'),menu=g('simAddMenu');
   menu.innerHTML=Object.keys(PRODS).map(function(k){return '<button type="button" class="sim-add-item" role="menuitem" data-key="'+k+'"><span class="chip">'+PRODS[k].chip+'</span><span>'+PRODS[k].label+'</span></button>';}).join('');
@@ -4994,6 +5007,7 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",(
   cta.addEventListener('click',function(){lead.hidden=false;cta.setAttribute('aria-expanded','true');g('rsOk').hidden=true;setTimeout(function(){lead.scrollIntoView({block:'center',behavior:'smooth'});g('rsPrenom').focus({preventScroll:true});},30);});
   lead.addEventListener('submit',function(e){
     e.preventDefault();var err=g('rsErr');err.textContent='';
+    if(!g('racKoNote').hidden){lead.hidden=true;return;}
     var prenom=g('rsPrenom').value.trim(),nom=g('rsNom').value.trim(),tel=g('rsTel').value.trim(),mail=g('rsMail').value.trim(),prof=g('rsProf').value.trim();
     if(!prenom||!nom||!tel||!mail||!prof||!g('rsConsent').checked){err.textContent="Merci de remplir tous les champs et d'accepter d'être recontacté(e).";return;}
     if(tel.replace(/\D/g,'').length<10){err.textContent='Merci de vérifier votre numéro de téléphone (10 chiffres).';return;}
