@@ -14410,8 +14410,10 @@ function nouvellesDemandes_() {
   msgs.forEach(function (m) {
     var d = analyser(m.getPlainBody() || m.getBody().replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''));
     var ligne = [m.getDate(), m.getId(), d.type, d.nom, d.tel ? "'" + d.tel : '', d.email, d.territoire, '', '', '', '', '', ''];
-    var statut;
-    if (/^Questionnaire /i.test(d.type) && doublonContenu_(m)) {
+    var statut, fEvt = !/^Questionnaire /i.test(d.type) && ficheParDemande(d.type, d.metier);
+    if (fEvt && fEvt.cle === 'evenementiel' && noel_(m.getPlainBody() || m.getBody())) {
+      statut = 'À refuser : marché de Noël (refus catégorique d\'Albingia), aucun questionnaire envoyé';
+    } else if (/^Questionnaire /i.test(d.type) && doublonContenu_(m)) {
       statut = 'Doublon';
     } else if (/^Questionnaire /i.test(d.type)) {
       statut = 'Questionnaire reçu';
@@ -14730,6 +14732,8 @@ function avisDemande_(d, m, statut) {
      ['Suite', suite]].map(function (x) { return '<tr><td style="padding:3px 14px 3px 0;color:#5B6475;vertical-align:top">' + x[0] + '</td><td style="padding:3px 0"><b>' + (x[0] === 'Téléphone' || x[0] === 'E-mail' ? x[1] : esc_(x[1] || '')) + '</b></td></tr>'; }).join('') +
     '</table>' + (lignes.length ? '<br>' + lignes.map(function (x) { var i = x.indexOf(' : '); return i > 0 ? '<span style="color:#5B6475">' + esc_(x.slice(0, i)) + ' :</span> ' + esc_(x.slice(i + 3)) : esc_(x); }).join('<br>') : '') + '</div>';
   try { h = h.replace(/<\/div>$/, boutonsAvis_(d, m.getId(), statut) + '</div>'); } catch (e) { Logger.log('Boutons avis : ' + e); }
+  var noel = /marché de Noël/.test(statut);
+  if (noel) h = h.replace('<div style="' + F + '">', '<div style="' + F + '"><div style="margin-bottom:12px;background:#FDECEA;color:#B42318;border:1px solid #F5C2BC;border-radius:8px;padding:10px 12px"><b>MARCHÉ DE NOËL : REFUSÉ PAR ALBINGIA</b><br>Refus catégorique en assurance événementielle : à refuser directement.</div>');
   var t = 'Demande : ' + d.type + '\nNom : ' + nom + '\nTéléphone : ' + (d.tel || '') + '\nE-mail : ' + (d.email || '') + '\nSuite : ' + suite + '\n\n' + lignes.join('\n');
   var opts = { htmlBody: h, name: 'Site Eloy' };
   if (emailValide_(d.email)) opts.replyTo = d.email;
@@ -15864,12 +15868,16 @@ function reglesPlaisance_(rep, auj) {
   return { x: [], gfa: gfa, a: a, i: i };
 }
 /* Événementiel : points à vérifier qui ne sont pas des « Oui » (10/11/2026) */
+/* Marché de Noël : refus catégorique d'Albingia en assurance événementielle (Bradley, 16/12/2026) */
+function noel_(txt) { return /\bmarches?\s+de\s+noel\b/.test(sansAccent_(txt)); }
 function reglesEvenementiel_(rep) {
+  var x = [];
+  Object.keys(rep).forEach(function (k) { if (noel_(rep[k]) && !x.length) x.push([k, rep[k], 'Marché de Noël : refus catégorique d\'Albingia, à refuser directement']); });
   var a = [], c = rep['Lieu déclaré conforme par la commission de sécurité'], au = rep['Démarches pour les autorisations faites'];
   if (c && !/^Oui/.test(c)) a.push('Lieu non déclaré conforme par la commission de sécurité (réponse : ' + c + ')');
   if (au === 'Non') a.push('Démarches pour les autorisations non faites');
   if (rep['État des lieux d\'entrée'] === 'Non') a.push('Pas d\'état des lieux : franchise multipliée par trois sur les biens mis à disposition');
-  return { x: [], gfa: [], a: a, i: [] };
+  return { x: x, gfa: [], a: a, i: [] };
 }
 /* Dommages-ouvrage : limites de Groupe Leader, formule CG Classique (IPID DO, TRC, RCMO ; CG art. 6.1). Demande de Bradley du 13/11/2026 :
    coût total au-delà de 5 000 000 € et chantier à Saint-Martin ou Saint-Barthélemy signalés en orange. */
