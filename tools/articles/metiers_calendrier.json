@@ -68,17 +68,18 @@
       "mot_cle": "assurance décennale installateur photovoltaïque",
       "titre_indicatif": "Assurance décennale photovoltaïque et chauffe-eau solaire",
       "page_cible": "/solutions/rc-decennale",
-      "statut": "a_faire",
-      "slug": "assurance-decennale-photovoltaique"
+      "statut": "ecarte",
+      "slug": "assurance-decennale-photovoltaique",
+      "note": "Déjà traité par le guide /guides/installateur-photovoltaique-assurance-decennale (publié le 30/11/2026) : pas de seconde page sur le même mot-clé, sauf demande de Bradley."
     },
     {
       "ordre": 8,
-      "date": null,
+      "date": "2026-12-25",
       "metier": "carreleur",
       "mot_cle": "assurance décennale carreleur",
       "titre_indicatif": "Assurance décennale carreleur : sols, faïence, chapes et terrasses",
       "page_cible": "/solutions/rc-decennale",
-      "statut": "a_faire",
+      "statut": "programme",
       "slug": "assurance-decennale-carreleur"
     },
     {
