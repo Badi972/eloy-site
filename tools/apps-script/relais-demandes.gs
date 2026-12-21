@@ -14658,9 +14658,15 @@ function choixQuestionnaires_() {
   return ordre.reduce(function (r, g) { return r.concat(l.filter(function (c) { return c[0] === g; })); }, []);
 }
 function boutonsAvis_(d, id, statut) {
-  if (!emailValide_(d.email) || estRachat_(d.type) || estFinPro_(d.type) || !id) return '';
+  if (!emailValide_(d.email) || estRachat_(d.type) || !id) return '';
   var B = 'display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border:1px solid #c9d3e6;border-radius:6px;color:#0B1220;text-decoration:none;font-size:12px';
   var h = '<br><div style="border-top:1px solid #e3e8f0;padding-top:12px">';
+  /* Financement pro (21/12/2026, Bradley) : après l'appel, un bouton envoie la liste des pièces (au lieu de poser l'étiquette) */
+  if (estFinPro_(d.type)) {
+    h += '<b>Après l\'appel, si le dossier peut passer, envoyer la liste des pièces :</b><br><br>';
+    ['cb', 'gi', 'mx'].forEach(function (k) { h += '<a href="' + lienBouton_(id, 'fin', k) + '" style="' + B + '"><b>' + esc_(FINPRO.TYPES[k]) + '</b></a>'; });
+    return h + '<div style="color:#5B6475;font-size:12px;margin-top:4px">Page de confirmation avant l\'envoi. Relances automatiques à J+3 et J+7.</div></div>';
+  }
   if (statut === 'Lien prévu' || statut === 'Lien envoyé') {
     h += '<a href="' + lienBouton_(id, 'stop') + '" style="' + B + ';border-color:#e0a3a3;color:#a32d2d"><b>⛔ Stop</b> : ' +
       (statut === 'Lien prévu' ? 'ne rien envoyer au client' : 'annuler la relance') + '</a><br><br>';
@@ -14679,10 +14685,12 @@ function boutonsAvis_(d, id, statut) {
 function boutonResultat_(p) {
   var R = function (titre, texte, confirmer) { return { ok: true, titre: titre, texte: texte, confirmer: !!confirmer }; };
   var a = String(p.a || ''), id = String(p.id || ''), t = String(p.t || '');
-  if (!/^(stop|env)$/.test(a) || !id || String(p.k || '') !== jetonBouton_(id, a, t)) return R('Lien non valide', 'Ce lien n\'est pas reconnu. Rien n\'a été fait.');
+  if (!/^(stop|env|fin)$/.test(a) || !id || String(p.k || '') !== jetonBouton_(id, a, t)) return R('Lien non valide', 'Ce lien n\'est pas reconnu. Rien n\'a été fait.');
   if (a === 'env' && !ficheParDemande(t) && !pjParDemande(t)) return R('Questionnaire inconnu', 'Rien n\'a été fait.');
+  if (a === 'fin' && !FINPRO.TYPES[t]) return R('Type inconnu', 'Rien n\'a été fait.');
   var sh = feuille_(), r = lignes_(sh).filter(function (x) { return String(x.v[1]) === id; })[0];
   if (!r) return R('Demande introuvable', 'Cette demande n\'est plus dans le tableau des demandes du site. Rien n\'a été fait.');
+  if (a === 'fin') return finBouton_(p, sh, r, R);
   var v = r.v, nom = String(v[3] || ''), email = String(v[5] || '').toLowerCase(), statut = String(v[7] || '');
   var parti = BOUTONS.ENVOYES.test(statut) || v[8] instanceof Date;
   if (String(p.ok || '') !== '1') {
@@ -16373,7 +16381,7 @@ function finAgenda_(d, k, date, msg) {
   var deb = finCreneau_(date || new Date()), nom = String(d.nom || '').trim() || d.email || 'client';
   var ev = CalendarApp.getDefaultCalendar().createEvent('Appeler ' + nom + ' – financement pro (' + FINPRO.TYPES[k] + ')', deb, new Date(deb.getTime() + 15 * 60000), {
     description: 'Demande du site : ' + (d.type || '') + '\nTéléphone : ' + (d.tel || '') + '\nE-mail : ' + (d.email || '') + '\nTerritoire : ' + (d.territoire || '') +
-      (msg ? '\n\n' + msg : '') + '\n\nAprès l\'appel, si le dossier peut passer : étiquette « ' + AUTO.PREFIXE + FINPRO.TYPES[k] + ' » (ou l\'autre type) sur la notification « Demande – … » : la liste des pièces part au client.'
+      (msg ? '\n\n' + msg : '') + '\n\nAprès l\'appel, si le dossier peut passer : bouton « ' + FINPRO.TYPES[k] + ' » (ou un autre type) en bas de la notification « Demande – … » : la liste des pièces part au client.'
   });
   try { ev.addPopupReminder(10); } catch (e) {}
 }
@@ -16382,7 +16390,7 @@ function finBandeau_(d, corps) {
   var k = finGenre_(d.type + ' ' + corps);
   return '<div style="margin-bottom:12px;background:#FFF4E5;color:#8A4B00;border:1px solid #F5D3A6;border-radius:8px;padding:10px 12px">' +
     '<b>À APPELER – FINANCEMENT PRO (' + esc_(FINPRO.TYPES[k].toUpperCase()) + ')</b><br>Aucun mail envoyé au client. Rendez-vous « Appeler … » ajouté dans l\'agenda.<br>' +
-    'Après l\'appel, si le dossier peut passer : étiquette « ' + esc_(AUTO.PREFIXE + FINPRO.TYPES[k]) + ' » sur ce mail (ou « …/Crédit-bail », « …/Girardin », « …/Girardin et crédit-bail ») : ' +
+    'Après l\'appel, si le dossier peut passer : bouton en bas de ce mail (ou étiquette « ' + esc_(AUTO.PREFIXE + FINPRO.TYPES[k]) + ' ») : ' +
     'la liste des pièces part au client, avec relances à J+3 et J+7.</div>';
 }
 
@@ -16444,6 +16452,26 @@ function finRelances_() {
       sh.getRange(r.n, C_FIN['État'], 1, 4).setValues([['Relancé', dt, nb + 1, new Date()]]);
     } catch (e) { Logger.log('Relance financement pro ' + email + ' : ' + e); }
   });
+}
+
+/* Bouton « Crédit-bail / Girardin / Girardin et crédit-bail » de la notification (21/12/2026) : confirmation, puis mail des pièces */
+function finBouton_(p, sh, r, R) {
+  var k = String(p.t || ''), v = r.v, nom = String(v[3] || ''), email = String(v[5] || '').toLowerCase();
+  if (!emailValide_(email)) return R('Adresse invalide', 'L\'adresse du client n\'est pas valide. Rien n\'a été fait.');
+  if (String(p.ok || '') !== '1') return R('Confirmer', 'Envoyer à ' + nom + ' (' + email + ') la liste des pièces « ' + FINPRO.TYPES[k] + ' » ?', true);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return R('Réessayez', 'Le script est occupé, réessayez dans une minute. Rien n\'a été fait.');
+  try {
+    if (finDejaEnvoye_(email, k)) return R('Déjà fait', 'La liste des pièces « ' + FINPRO.TYPES[k] + ' » est déjà partie à ' + nom + '. Rien n\'a été renvoyé.');
+    var d = { nom: nom, email: email };
+    finEnvoyer_(d, k, null, 0);
+    finNoter_(d, k);
+    sh.getRange(r.n, 8).setValue('Pièces demandées');
+    return R('C\'est envoyé', 'La liste des pièces « ' + FINPRO.TYPES[k] + ' » est partie à ' + nom + ' (' + email + '). Relances automatiques à J+3 et J+7 s\'il n\'envoie rien.');
+  } catch (e) {
+    Logger.log('Bouton financement pro ' + email + ' : ' + e);
+    return R('Erreur', 'L\'envoi n\'a pas pu se faire : ' + String(e));
+  } finally { lock.releaseLock(); }
 }
 
 /* Tests : les 3 mails à TEST_DEST (propriété du script) ou à bradleyvillages@gmail.com */
