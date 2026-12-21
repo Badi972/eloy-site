@@ -14322,6 +14322,7 @@ var FOND_ = [
   ['Vœux', function () { voeux_(); }],
   ['Campagne fiscale', function () { campagneFiscale_(); }],
   ['Rachat de crédits', function () { racRelances_(); }],
+  ['Financement pro', function () { finRelances_(); }],
   ['Rangement des demandes', function () { rangerAvis_(); }],
   ['Contacts Google', function () { contactsAuto_(true); }]
 ];
@@ -14421,6 +14422,9 @@ function nouvellesDemandes_() {
       try { var ln_ = lieuNaissance_(d.type, m.getBody() || m.getPlainBody()); ligne[11] = ln_[0]; ligne[12] = ln_[1]; } catch (e) { Logger.log('Lieu de naissance : ' + e); }
       marquerQuestionnaireRecu_(sh, d.email, m.getDate());
       try { envoyerRecap_(d, m.getBody() || m.getPlainBody()); m.markRead(); } catch (e) { Logger.log('Récapitulatif : ' + e); }
+    } else if (estFinPro_(d.type)) {
+      /* Financement pro (21/12/2026) : rien n'est envoyé au client, Bradley l'appelle d'abord */
+      statut = finAppelEnCours_(d.email) ? 'Doublon' : 'À appeler';
     } else if (pjParDemande(d.type, d.metier)) {
       if (pjParDemande(d.type, d.metier).metiers) { d.type = d.type + ' | ' + d.metier; ligne[2] = d.type; }
       if (!emailValide_(d.email)) statut = 'E-mail invalide';
@@ -14458,6 +14462,7 @@ function nouvellesDemandes_() {
     ligne[7] = statut;
     /* Demande simple du site : mail à Bradley avec le nom du client dans l'objet (08/11/2026) */
     if (!/^Questionnaire /i.test(d.type) && statut !== 'Doublon') { try { avisDemande_(d, m, statut); m.markRead(); } catch (e) { Logger.log('Avis demande : ' + e); } }
+    if (statut === 'À appeler') { try { finSite_(d, m); } catch (e) { Logger.log('Financement pro : ' + e); } }
     if (d.financement && emailValide_(d.email)) { try { noterAccord_(d, m.getDate()); } catch (e) { Logger.log('Accord financement : ' + e); } }
     sh.appendRow(ligne);
     vus[m.getId()] = 1;
@@ -14490,18 +14495,11 @@ function etiquettes_() {
     lab.getThreads(0, 20).forEach(function (th) {
       if (tropLong_(270000)) return;
       sh = sh || feuille_();
-      var msgs = th.getMessages(), client = null;
-      for (var i = msgs.length - 1; i >= 0 && !client; i--) if (!estCabinet_(msgs[i].getFrom())) client = msgs[i];
+      /* Client du fil : expéditeur, destinataire d'un mail de Bradley (09/11/2026) ou notification du site (21/12/2026) */
+      var c = clientEtiquette_(th), client = c ? c.msg : null;
       th.removeLabel(lab);
-      /* Mail écrit par Bradley au client (après un appel, depuis le téléphone par exemple) : on prend le destinataire et on envoie un nouveau mail (09/11/2026) */
-      var dest = '';
-      if (!client) {
-        var tos = String(msgs[msgs.length - 1].getTo() || '').split(',').filter(function (a) { return a.trim() && !estCabinet_(a); });
-        dest = tos.length ? tos[0].trim() : '';
-      }
-      if (!client && !dest) { th.addLabel(etiquette_(AUTO.ERREUR)); return; }
-      var from = client ? client.getFrom() : dest, m = from.match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>/);
-      var d = { type: fiche.declencheurs[0] + (fiche.metiers ? ' | ' + fiche.metiers[0] : ''), nom: (m ? m[1] : '').trim(), email: (m ? m[2] : from).trim().toLowerCase(), tel: '', territoire: '', source: 'mail' };
+      if (!c) { th.addLabel(etiquette_(AUTO.ERREUR)); return; }
+      var d = { type: fiche.declencheurs[0] + (fiche.metiers ? ' | ' + fiche.metiers[0] : ''), nom: c.nom, email: c.email, tel: '', territoire: '', source: 'mail' };
       if (!emailValide_(d.email)) { th.addLabel(etiquette_(AUTO.ERREUR)); return; }
       if (!dejaEnvoye_(sh, d.email, d.type)) {
         if (PJ[fiche.cle]) envoyerPJ_(d, false, client); else envoyerLien_(d, false, client);
@@ -14519,18 +14517,10 @@ function etiquettes_() {
   else labR.getThreads(0, 20).forEach(function (th) {
     if (tropLong_(270000)) return;
     sh = sh || feuille_();
-    var msgs = th.getMessages(), client = null;
-    for (var i = msgs.length - 1; i >= 0 && !client; i--) if (!estCabinet_(msgs[i].getFrom())) client = msgs[i];
+    var c = clientEtiquette_(th), client = c ? c.msg : null;
     th.removeLabel(labR);
-    /* Mail écrit par Bradley au client (après un appel) : on prend le destinataire et on envoie un nouveau mail */
-    var dest = '';
-    if (!client) {
-      var tos = String(msgs[msgs.length - 1].getTo() || '').split(',').filter(function (a) { return a.trim() && !estCabinet_(a); });
-      dest = tos.length ? tos[0].trim() : '';
-    }
-    if (!client && !dest) { th.addLabel(etiquette_(AUTO.ERREUR)); return; }
-    var from = client ? client.getFrom() : dest, m = from.match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>/);
-    var d = { type: 'Regroupement de crédits', nom: (m ? m[1] : '').trim(), email: (m ? m[2] : from).trim().toLowerCase(), tel: '', territoire: '', source: 'mail' };
+    if (!c) { th.addLabel(etiquette_(AUTO.ERREUR)); return; }
+    var d = { type: 'Regroupement de crédits', nom: c.nom, email: c.email, tel: '', territoire: '', source: 'mail' };
     if (!emailValide_(d.email)) { th.addLabel(etiquette_(AUTO.ERREUR)); return; }
     if (!dejaEnvoye_(sh, d.email, d.type)) {
       envoyerRachatLien_(d, false, client);
@@ -14539,7 +14529,31 @@ function etiquettes_() {
     }
     th.addLabel(etiquette_(AUTO.FAIT));
   });
+  /* Financement pro (21/12/2026) : liste des pièces après l'appel de Bradley */
+  if (!tropLong_(240000)) n += finEtiquettes_();
   return n;
+}
+
+/* Client d'un fil étiqueté par Bradley (21/12/2026) : dernier expéditeur hors cabinet ; sinon destinataire du dernier mail
+   écrit par Bradley (après un appel) ; sinon notification du site (« Demande – … », « Nouvelle demande site Eloy – … ») :
+   adresse « Répondre à » ou ligne « E-mail : » du texte. msg = mail du client auquel répondre dans le fil (sinon nouveau mail). */
+function clientEtiquette_(th) {
+  var msgs = th.getMessages(), i;
+  var lire = function (from, msg, nom) {
+    var x = String(from).match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>/);
+    return { msg: msg, nom: String(nom || (x ? x[1] : '')).trim(), email: String(x ? x[2] : from).trim().toLowerCase() };
+  };
+  for (i = msgs.length - 1; i >= 0; i--) if (!estCabinet_(msgs[i].getFrom())) return lire(msgs[i].getFrom(), msgs[i]);
+  var tos = String(msgs[msgs.length - 1].getTo() || '').split(',').filter(function (a) { return a.trim() && !estCabinet_(a); });
+  if (tos.length) return lire(tos[0].trim(), null);
+  for (i = msgs.length - 1; i >= 0; i--) {
+    var corps = String(msgs[i].getPlainBody() || ''), nm = corps.match(/^\s*Nom\s*:\s*(.+)$/m);
+    var nom = nm && !/nom non indiqu/.test(nm[1]) ? nm[1] : '', rt = String(msgs[i].getReplyTo() || '');
+    if (rt && !estCabinet_(rt)) return lire(rt, null, nom);
+    var me = corps.match(/^\s*E-?mail\s*:\s*([^\s<>]+@[^\s<>]+)/mi);
+    if (me && !estCabinet_(me[1])) return lire(me[1], null, nom);
+  }
+  return null;
 }
 
 /* Le site envoie parfois deux fois la même demande à quelques secondes d'écart */
@@ -14644,7 +14658,7 @@ function choixQuestionnaires_() {
   return ordre.reduce(function (r, g) { return r.concat(l.filter(function (c) { return c[0] === g; })); }, []);
 }
 function boutonsAvis_(d, id, statut) {
-  if (!emailValide_(d.email) || estRachat_(d.type) || !id) return '';
+  if (!emailValide_(d.email) || estRachat_(d.type) || estFinPro_(d.type) || !id) return '';
   var B = 'display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border:1px solid #c9d3e6;border-radius:6px;color:#0B1220;text-decoration:none;font-size:12px';
   var h = '<br><div style="border-top:1px solid #e3e8f0;padding-top:12px">';
   if (statut === 'Lien prévu' || statut === 'Lien envoyé') {
@@ -14723,7 +14737,7 @@ function avisDemande_(d, m, statut) {
   var lignes = msg.split('\n').map(function (x) { return x.trim(); }).filter(String)
     .filter(function (x) { return !/^Type de demande\s*:/i.test(x); });
   var nom = String(d.nom || '').trim() || '(nom non indiqué)';
-  var suite = estRachat_(d.type) ? (statut === 'Lien envoyé' ? 'lien de l\'étude complète envoyé au client' : statut === 'Lien prévu' ? 'fiche découverte proposée sur le site ; lien envoyé au client 15 minutes après la demande, sauf si la fiche est déjà reçue' : statut) :
+  var suite = estFinPro_(d.type) ? 'à appeler avant tout mail au client (financement pro)' : estRachat_(d.type) ? (statut === 'Lien envoyé' ? 'lien de l\'étude complète envoyé au client' : statut === 'Lien prévu' ? 'fiche découverte proposée sur le site ; lien envoyé au client 15 minutes après la demande, sauf si la fiche est déjà reçue' : statut) :
     (ficheParDemande(d.type) || pjParDemande(d.type) || evtPdf_(d.type)) ? (statut === 'Lien envoyé' ? (pjParDemande(d.type) && !ficheParDemande(d.type) ? 'mail des éléments à transmettre envoyé au client' : 'questionnaire envoyé au client') : statut === 'Lien prévu' ? 'questionnaire proposé sur le site ; lien envoyé au client 15 minutes après la demande, sauf si le questionnaire est déjà reçu' : statut) : 'à traiter';
   var F = 'font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#0B1220;line-height:1.55';
   var tel = String(d.tel || '').replace(/[^\d+]/g, '');
@@ -14732,6 +14746,7 @@ function avisDemande_(d, m, statut) {
      ['Suite', suite]].map(function (x) { return '<tr><td style="padding:3px 14px 3px 0;color:#5B6475;vertical-align:top">' + x[0] + '</td><td style="padding:3px 0"><b>' + (x[0] === 'Téléphone' || x[0] === 'E-mail' ? x[1] : esc_(x[1] || '')) + '</b></td></tr>'; }).join('') +
     '</table>' + (lignes.length ? '<br>' + lignes.map(function (x) { var i = x.indexOf(' : '); return i > 0 ? '<span style="color:#5B6475">' + esc_(x.slice(0, i)) + ' :</span> ' + esc_(x.slice(i + 3)) : esc_(x); }).join('<br>') : '') + '</div>';
   try { h = h.replace(/<\/div>$/, boutonsAvis_(d, m.getId(), statut) + '</div>'); } catch (e) { Logger.log('Boutons avis : ' + e); }
+  if (statut === 'À appeler') h = h.replace('<div style="' + F + '">', '<div style="' + F + '">' + finBandeau_(d, txt));
   var noel = /marché de Noël/.test(statut);
   if (noel) h = h.replace('<div style="' + F + '">', '<div style="' + F + '"><div style="margin-bottom:12px;background:#FDECEA;color:#B42318;border:1px solid #F5C2BC;border-radius:8px;padding:10px 12px"><b>MARCHÉ DE NOËL : REFUSÉ PAR ALBINGIA</b><br>Refus catégorique en assurance événementielle : à refuser directement.</div>');
   var t = 'Demande : ' + d.type + '\nNom : ' + nom + '\nTéléphone : ' + (d.tel || '') + '\nE-mail : ' + (d.email || '') + '\nSuite : ' + suite + '\n\n' + lignes.join('\n');
@@ -16224,6 +16239,221 @@ function esc_(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '
 function testerMail() {
   envoyerLien_({ type: 'Assurance habitation', nom: 'Test Eloy', tel: '0696000000', email: Session.getActiveUser().getEmail() }, false);
 }
+
+/* ======================================================================================================
+   FINANCEMENT PRO : crédit-bail et Girardin industriel (21/12/2026, décision de Bradley)
+   - Demande du site : AUCUN mail au client. En financement pro, on ne sait pas encore si le dossier peut passer :
+     Bradley appelle d'abord le client. Notification « Demande – … » avec le bandeau « À appeler », créneau de 15 min
+     « Appeler … » dans Google Agenda dans les 24 h, ligne dans l'onglet « Financement pro » (état « À appeler »).
+   - Après l'appel, si ça peut passer : étiquette « 0. ENVOYER LE QUESTIONNAIRE/Crédit-bail », « …/Girardin » ou
+     « …/Girardin et crédit-bail » sur la notification, sur le mail du client ou sur un mail écrit au client.
+     Le mail des pièces part (mêmes textes que les modèles Gmail « 1 - Pièces … » du 21/12/2026).
+   - Relances des pièces à J+3 et J+7 (passages de 10 h et 17 h), arrêtées dès que le client écrit.
+   - Si ça ne passe pas : aucune étiquette, rien n'est envoyé ; Bradley peut mettre « Sans suite » dans l'onglet.
+   Rien ne part dans Assurevo (décision du 07/11/2026).
+   ====================================================================================================== */
+var FINPRO = {
+  ONGLET: 'Financement pro',
+  ENT: ['Date', 'Nom', 'E-mail', 'Téléphone', 'Territoire', 'Type', 'Source', 'État', 'Pièces demandées le', 'Relances', 'Dernière relance', 'Message'],
+  RELANCES_J: [3, 7], HEURES: [8, 19],
+  TYPES: { cb: 'Crédit-bail', gi: 'Girardin', mx: 'Girardin et crédit-bail' },
+  ENVOYES: /^(Pièces demandées|Relancé|Réponse reçue)/
+};
+var C_FIN = {}; FINPRO.ENT.forEach(function (h, i) { C_FIN[h] = i + 1; });
+
+function estFinPro_(type) {
+  type = String(type || '');
+  return !/^Questionnaire /i.test(type) && !estRachat_(type) && /cr[ée]dit[- ]?bail|girardin|d[ée]fiscalisation|financement pro/i.test(type);
+}
+/* Crédit-bail, Girardin ou les deux, d'après la demande, la page du site et le message ; dans le doute : les deux */
+function finGenre_(txt) {
+  var t = sansAccent_(txt), cb = /credit[- ]?bail|leasing|location financiere/.test(t), gi = /girardin|defiscalis/.test(t);
+  return cb && !gi ? 'cb' : gi && !cb ? 'gi' : 'mx';
+}
+function ongletFin_() { return onglet_(FINPRO.ONGLET, FINPRO.ENT); }
+function finRows_(sh) {
+  var n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, FINPRO.ENT.length).getValues().map(function (v, i) { return { n: i + 2, v: v }; });
+}
+function finGet_(v, h) { return v[C_FIN[h] - 1]; }
+
+/* ---------- Textes des mails (validés par Bradley : modèles Gmail « 1 - Pièces Crédit-bail / Girardin / Girardin et crédit-bail ») ----------
+   Blocs : chaîne = paragraphe (**gras**), tableau = liste à puces, { b: '…' } = paragraphe entier en gras. */
+var FIN_MAILS = {
+  cb: { sujet: 'Votre financement en crédit-bail – éléments à me transmettre', credit: true, blocs: [
+    'Afin d\'étudier le financement de votre matériel en **crédit-bail**, merci de me transmettre en réponse à ce mail, en une seule fois et en PDF lisibles :',
+    ['la facture pro forma du matériel, datée et signée par le fournisseur', 'la pièce d\'identité du dirigeant et de chaque associé (recto verso)',
+     'les statuts à jour', 'le Kbis de moins de 3 mois', 'les bilans des 2 derniers exercices',
+     'les relevés bancaires professionnels des 3 derniers mois (toutes les pages)', 'le RIB professionnel',
+     'le dernier avis d\'imposition de la personne qui se portera caution'],
+    'Si votre société a moins d\'un an : à la place des bilans, un prévisionnel sur 5 ans signé (idéalement visé par votre expert-comptable), les relevés bancaires depuis l\'ouverture du compte et les attestations de régularité fiscale et sociale de moins de 3 mois.',
+    'Si vous en avez : un bilan prévisionnel et les contrats ou marchés obtenus.',
+    'Je vous transmettrai ensuite la fiche de renseignements de la caution à compléter.'] },
+  gi: { sujet: 'Votre matériel en Girardin industriel – éléments à me transmettre', credit: false, blocs: [
+    'Afin d\'étudier votre projet en **Girardin industriel**, merci de me transmettre en réponse à ce mail, en une seule fois et en PDF lisibles :',
+    ['la facture pro forma du matériel neuf, datée et signée par le fournisseur (marque, modèle, référence, prix HT)',
+     'la pièce d\'identité du dirigeant et de chaque associé', 'le Kbis de moins de 3 mois (ou la carte d\'artisan)',
+     'les bilans des 2 derniers exercices signés par l\'expert-comptable',
+     'les relevés bancaires professionnels des 3 derniers mois (toutes les pages)', 'le RIB professionnel',
+     'l\'attestation de régularité fiscale de moins de 3 mois', 'l\'attestation de vigilance URSSAF'],
+    'Pour un artisan, ajoutez : les avis d\'imposition des 2 dernières années et le bordereau de situation fiscale de moins de 3 mois (à demander à votre service des impôts).',
+    'Pour une société, ajoutez : les statuts à jour et enregistrés, le justificatif de dépôt au greffe des 5 derniers bilans et le PV d\'assemblée approuvant les derniers comptes.',
+    { b: 'Important : le matériel doit être neuf et ne pas encore être commandé. Merci de ne rien signer avec le fournisseur avant mon retour.' }] },
+  mx: { sujet: 'Votre matériel en Girardin industriel et crédit-bail – éléments à me transmettre', credit: true, blocs: [
+    'Afin d\'étudier votre projet en **Girardin industriel**, avec le financement du reste en **crédit-bail**, merci de me transmettre en réponse à ce mail, en une seule fois et en PDF lisibles :',
+    ['la facture pro forma du matériel neuf, datée et signée par le fournisseur (marque, modèle, référence, prix HT)',
+     'la pièce d\'identité du dirigeant et de chaque associé (recto verso)', 'le Kbis de moins de 3 mois (ou la carte d\'artisan)',
+     'les statuts à jour et enregistrés', 'les bilans des 2 derniers exercices signés par l\'expert-comptable',
+     'les relevés bancaires professionnels des 3 derniers mois (toutes les pages)', 'le RIB professionnel',
+     'l\'attestation de régularité fiscale de moins de 3 mois', 'l\'attestation de vigilance URSSAF',
+     'le dernier avis d\'imposition de la personne qui se portera caution'],
+    'Pour un artisan, ajoutez : les avis d\'imposition des 2 dernières années et le bordereau de situation fiscale de moins de 3 mois (à demander à votre service des impôts).',
+    'Pour une société, ajoutez : le justificatif de dépôt au greffe des 5 derniers bilans et le PV d\'assemblée approuvant les derniers comptes.',
+    'Je vous transmettrai ensuite la fiche de renseignements de la caution à compléter.',
+    { b: 'Important : le matériel doit être neuf et ne pas encore être commandé. Merci de ne rien signer avec le fournisseur avant mon retour.' }] }
+};
+/* Mail des pièces (relance : 1 ou 2) → { sujet, html, texte } */
+function finMail_(k, relance) {
+  var M = FIN_MAILS[k], blocs = M.blocs.slice();
+  if (relance) blocs[0] = 'Sauf erreur, je n\'ai pas encore reçu les éléments pour étudier votre projet. Pour rappel, merci de me transmettre en réponse à ce mail, en PDF lisibles :';
+  blocs.push('Dès réception, je lance l\'étude et je reviens vers vous rapidement.');
+  if (M.credit) blocs.push({ b: mentionCredit_() });
+  var h = ['Bonjour,'], t = ['Bonjour,'];
+  blocs.forEach(function (b) {
+    if (Array.isArray(b)) {
+      h.push(b.map(function (x) { return '- ' + esc_(x); }).join('<br>'));
+      t.push(b.map(function (x) { return '- ' + x; }).join('\n'));
+    } else if (typeof b === 'object') {
+      h.push('<b>' + esc_(b.b) + '</b>'); t.push(b.b);
+    } else {
+      h.push(esc_(b).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')); t.push(b.replace(/\*\*/g, ''));
+    }
+  });
+  var F = 'font-family:verdana,sans-serif;font-size:small;color:#222222';
+  return {
+    sujet: (relance ? 'Rappel – ' : '') + M.sujet,
+    html: '<div dir="ltr"><div style="' + F + '">' + h.join('<br><br>') + '</div><br><div style="' + F + '">Bien à vous,</div><br>' + sig_() + '</div>',
+    texte: t.join('\n\n') + '\n\nBien à vous,\n\nBradley Village\nCourtier en assurances et crédits\n06 96 33 29 09\ncontact@eloy-assurances-patrimoine.fr\n\n' +
+      'Eloy, SARL · Intermédiaire en assurance et en opérations de banque · ORIAS n° 23 000 527 (www.orias.fr). ' + mentionCredit_()
+  };
+}
+function finEnvoyer_(d, k, msgClient, relance) {
+  var M = finMail_(k, relance), opts = { htmlBody: M.html, premier: !relance, prenom: decouperNom_(d.nom).prenom };
+  if (msgClient) repondre_(msgClient, M.texte, opts); else envoiClient_(d.email, M.sujet, M.texte, opts);
+}
+
+/* ---------- Demande reçue du site : à appeler ---------- */
+function finSite_(d, m) {
+  var corps = String(m.getPlainBody() || m.getBody().replace(/<[^>]+>/g, ' '));
+  var k = finGenre_(d.type + ' ' + corps), mm = corps.match(/Message:\s*([\s\S]*?)\n\s*(?:Consentement:|$)/);
+  var msg = (mm ? mm[1] : '').replace(/\s+/g, ' ').trim().slice(0, 500);
+  ongletFin_().appendRow([m.getDate(), d.nom || '', String(d.email || '').toLowerCase(), d.tel ? "'" + d.tel : '', d.territoire || '',
+    FINPRO.TYPES[k], 'Site', 'À appeler', '', 0, '', msg]);
+  try { finAgenda_(d, k, m.getDate(), msg); } catch (e) { Logger.log('Agenda financement pro : ' + e); }
+}
+/* Même client déjà « À appeler » depuis moins de 3 jours : pas de deuxième rendez-vous ni de deuxième notification */
+function finAppelEnCours_(email) {
+  email = String(email || '').toLowerCase();
+  if (!emailValide_(email)) return false;
+  return finRows_(ongletFin_()).some(function (r) {
+    var dt = finGet_(r.v, 'Date');
+    return String(finGet_(r.v, 'E-mail')).toLowerCase() === email && finGet_(r.v, 'État') === 'À appeler' && dt instanceof Date && Date.now() - dt.getTime() < 3 * 86400000;
+  });
+}
+/* Créneau de 15 min dans les 24 h : 1 h après la demande, arrondi au quart d'heure, entre 8 h et 18 h (sinon 8 h 30 le matin suivant) */
+function finCreneau_(t) {
+  var x = new Date(Math.ceil((t.getTime() + 3600000) / 900000) * 900000);
+  var h = Number(Utilities.formatDate(x, CFG.FUSEAU, 'H')) + Number(Utilities.formatDate(x, CFG.FUSEAU, 'm')) / 60;
+  if (h >= 8 && h <= 17.75) return x;
+  var j = Utilities.formatDate(h < 8 ? x : new Date(x.getTime() + 86400000), CFG.FUSEAU, 'yyyy-MM-dd');
+  return new Date(j + 'T08:30:00-04:00');
+}
+function finAgenda_(d, k, date, msg) {
+  var deb = finCreneau_(date || new Date()), nom = String(d.nom || '').trim() || d.email || 'client';
+  var ev = CalendarApp.getDefaultCalendar().createEvent('Appeler ' + nom + ' – financement pro (' + FINPRO.TYPES[k] + ')', deb, new Date(deb.getTime() + 15 * 60000), {
+    description: 'Demande du site : ' + (d.type || '') + '\nTéléphone : ' + (d.tel || '') + '\nE-mail : ' + (d.email || '') + '\nTerritoire : ' + (d.territoire || '') +
+      (msg ? '\n\n' + msg : '') + '\n\nAprès l\'appel, si le dossier peut passer : étiquette « ' + AUTO.PREFIXE + FINPRO.TYPES[k] + ' » (ou l\'autre type) sur la notification « Demande – … » : la liste des pièces part au client.'
+  });
+  try { ev.addPopupReminder(10); } catch (e) {}
+}
+/* Bandeau de la notification « Demande – … » */
+function finBandeau_(d, corps) {
+  var k = finGenre_(d.type + ' ' + corps);
+  return '<div style="margin-bottom:12px;background:#FFF4E5;color:#8A4B00;border:1px solid #F5D3A6;border-radius:8px;padding:10px 12px">' +
+    '<b>À APPELER – FINANCEMENT PRO (' + esc_(FINPRO.TYPES[k].toUpperCase()) + ')</b><br>Aucun mail envoyé au client. Rendez-vous « Appeler … » ajouté dans l\'agenda.<br>' +
+    'Après l\'appel, si le dossier peut passer : étiquette « ' + esc_(AUTO.PREFIXE + FINPRO.TYPES[k]) + ' » sur ce mail (ou « …/Crédit-bail », « …/Girardin », « …/Girardin et crédit-bail ») : ' +
+    'la liste des pièces part au client, avec relances à J+3 et J+7.</div>';
+}
+
+/* ---------- Étiquettes posées par Bradley après l'appel ---------- */
+function finEtiquettes_() {
+  var n = 0;
+  Object.keys(FINPRO.TYPES).forEach(function (k) {
+    var nomLab = AUTO.PREFIXE + FINPRO.TYPES[k], lab = GmailApp.getUserLabelByName(nomLab);
+    if (!lab) { etiquette_(nomLab); return; }
+    lab.getThreads(0, 20).forEach(function (th) {
+      if (tropLong_(270000)) return;
+      var c = clientEtiquette_(th);
+      th.removeLabel(lab);
+      if (!c) { th.addLabel(etiquette_(AUTO.ERREUR)); return; }
+      var d = { nom: c.nom, email: c.email, tel: '', territoire: '' };
+      if (!emailValide_(d.email)) { th.addLabel(etiquette_(AUTO.ERREUR)); return; }
+      if (!finDejaEnvoye_(d.email, k)) { finEnvoyer_(d, k, c.msg, 0); finNoter_(d, k); n++; }
+      th.addLabel(etiquette_(AUTO.FAIT));
+    });
+  });
+  return n;
+}
+function finDejaEnvoye_(email, k) {
+  var limite = Date.now() - 30 * 24 * 3600 * 1000;
+  return finRows_(ongletFin_()).some(function (r) {
+    var v = r.v, dt = finGet_(v, 'Pièces demandées le');
+    return String(finGet_(v, 'E-mail')).toLowerCase() === email && finGet_(v, 'Type') === FINPRO.TYPES[k] &&
+      FINPRO.ENVOYES.test(String(finGet_(v, 'État'))) && dt instanceof Date && dt.getTime() > limite;
+  });
+}
+/* Ligne « À appeler » du même client mise à jour, sinon nouvelle ligne (demande reçue par mail ou par téléphone) */
+function finNoter_(d, k) {
+  var sh = ongletFin_(), r = finRows_(sh).filter(function (x) {
+    return String(finGet_(x.v, 'E-mail')).toLowerCase() === d.email && /^À appeler/.test(String(finGet_(x.v, 'État')));
+  }).pop();
+  var now = new Date();
+  if (r) {
+    sh.getRange(r.n, C_FIN['Type']).setValue(FINPRO.TYPES[k]);
+    sh.getRange(r.n, C_FIN['État'], 1, 4).setValues([['Pièces demandées', now, 0, '']]);
+  } else sh.appendRow([now, d.nom || '', d.email, '', '', FINPRO.TYPES[k], 'Mail ou téléphone', 'Pièces demandées', now, 0, '', '']);
+}
+
+/* ---------- Relances des pièces : J+3 puis J+7 ---------- */
+function finRelances_() {
+  var h = Number(Utilities.formatDate(new Date(), CFG.FUSEAU, 'H'));
+  if (h < FINPRO.HEURES[0] || h >= FINPRO.HEURES[1]) return;
+  var sh = ongletFin_(), now = Date.now(), inv = {};
+  Object.keys(FINPRO.TYPES).forEach(function (k) { inv[FINPRO.TYPES[k]] = k; });
+  finRows_(sh).forEach(function (r) {
+    if (tropLong_(270000)) return;
+    var v = r.v, etat = String(finGet_(v, 'État')), dt = finGet_(v, 'Pièces demandées le'), nb = Number(finGet_(v, 'Relances') || 0);
+    if (!/^(Pièces demandées|Relancé)$/.test(etat) || !(dt instanceof Date)) return;
+    var email = String(finGet_(v, 'E-mail')).toLowerCase(), k = inv[finGet_(v, 'Type')] || 'mx';
+    if (aEcritDepuis_(email, dt)) { sh.getRange(r.n, C_FIN['État']).setValue('Réponse reçue'); return; }
+    if (nb >= FINPRO.RELANCES_J.length) { sh.getRange(r.n, C_FIN['État']).setValue('Relances terminées'); return; }
+    if (now - dt.getTime() < FINPRO.RELANCES_J[nb] * 86400000) return;
+    try {
+      finEnvoyer_({ nom: finGet_(v, 'Nom'), email: email }, k, null, nb + 1);
+      sh.getRange(r.n, C_FIN['État'], 1, 4).setValues([['Relancé', dt, nb + 1, new Date()]]);
+    } catch (e) { Logger.log('Relance financement pro ' + email + ' : ' + e); }
+  });
+}
+
+/* Tests : les 3 mails à TEST_DEST (propriété du script) ou à bradleyvillages@gmail.com */
+function testerMailsFinancement() {
+  var dest = PropertiesService.getScriptProperties().getProperty('TEST_DEST') || 'bradleyvillages@gmail.com';
+  Object.keys(FINPRO.TYPES).forEach(function (k) { finEnvoyer_({ nom: 'TEST Eloy', email: dest }, k, null, 0); });
+  finEnvoyer_({ nom: 'TEST Eloy', email: dest }, 'cb', null, 1);
+}
+/* À lancer une fois depuis l'éditeur après l'installation : autorise l'accès à Google Agenda (nouvelle autorisation) */
+function autoriserAgenda() { Logger.log('Agenda : ' + CalendarApp.getDefaultCalendar().getName()); }
 
 /* ======================================================================================================
    RACHAT DE CRÉDITS : fiche découverte en ligne et pièces justificatives (08/11/2026)
