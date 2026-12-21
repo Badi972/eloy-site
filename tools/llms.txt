@@ -20,7 +20,7 @@ Informations clés :
 - [Regroupement de crédits](https://www.eloy-assurances-patrimoine.fr/credits/rachat): rachat de crédits avec simulateur en ligne de la nouvelle mensualité.
 - [Financement professionnel](https://www.eloy-assurances-patrimoine.fr/financement-pro): crédit-bail et défiscalisation Girardin industriel pour financer le matériel des entreprises.
 - [Patrimoine](https://www.eloy-assurances-patrimoine.fr/patrimoine): assurance vie et plan d'épargne retraite (PER).
-- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 179 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
+- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 180 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
 - [Qui sommes-nous](https://www.eloy-assurances-patrimoine.fr/a-propos): le cabinet et son fondateur.
 - [Contact](https://www.eloy-assurances-patrimoine.fr/contact): coordonnées, horaires et accès au cabinet.
 
@@ -192,6 +192,7 @@ Informations clés :
 - [Assurance décennale menuisier aluminium en Martinique, Guadeloupe et Guyane](https://www.eloy-assurances-patrimoine.fr/guides/assurance-decennale-menuisier-aluminium): Assurance décennale menuisier aluminium aux Antilles-Guyane : fenêtres, baies, volets, vérandas à déclarer, cyclones, air marin et désordres fréquents.
 - [Construire en bord de mer aux Antilles-Guyane : comment assurer son chantier en dommages-ouvrage](https://www.eloy-assurances-patrimoine.fr/guides/construire-bord-de-mer-assurance-dommages-ouvrage): Chantier à moins de 300 m de la mer en Martinique, Guadeloupe ou Guyane : dommages-ouvrage obligatoire, garanties utiles et dossier à préparer.
 - [Assurance dommages-ouvrage en Guadeloupe : faire construire en zone sismique et cyclonique](https://www.eloy-assurances-patrimoine.fr/guides/assurance-dommages-ouvrage-guadeloupe): Assurance dommages-ouvrage en Guadeloupe : obligation, garanties une par une, séisme et cyclone, délais et dossier à préparer avant le chantier.
+- [Assurance dommages-ouvrage en Martinique : obligation, garanties et dossier avant le chantier](https://www.eloy-assurances-patrimoine.fr/guides/assurance-dommages-ouvrage-martinique): Assurance dommages-ouvrage en Martinique : qui doit la prendre, garanties une par une, tous risques chantier, terrain en pente, délais, refus et dossier.
 - [Installateur photovoltaïque et chauffe-eau solaire : quelle assurance décennale aux Antilles-Guyane ?](https://www.eloy-assurances-patrimoine.fr/guides/installateur-photovoltaique-assurance-decennale): Installateur photovoltaïque ou de chauffe-eau solaire : quand la décennale s'applique, ce qui a changé en 2024, activités à déclarer et rôle de la RC Pro.
 - [Garantie financière d'achèvement : l'obtenir quand on est promoteur aux Antilles-Guyane](https://www.eloy-assurances-patrimoine.fr/guides/garantie-financiere-achevement-promoteur): Garantie financière d'achèvement pour promoteur en Martinique, Guadeloupe, Guyane : obligation, ce que regarde le garant, dossier et délais.
 
