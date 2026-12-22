@@ -17315,7 +17315,11 @@ function gels_(forcer) {
   var p = PropertiesService.getScriptProperties(), jour = Utilities.formatDate(new Date(), CFG.FUSEAU, 'yyyy-MM-dd'), f = null;
   try { if (p.getProperty('GELS_FICHIER')) f = DriveApp.getFileById(p.getProperty('GELS_FICHIER')); } catch (e) { f = null; }
   if (forcer || !f || p.getProperty('GELS_JOUR') !== jour) {
-    var g = gelsEntrees_(gelsTelecharger_()), contenu = JSON.stringify({ date: g.date, entrees: g.entrees, index: g.index });
+    /* Un seul essai de téléchargement par jour : un échec ne doit pas ralentir les autres tâches */
+    if (!forcer && p.getProperty('GELS_ECHEC') === jour) throw new Error('Registre des gels indisponible aujourd\'hui (déjà essayé)');
+    var brut;
+    try { brut = gelsTelecharger_(); } catch (e) { p.setProperty('GELS_ECHEC', jour); throw e; }
+    var g = gelsEntrees_(brut), contenu = JSON.stringify({ date: g.date, entrees: g.entrees, index: g.index });
     if (f) f.setContent(contenu); else { f = DriveApp.createFile(LCB.FICHIER, contenu, 'application/json'); p.setProperty('GELS_FICHIER', f.getId()); }
     p.setProperty('GELS_JOUR', jour);
   }
