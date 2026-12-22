@@ -14348,7 +14348,6 @@ var FOND_ = [
   ['Réclamations', function () { reclaSuivi_(); }],
   ['LCB-FT', function () { lcbFond_(); }],
   ['RGPD', function () { rgpdFond_(); }],
-  ['Devoir de conseil', function () { conseilControle_(); }],
   ['Rangement des demandes', function () { rangerAvis_(); }],
   ['Contacts Google', function () { contactsAuto_(true); }]
 ];
@@ -17527,25 +17526,3 @@ function rgpdSuivi_() {
   }
 }
 function rgpdFond_() { rgpdNouvelles_(); rgpdSuivi_(); }
-
-/* ======================================================================================================
-   DEVOIR DE CONSEIL (22/12/2026) : le DER et la fiche d'information et de conseil sont produits pour chaque dossier.
-   Contrôle : chaque lundi, Bradley reçoit la liste des contrats en cours depuis plus de 7 jours dont la pièce
-   « DEVOIR CONSEIL. » est encore manquante dans le tableau de production. Jamais de relance au client.
-   ====================================================================================================== */
-function conseilControle_() {
-  var now = new Date(), p = PropertiesService.getScriptProperties(), semaine = Utilities.formatDate(now, CFG.FUSEAU, 'YYYY-ww');
-  if (Utilities.formatDate(now, CFG.FUSEAU, 'u') !== '1' || p.getProperty('CONSEIL_SEMAINE') === semaine) return;
-  p.setProperty('CONSEIL_SEMAINE', semaine);
-  var v = SpreadsheetApp.openById(LCB.PROD).getSheetByName(LCB.ONGLET_PROD).getDataRange().getValues(), manque = [];
-  v.slice(1).forEach(function (r) {
-    if (String(r[12] || '').trim() || /RESILIE/i.test(String(r[8]))) return;
-    if (!/DEVOIR CONSEIL/i.test(String(r[9]))) return;
-    var d = r[0] instanceof Date ? r[0] : null;
-    if (!d) { var m = String(r[0]).match(/(\d\d)\/(\d\d)\/(\d{4})/); if (m) d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])); }
-    if (d && now - d > 7 * 86400000) manque.push(reclaDate_(d) + ' – ' + r[1] + ' ' + r[2] + ' – ' + r[11] + ' – ' + r[7] + ' n° ' + r[6]);
-  });
-  if (manque.length) GmailApp.sendEmail(CFG.BOITE, 'Devoir de conseil – ' + manque.length + ' contrat(s) sans preuve',
-    'Contrats en cours depuis plus de 7 jours avec « DEVOIR CONSEIL. » en pièce manquante :\n\n- ' + manque.join('\n- ') +
-    '\n\nTableau de production : https://docs.google.com/spreadsheets/d/' + LCB.PROD);
-}
