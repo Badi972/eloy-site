@@ -17602,7 +17602,8 @@ var BILAN_PRODUITS = [
   ['Mutuelle / santé', /mutuelle|sant[ée]/i, false],
   ['Prévoyance', /pr[ée]voyance|homme cl[ée]/i, false],
   ['Épargne, retraite (PER, assurance vie)', /\bPER\b|retraite|assurance vie|[ée]pargne/i, false],
-  ['Obsèques, décès', /obs[èe]ques|d[ée]c[èe]s/i, false]
+  ['Obsèques, décès', /obs[èe]ques|d[ée]c[èe]s/i, false],
+  ['Assurance événementielle', /[ée]v[ée]nement/i, false]
 ];
 
 function bilanProduit_(type) {
@@ -17629,7 +17630,15 @@ function bilanDemandes() {
         var qui = (d.email || String(d.tel || '').replace(/\D/g, '') || d.nom || '').toLowerCase();
         if (!qui || /eloy\.assurances@|bradleyvillages@|@eloy-assurances-patrimoine\.fr/.test(qui)) return; /* tests du cabinet */
         brut++;
-        var p = bilanProduit_(d.type), mo = Utilities.formatDate(m.getDate(), CFG.FUSEAU, 'yyyy-MM');
+        var p = bilanProduit_(d.type);
+        /* Type général (« Assurance professionnelle », « Autre question »…) : produit cherché dans le message du client */
+        if (p === 'Autre / non précisé') {
+          var corps = String(m.getPlainBody()), im = corps.search(/Message\s*:/i);
+          var msg = (im >= 0 ? corps.slice(im) : corps).replace(/Type de demande\s*:[^\n]*?(?=\s+\w[\w ]*\s*:|\n|$)/i, '').replace(/https?:\/\/\S+/g, '');
+          var p2 = bilanProduit_(msg);
+          if (p2 !== 'Autre / non précisé') p = p2;
+        }
+        var mo = Utilities.formatDate(m.getDate(), CFG.FUSEAU, 'yyyy-MM');
         var cle = qui + '|' + p + '|' + mo;
         if (vus[cle]) return;
         vus[cle] = 1; total++;
