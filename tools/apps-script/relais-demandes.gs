@@ -17365,9 +17365,23 @@ function lcbAlerte_(o, hits) {
     'Noter la décision dans l\'onglet « LCB-FT ».');
 }
 
-/* ---------- Contrôle à la souscription (passages de 10 h et 17 h) ---------- */
+/* ---------- Contrôle à la souscription (passages de 10 h et 17 h) ----------
+   22/12/2026 : si le registre ne peut pas être lu par le script (serveurs injoignables depuis Google), la ligne est
+   notée « À contrôler » avec le lien du registre : Bradley fait la recherche et choisit le résultat dans la liste
+   (décision de Bradley). Alerte chaque jour tant qu'une ligne reste « À contrôler » depuis plus de 24 h. */
+var LCB_SITE = 'https://gels-avoirs.dgtresor.gouv.fr/';
+var LCB_RESULTATS = ['À contrôler', 'Aucune correspondance (contrôle manuel)', 'Aucune correspondance', 'CORRESPONDANCE À VÉRIFIER',
+  'Homonyme écarté (date de naissance ou nationalité différente)', 'Personne visée – souscription refusée et déclarée'];
+function lcbListes_() {
+  var sh = ongletLcb_();
+  if (!sh.getRange(2, C_LCB['Résultat']).getDataValidation()) {
+    sh.getRange(2, C_LCB['Résultat'], 998, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(LCB_RESULTATS, true).setAllowInvalid(true).build());
+    sh.getRange(2, C_LCB['Niveau de risque'], 998, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Faible', 'Élevé'], true).setAllowInvalid(true).build());
+  }
+  return sh;
+}
 function lcbSouscriptions_() {
-  var sh = ongletLcb_(), n = sh.getLastRow(), deja = {}, limite = Date.now() - 3 * 86400000;
+  var sh = lcbListes_(), n = sh.getLastRow(), deja = {}, limite = Date.now() - 3 * 86400000, g = null;
   if (n > 1) sh.getRange(2, 1, n - 1, LCB.ENT.length).getValues().forEach(function (v) { if (v[10]) deja[v[10]] = 1; });
   LCB.ETIQUETTES.forEach(function (et) {
     var lab = GmailApp.getUserLabelByName(et[0]);
@@ -17378,17 +17392,35 @@ function lcbSouscriptions_() {
       if (deja[fil]) return;
       deja[fil] = 1;
       var c = clientEtiquette_(th), o = { nom: c ? c.nom : '', email: c ? c.email : '', origine: et[1], fil: fil };
-      try {
-        var g = gels_(), hits = gelsChercher_(o.nom);
-        o.registre = g.date; o.ppe = lcbPpe_(o.email);
-        if (hits === null) { o.resultat = 'À CONTRÔLER À LA MAIN (nom incomplet)'; o.risque = lcbRisque_([], o.ppe, o.origine); lcbNoter_(o); return; }
-        o.resultat = hits.length ? 'CORRESPONDANCE À VÉRIFIER' : 'Aucune correspondance';
-        o.detail = hits.slice(0, 5).join(' | '); o.risque = lcbRisque_(hits, o.ppe, o.origine);
-        lcbNoter_(o);
-        if (hits.length) lcbAlerte_(o, hits);
-      } catch (e) { o.resultat = 'Contrôle impossible : ' + e; lcbNoter_(o); }
+      o.ppe = lcbPpe_(o.email);
+      if (g === null) { try { g = gels_(); } catch (e) { g = false; Logger.log('Registre des gels : ' + e); } }
+      var hits = g ? gelsChercher_(o.nom) : null;
+      if (!g || hits === null) {
+        o.resultat = 'À contrôler'; o.detail = 'Chercher « ' + (o.nom || o.email) + ' » sur ' + LCB_SITE + ' puis choisir le résultat';
+        o.registre = g ? g.date : ''; o.risque = lcbRisque_([], o.ppe, o.origine); lcbNoter_(o); return;
+      }
+      o.registre = g.date;
+      o.resultat = hits.length ? 'CORRESPONDANCE À VÉRIFIER' : 'Aucune correspondance';
+      o.detail = hits.slice(0, 5).join(' | '); o.risque = lcbRisque_(hits, o.ppe, o.origine);
+      lcbNoter_(o);
+      if (hits.length) lcbAlerte_(o, hits);
     });
   });
+}
+/* Rappel quotidien des contrôles manuels en attente depuis plus de 24 h */
+function lcbRappel_() {
+  var sh = ongletLcb_(), n = sh.getLastRow(), now = Date.now(), att = [];
+  if (n < 2) return;
+  sh.getRange(2, 1, n - 1, LCB.ENT.length).getValues().forEach(function (v) {
+    if (v[5] === 'À contrôler' && v[0] instanceof Date && now - v[0].getTime() > 86400000) att.push((v[1] || v[2]) + ' (' + reclaDate_(v[0]) + ')');
+  });
+  var p = PropertiesService.getScriptProperties(), jour = Utilities.formatDate(new Date(), CFG.FUSEAU, 'yyyy-MM-dd');
+  if (att.length && p.getProperty('LCB_RAPPEL') !== jour) {
+    p.setProperty('LCB_RAPPEL', jour);
+    GmailApp.sendEmail(CFG.BOITE, 'LCB-FT – ' + att.length + ' contrôle(s) du registre des gels à faire',
+      'Clients à vérifier sur ' + LCB_SITE + ' (30 secondes chacun), puis choisir le résultat dans l\'onglet « LCB-FT » :\n\n- ' + att.join('\n- ') +
+      '\n\nOnglet : ' + sh.getParent().getUrl() + '#gid=' + sh.getSheetId());
+  }
 }
 
 /* ---------- Contrôle du portefeuille à chaque nouvelle publication du registre ---------- */
@@ -17416,7 +17448,9 @@ function lcbPortefeuille_(forcer) {
 }
 function lcbFond_() {
   lcbSouscriptions_();
-  if (!tropLong_(200000)) lcbPortefeuille_(false);
+  lcbRappel_();
+  /* Portefeuille : seulement si le registre peut être lu par le script (sinon rien n'est noté) */
+  if (!tropLong_(200000)) { try { lcbPortefeuille_(false); } catch (e) { Logger.log('Portefeuille LCB-FT : ' + e); } }
 }
 
 /* Diagnostic (aucun mail, aucune écriture dans les onglets) : structure du registre et essai de comparaison */
