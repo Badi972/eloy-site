@@ -17578,3 +17578,98 @@ function rgpdSuivi_() {
   }
 }
 function rgpdFond_() { rgpdNouvelles_(); rgpdSuivi_(); }
+
+/* ---------- Bilan des demandes du site par produit (dossier Allianz, 22/12/2026) ----------
+   À lancer à la main (fonction bilanDemandes) : relit tous les mails du site depuis le 19/10/2026 (Webflow et formulaire V2),
+   compte une demande par personne, par produit et par mois (doublons retirés), et écrit l'onglet « Bilan demandes ».
+   Les produits que le cabinet refuse aujourd'hui faute de partenaire sont signalés. Aucun mail n'est envoyé ni modifié. */
+var BILAN_DEBUT = '2026/10/19';
+var BILAN_PRODUITS = [
+  ['Propriétaire non occupant', /propri[ée]taire non occupant|\bPNO\b/i, true],
+  ['Multirisque immeuble / copropriété', /immeuble|copropri/i, true],
+  ['Multirisque professionnelle', /multirisque pro|multi-?risque professionnelle|\bMRP\b/i, true],
+  ['Dommages-ouvrage', /dommages?[- ]ouvrage/i, false],
+  ['RC décennale', /d[ée]cennale/i, false],
+  ['Assurance emprunteur', /emprunteur/i, false],
+  ['Rachat / regroupement de crédits', /regroupement|rachat de cr[ée]dit|rachat cr[ée]dit/i, false],
+  ['Financement pro (crédit-bail, Girardin)', /cr[ée]dit-?bail|leasing|girardin|financement pro|location financi/i, false],
+  ['Moto', /\bmoto|scooter|deux[- ]roues/i, false],
+  ['Assurance auto', /\bauto\b|automobile|v[ée]hicule|voiture|flotte|\bVTC\b|taxi/i, true],
+  ['Bateau / plaisance', /bateau|plaisance|navire|jet[- ]?ski/i, false],
+  ['Maritime, portuaire, transport', /portuaire|maritime|transport|marchandises|logistique|armateur|manutention/i, false],
+  ['RC professionnelle', /RC pro|responsabilit[ée] civile pro|RCP\b/i, false],
+  ['Habitation', /habitation|\bMRH\b|logement|locataire/i, false],
+  ['Mutuelle / santé', /mutuelle|sant[ée]/i, false],
+  ['Prévoyance', /pr[ée]voyance|homme cl[ée]/i, false],
+  ['Épargne, retraite (PER, assurance vie)', /\bPER\b|retraite|assurance vie|[ée]pargne/i, false],
+  ['Obsèques, décès', /obs[èe]ques|d[ée]c[èe]s/i, false]
+];
+
+function bilanProduit_(type) {
+  var t = String(type || '');
+  for (var i = 0; i < BILAN_PRODUITS.length; i++) if (BILAN_PRODUITS[i][1].test(t)) return BILAN_PRODUITS[i][0];
+  return 'Autre / non précisé';
+}
+
+function bilanDemandes() {
+  var q = 'after:' + BILAN_DEBUT + ' {(from:no-reply-forms@webflow.com subject:("New form submission" OR "Nouvelle demande site Eloy")) ' +
+          '(from:' + CFG.BOITE + ' subject:"Nouvelle demande site Eloy")}';
+  var debut = new Date(BILAN_DEBUT.replace(/\//g, '-') + 'T00:00:00-04:00');
+  var vus = {}, compte = {}, mois = {}, autres = {}, total = 0, brut = 0;
+  for (var s = 0; ; s += 100) {
+    var ths = GmailApp.search(q, s, 100);
+    if (!ths.length) break;
+    ths.forEach(function (th) {
+      th.getMessages().forEach(function (m) {
+        if (m.getDate() < debut) return;
+        if (!/New form submission|Nouvelle demande site Eloy/i.test(m.getSubject())) return;
+        var from = m.getFrom();
+        if (!/no-reply-forms@webflow\.com/i.test(from) && from.toLowerCase().indexOf(CFG.BOITE) < 0) return;
+        var d = analyser(m.getPlainBody());
+        var qui = (d.email || String(d.tel || '').replace(/\D/g, '') || d.nom || '').toLowerCase();
+        if (!qui || /eloy\.assurances@|bradleyvillages@|@eloy-assurances-patrimoine\.fr/.test(qui)) return; /* tests du cabinet */
+        brut++;
+        var p = bilanProduit_(d.type), mo = Utilities.formatDate(m.getDate(), CFG.FUSEAU, 'yyyy-MM');
+        var cle = qui + '|' + p + '|' + mo;
+        if (vus[cle]) return;
+        vus[cle] = 1; total++;
+        mois[mo] = 1;
+        compte[p] = compte[p] || {}; compte[p][mo] = (compte[p][mo] || 0) + 1;
+        if (p === 'Autre / non précisé') { var k = d.type || '(type absent)'; autres[k] = (autres[k] || 0) + 1; }
+      });
+    });
+    if (ths.length < 100) break;
+  }
+  var ms = Object.keys(mois).sort();
+  var nomMois = function (mo) { var p = mo.split('-'); return ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][+p[1] - 1] + ' ' + p[0]; };
+  var refuse = {}; BILAN_PRODUITS.forEach(function (x) { refuse[x[0]] = x[2]; });
+  var lignes = Object.keys(compte).map(function (p) {
+    var tot = ms.reduce(function (a, mo) { return a + (compte[p][mo] || 0); }, 0);
+    return [p, refuse[p] ? 'Refusé faute de partenaire' : ''].concat(ms.map(function (mo) { return compte[p][mo] || 0; })).concat([tot]);
+  }).sort(function (a, b) { return b[b.length - 1] - a[a.length - 1]; });
+  var tete = ['Produit', 'Situation actuelle'].concat(ms.map(nomMois)).concat(['Total']);
+  var totaux = ['Total', ''].concat(ms.map(function (mo) { return Object.keys(compte).reduce(function (a, p) { return a + (compte[p][mo] || 0); }, 0); })).concat([total]);
+  var refuses = lignes.filter(function (l) { return l[1]; }).reduce(function (a, l) { return a + l[l.length - 1]; }, 0);
+
+  var ss = feuille_().getParent(), sh = ss.getSheetByName('Bilan demandes') || ss.insertSheet('Bilan demandes');
+  sh.clear();
+  sh.getRange(1, 1).setValue('Demandes reçues par le site depuis le ' + BILAN_DEBUT.split('/').reverse().join('/') +
+    ' – une demande par personne, par produit et par mois (doublons et tests retirés). Mis à jour le ' +
+    Utilities.formatDate(new Date(), CFG.FUSEAU, 'dd/MM/yyyy HH:mm') + '.').setFontWeight('bold');
+  sh.getRange(3, 1, 1, tete.length).setValues([tete]).setFontWeight('bold').setBackground('#EAF1FE');
+  if (lignes.length) sh.getRange(4, 1, lignes.length, tete.length).setValues(lignes);
+  var r = 4 + lignes.length;
+  sh.getRange(r, 1, 1, tete.length).setValues([totaux]).setFontWeight('bold');
+  sh.getRange(r + 2, 1, 2, 2).setValues([
+    ['Demandes refusées faute de partenaire', refuses + ' (' + (total ? Math.round(refuses * 100 / total) : 0) + ' %)'],
+    ['Mails reçus avant retrait des doublons', brut]
+  ]);
+  var ak = Object.keys(autres).sort(function (a, b) { return autres[b] - autres[a]; });
+  if (ak.length) {
+    sh.getRange(r + 5, 1).setValue('Détail « Autre / non précisé » (type de demande tel que reçu)').setFontWeight('bold');
+    sh.getRange(r + 6, 1, ak.length, 2).setValues(ak.map(function (k) { return [k, autres[k]]; }));
+  }
+  sh.setColumnWidth(1, 300); sh.setColumnWidth(2, 190); sh.setFrozenRows(3);
+  Logger.log('Bilan : ' + total + ' demandes (' + brut + ' mails), ' + refuses + ' refusées. ' + ss.getUrl());
+  return { total: total, brut: brut, refuses: refuses, url: ss.getUrl() };
+}
