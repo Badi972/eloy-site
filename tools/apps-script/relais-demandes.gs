@@ -14323,6 +14323,7 @@ var FOND_ = [
   ['Campagne fiscale', function () { campagneFiscale_(); }],
   ['Rachat de crédits', function () { racRelances_(); }],
   ['Financement pro', function () { finRelances_(); }],
+  ['Réclamations', function () { reclaSuivi_(); }],
   ['Rangement des demandes', function () { rangerAvis_(); }],
   ['Contacts Google', function () { contactsAuto_(true); }]
 ];
@@ -14333,6 +14334,7 @@ function traiter() {
   try {
     var n = nouvellesDemandes_();
     try { n += etiquettes_(); } catch (e) { Logger.log('Étiquettes : ' + e); }
+    if (!tropLong_(240000)) { try { reclaNouvelles_(); } catch (e) { Logger.log('Réclamations : ' + e); } }
     if (!tropLong_(240000)) { try { liensPrevus_(); } catch (e) { Logger.log('Liens prévus : ' + e); } }
     /* Quota Gmail (décision de Bradley, 21/11/2026) : les demandes et les questionnaires restent traités toutes les 5 minutes,
        ainsi que la fiche contact des demandes du site (sans lecture Gmail). Les tâches de fond (relances, ventes croisées, avis,
@@ -17004,4 +17006,196 @@ function demandeSite_(q) {
   GmailApp.sendEmail(CFG.BOITE, (q.essai === true ? 'Essai relais site Eloy – ' : 'Nouvelle demande site Eloy – ') + form, texte,
     { htmlBody: html, name: 'Site Eloy', replyTo: emailValide_(F.Email) ? F.Email : CFG.BOITE });
   return { ok: true };
+}
+
+/* ======================================================================================================
+   RÉCLAMATIONS (22/12/2026, recommandation ACPR 2022-R-01, applicable aux courtiers et aux IOBSP)
+   - Bradley pose l'étiquette « 0. RÉCLAMATION » sur le mail du client (assurance, crédit ou financement pro).
+   - Le script inscrit la réclamation dans le registre (onglet « Réclamations » de la feuille de suivi) : numéro,
+     date de réception, délais (accusé de réception sous 10 jours ouvrables, réponse sous 2 mois au plus).
+   - Il prépare dans le fil un BROUILLON d'accusé de réception (numéro, date limite de réponse, médiateur) :
+     rien ne part au client sans Bradley.
+   - Suivi (passages de 10 h et 17 h) : dates d'accusé de réception et de réponse relevées dans le fil, statut,
+     alerte à Bradley avant chaque échéance ou en cas de retard.
+   - Bilan annuel envoyé à Bradley en janvier (volume, nature, délais, issue, dysfonctionnements et mesures).
+   L'étiquette reste sur le fil : elle regroupe toutes les réclamations.
+   ====================================================================================================== */
+var RECLA = {
+  ETIQUETTE: '0. RÉCLAMATION',
+  ONGLET: 'Réclamations',
+  ENT: ['N°', 'Reçue le', 'Client', 'E-mail', 'Métier', 'Objet', 'Nature', 'Accusé de réception avant le', 'Réponse avant le',
+        'Accusé de réception envoyé le', 'Réponse envoyée le', 'Issue', 'Médiateur saisi', 'Dysfonctionnement constaté / mesure corrective', 'Statut', 'Fil'],
+  METIERS: ['Assurance', 'Crédit', 'Financement pro'],
+  NATURES: ['Devis ou souscription', 'Gestion du contrat', 'Sinistre', 'Cotisations ou impayés', 'Résiliation', 'Conseil', 'Dossier de crédit', 'Autre'],
+  ISSUES: ['Favorable', 'Partiellement favorable', 'Défavorable', 'Sans objet'],
+  MEDIATEUR: {
+    'Assurance': 'La Médiation de l\'Assurance, TSA 50110, 75441 Paris Cedex 09 (www.mediation-assurance.org)',
+    'Crédit': 'ANM Conso, 2 rue de Colmar, 94300 Vincennes (www.anmconso.com)',
+    'Financement pro': ''
+  },
+  PAGE: 'https://www.eloy-assurances-patrimoine.fr/mentions-legales'
+};
+var C_RE = {}; RECLA.ENT.forEach(function (h, i) { C_RE[h] = i + 1; });
+
+function ongletRecla_() {
+  var sh = onglet_(RECLA.ONGLET, RECLA.ENT);
+  if (!sh.getRange(2, C_RE['Métier']).getDataValidation()) {
+    var regle = function (liste) { return SpreadsheetApp.newDataValidation().requireValueInList(liste, true).setAllowInvalid(true).build(); };
+    sh.getRange(2, C_RE['Métier'], 998, 1).setDataValidation(regle(RECLA.METIERS));
+    sh.getRange(2, C_RE['Nature'], 998, 1).setDataValidation(regle(RECLA.NATURES));
+    sh.getRange(2, C_RE['Issue'], 998, 1).setDataValidation(regle(RECLA.ISSUES));
+    sh.getRange(2, C_RE['Médiateur saisi'], 998, 1).setDataValidation(regle(['Non', 'Oui']));
+    sh.getRange(2, C_RE['Reçue le'], 998, 1).setNumberFormat('dd/MM/yyyy');
+    sh.getRange(2, C_RE['Accusé de réception avant le'], 998, 4).setNumberFormat('dd/MM/yyyy');
+    sh.setColumnWidth(C_RE['Objet'], 260); sh.setColumnWidth(C_RE['Dysfonctionnement constaté / mesure corrective'], 300);
+  }
+  return sh;
+}
+function reclaRows_(sh) {
+  var n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, RECLA.ENT.length).getValues().map(function (v, i) { return { n: i + 2, v: v }; });
+}
+function reGet_(v, h) { return v[C_RE[h] - 1]; }
+
+/* Accusé de réception : 10 jours ouvrables (lundi à samedi) après la réception, jours fériés comptés comme ouvrables
+   (délai plus court, donc plus sûr). Réponse : 2 mois après la première réclamation écrite. */
+function reclaPlusOuvrables_(d, n) {
+  var x = new Date(d.getTime());
+  while (n > 0) { x = new Date(x.getTime() + 86400000); if (Number(Utilities.formatDate(x, CFG.FUSEAU, 'u')) !== 7) n--; }
+  return x;
+}
+function reclaPlusMois_(d, m) { var x = new Date(d.getTime()); x.setMonth(x.getMonth() + m); return x; }
+function reclaDate_(d) { return Utilities.formatDate(d, CFG.FUSEAU, 'dd/MM/yyyy'); }
+function reclaMetier_(th) {
+  var noms = th.getLabels().map(function (l) { return l.getName(); }).join(' | ');
+  if (/FINANCEMENT PRO|Crédit-bail|Girardin/i.test(noms)) return 'Financement pro';
+  if (/RACHAT DE CRÉDIT|AFR FINANCEMENT/i.test(noms)) return 'Crédit';
+  var sujet = sansAccent_(th.getFirstMessageSubject());
+  if (/rachat|regroupement|credit|pret/.test(sujet)) return 'Crédit';
+  if (/credit-bail|girardin|leasing/.test(sujet)) return 'Financement pro';
+  return 'Assurance';
+}
+
+/* ---------- Nouvelles réclamations (à chaque passage : une seule étiquette lue) ---------- */
+function reclaNouvelles_() {
+  var lab = GmailApp.getUserLabelByName(RECLA.ETIQUETTE);
+  if (!lab) { etiquette_(RECLA.ETIQUETTE); return 0; }
+  var ths = lab.getThreads(0, 30);
+  if (!ths.length) return 0;
+  var sh = ongletRecla_(), rows = reclaRows_(sh), connus = {}, n = 0, annee = Utilities.formatDate(new Date(), CFG.FUSEAU, 'yyyy');
+  rows.forEach(function (r) { connus[String(reGet_(r.v, 'Fil')).split('#all/')[1] || ''] = 1; });
+  var seq = rows.filter(function (r) { return String(reGet_(r.v, 'N°')).indexOf('R-' + annee + '-') === 0; }).length;
+  ths.forEach(function (th) {
+    if (connus[th.getId()] || tropLong_(240000)) return;
+    var c = clientEtiquette_(th);
+    var msgs = th.getMessages(), premier = null;
+    for (var i = 0; i < msgs.length; i++) if (!estCabinet_(msgs[i].getFrom())) { premier = msgs[i]; break; }
+    var recue = premier ? premier.getDate() : msgs[0].getDate(), metier = reclaMetier_(th);
+    seq++;
+    var num = 'R-' + annee + '-' + ('00' + seq).slice(-3);
+    var ar = reclaPlusOuvrables_(recue, 10), rep = reclaPlusMois_(recue, 2);
+    sh.appendRow([num, recue, c ? c.nom : '', c ? c.email : '', metier, th.getFirstMessageSubject(), '', ar, rep, '', '', '', 'Non', '',
+      'À accuser réception', 'https://mail.google.com/mail/u/0/#all/' + th.getId()]);
+    try { reclaBrouillonAR_(th, premier, c, num, recue, rep, metier); } catch (e) { Logger.log('Brouillon AR réclamation ' + num + ' : ' + e); }
+    n++;
+  });
+  return n;
+}
+
+/* Brouillon d'accusé de réception dans le fil (Bradley le relit et l'envoie) */
+function reclaBrouillonAR_(th, premier, c, num, recue, rep, metier) {
+  var med = RECLA.MEDIATEUR[metier] || '';
+  var blocs = [
+    'J\'ai bien reçu votre réclamation du ' + reclaDate_(recue) + '. Elle est enregistrée sous le numéro ' + num + '.',
+    'Je l\'étudie et je vous réponds par écrit au plus tard le ' + reclaDate_(rep) + '.',
+    med ? 'Si ma réponse ne vous satisfait pas, ou si vous n\'avez pas de réponse dans les deux mois suivant votre réclamation, vous pourrez saisir gratuitement le médiateur : ' + med + '.' : '',
+    'Les modalités de traitement des réclamations sont décrites sur ' + RECLA.PAGE + '.'
+  ].filter(Boolean);
+  var prenom = prenomPropre_(decouperNom_(c ? c.nom : '').prenom);
+  var bonjour = 'Bonjour' + (prenom ? ' ' + prenom : '') + ',';
+  var F = 'font-family:verdana,sans-serif;font-size:small;color:#222222';
+  var html = '<div dir="ltr"><div style="' + F + '">' + esc_(bonjour) + '<br><br>' + blocs.map(esc_).join('<br><br>') +
+    '</div><br><div style="' + F + '">Bien à vous,</div><br>' + sig_() + '</div>';
+  var texte = bonjour + '\n\n' + blocs.join('\n\n') + '\n\nBien à vous,\n\nBradley Village\nCourtier en assurances et crédits\n06 96 33 29 09\ncontact@eloy-assurances-patrimoine.fr';
+  var o = { htmlBody: html };
+  try { if (GmailApp.getAliases().map(function (a) { return a.toLowerCase(); }).indexOf(ENVOI.ADRESSE) > -1) { o.from = ENVOI.ADRESSE; o.name = ENVOI.NOM; } } catch (e) {}
+  if (premier) premier.createDraftReply(texte, o); else th.createDraftReply(texte, o);
+}
+
+/* ---------- Suivi (passages de 10 h et 17 h) ---------- */
+function reclaSuivi_() {
+  var sh = ongletRecla_(), rows = reclaRows_(sh);
+  if (!rows.length) return;
+  var now = new Date(), alertes = [];
+  rows.forEach(function (r) {
+    if (tropLong_(270000)) return;
+    var v = r.v, statut = String(reGet_(v, 'Statut'));
+    if (statut === 'Clôturée') return;
+    var id = String(reGet_(v, 'Fil')).split('#all/')[1], recue = reGet_(v, 'Reçue le');
+    var arLe = reGet_(v, 'Accusé de réception envoyé le'), repLe = reGet_(v, 'Réponse envoyée le'), issue = String(reGet_(v, 'Issue') || '');
+    /* Messages du cabinet envoyés dans le fil après la réception : le premier vaut accusé de réception */
+    var envois = [];
+    try {
+      if (id && recue instanceof Date) GmailApp.getThreadById(id).getMessages().forEach(function (m) {
+        if (estCabinet_(m.getFrom()) && !m.isDraft() && m.getDate() > recue) envois.push(m.getDate());
+      });
+    } catch (e) { Logger.log('Réclamation ' + reGet_(v, 'N°') + ' : ' + e); }
+    if (!(arLe instanceof Date) && envois.length) { arLe = envois[0]; sh.getRange(r.n, C_RE['Accusé de réception envoyé le']).setValue(arLe); }
+    /* Issue choisie par Bradley : la réponse est le dernier mail du cabinet dans le fil */
+    if (issue && !(repLe instanceof Date) && envois.length) { repLe = envois[envois.length - 1]; sh.getRange(r.n, C_RE['Réponse envoyée le']).setValue(repLe); }
+    var ar = reGet_(v, 'Accusé de réception avant le'), rep = reGet_(v, 'Réponse avant le'), s;
+    if (repLe instanceof Date) s = repLe <= rep ? 'Répondue dans les délais' : 'Répondue hors délai';
+    else if (rep instanceof Date && now > rep) s = 'EN RETARD – réponse';
+    else if (!(arLe instanceof Date) && ar instanceof Date && now > ar) s = 'EN RETARD – accusé de réception';
+    else s = arLe instanceof Date ? 'En cours' : 'À accuser réception';
+    if (s !== statut) sh.getRange(r.n, C_RE['Statut']).setValue(s);
+    var ligne = reGet_(v, 'N°') + ' – ' + (reGet_(v, 'Client') || reGet_(v, 'E-mail')) + ' – ' + reGet_(v, 'Objet');
+    if (/^EN RETARD/.test(s)) alertes.push(s + ' : ' + ligne);
+    else if (!(arLe instanceof Date) && ar instanceof Date && ar - now < 3 * 86400000) alertes.push('Accusé de réception à envoyer avant le ' + reclaDate_(ar) + ' : ' + ligne);
+    else if (!(repLe instanceof Date) && rep instanceof Date && rep - now < 15 * 86400000) alertes.push('Réponse à envoyer avant le ' + reclaDate_(rep) + ' : ' + ligne);
+  });
+  var p = PropertiesService.getScriptProperties(), jour = Utilities.formatDate(now, CFG.FUSEAU, 'yyyy-MM-dd');
+  if (alertes.length && p.getProperty('RECLA_ALERTE') !== jour) {
+    p.setProperty('RECLA_ALERTE', jour);
+    GmailApp.sendEmail(CFG.BOITE, '⚠ Réclamations – ' + alertes.length + ' échéance(s) à tenir', alertes.join('\n\n') +
+      '\n\nRegistre : ' + sh.getParent().getUrl() + '#gid=' + sh.getSheetId());
+  }
+  /* Bilan annuel : au premier passage de janvier, pour l'année écoulée */
+  var an = Number(Utilities.formatDate(now, CFG.FUSEAU, 'yyyy')) - 1;
+  if (Utilities.formatDate(now, CFG.FUSEAU, 'MM') === '01' && p.getProperty('RECLA_BILAN') !== String(an)) {
+    p.setProperty('RECLA_BILAN', String(an));
+    bilanReclamations(an);
+  }
+}
+
+/* Bilan annuel des réclamations (aussi lançable à la main : bilanReclamations(2026)) */
+function bilanReclamations(annee) {
+  annee = Number(annee || Utilities.formatDate(new Date(), CFG.FUSEAU, 'yyyy'));
+  var rows = reclaRows_(ongletRecla_()).filter(function (r) { var d = reGet_(r.v, 'Reçue le'); return d instanceof Date && d.getFullYear() === annee; });
+  var compte = function (col) { var o = {}; rows.forEach(function (r) { var k = String(reGet_(r.v, col) || 'Non renseigné'); o[k] = (o[k] || 0) + 1; }); return o; };
+  var liste = function (o) { return Object.keys(o).map(function (k) { return '- ' + k + ' : ' + o[k]; }).join('\n') || '- aucune'; };
+  var jours = function (a, b) { return (b - a) / 86400000; };
+  var ar = rows.filter(function (r) { return reGet_(r.v, 'Accusé de réception envoyé le') instanceof Date; });
+  var rep = rows.filter(function (r) { return reGet_(r.v, 'Réponse envoyée le') instanceof Date; });
+  var moy = function (l, col) { return l.length ? Math.round(l.reduce(function (s, r) { return s + jours(reGet_(r.v, 'Reçue le'), reGet_(r.v, col)); }, 0) / l.length) + ' jours' : '–'; };
+  var dansDelai = rep.filter(function (r) { return reGet_(r.v, 'Réponse envoyée le') <= reGet_(r.v, 'Réponse avant le'); }).length;
+  var mesures = rows.map(function (r) { var m = String(reGet_(r.v, 'Dysfonctionnement constaté / mesure corrective') || '').trim(); return m ? '- ' + reGet_(r.v, 'N°') + ' : ' + m : ''; }).filter(Boolean);
+  var t = 'Bilan des réclamations ' + annee + ' – Eloy\n\n' +
+    'Réclamations reçues : ' + rows.length + '\n\nPar métier :\n' + liste(compte('Métier')) + '\n\nPar nature :\n' + liste(compte('Nature')) +
+    '\n\nIssue :\n' + liste(compte('Issue')) + '\n\nDélai moyen d\'accusé de réception : ' + moy(ar, 'Accusé de réception envoyé le') +
+    '\nDélai moyen de réponse : ' + moy(rep, 'Réponse envoyée le') + '\nRéponses dans le délai de 2 mois : ' + dansDelai + ' sur ' + rep.length +
+    '\nMédiateur saisi : ' + rows.filter(function (r) { return reGet_(r.v, 'Médiateur saisi') === 'Oui'; }).length +
+    '\n\nDysfonctionnements constatés et mesures correctives :\n' + (mesures.join('\n') || '- aucun');
+  GmailApp.sendEmail(CFG.BOITE, 'Bilan des réclamations ' + annee + ' – Eloy', t);
+  return t;
+}
+
+/* Vérification à vide (aucun mail envoyé) : crée l'onglet et l'étiquette, affiche le calcul des délais. */
+function testerReclamations() {
+  ongletRecla_();
+  etiquette_(RECLA.ETIQUETTE);
+  Logger.log('Registre prêt. Réclamations inscrites : ' + reclaRows_(ongletRecla_()).length);
+  Logger.log('Test des délais : réception le 22/12/2026 → accusé avant le ' + reclaDate_(reclaPlusOuvrables_(new Date('2026-12-22T10:00:00-04:00'), 10)) +
+    ', réponse avant le ' + reclaDate_(reclaPlusMois_(new Date('2026-12-22T10:00:00-04:00'), 2)));
 }
