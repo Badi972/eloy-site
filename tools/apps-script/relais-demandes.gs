@@ -17246,7 +17246,10 @@ var LCB = {
   ENT: ['Date du contrôle', 'Client', 'E-mail', 'Origine', 'Registre des gels du', 'Résultat', 'Correspondances', 'PPE', 'Niveau de risque', 'Décision / suite donnée', 'Fil'],
   /* Assurance seulement (décision de Bradley, 22/12/2026) : pas de contrôle à l'envoi en banque des dossiers de crédit */
   ETIQUETTES: [['1. ASSURANCES/03. AFN - SOUSCRIPTION', 'Souscription assurance']],
-  URL: 'https://gels-avoirs.dgtresor.gouv.fr/ApiPublic/api/v1/publication/derniere-publication-fichier-json',
+  /* 22/12/2026 : le serveur de la DG Trésor ne répond pas aux serveurs Google (« Adresse non disponible ») :
+     copie officielle publiée sur data.gouv.fr d'abord, serveur de la DG Trésor en secours */
+  URLS: ['https://www.data.gouv.fr/api/1/datasets/r/83ef53df-3e42-4c6a-a83c-29ce16759e57',
+         'https://gels-avoirs.dgtresor.gouv.fr/ApiPublic/api/v1/publication/derniere-publication-fichier-json'],
   PROD: '1Qb2ealh3Zc_pL7gwLPwmqNUeyhF3dGe-IQVjMb8Kgpo', ONGLET_PROD: 'TABLEAU PRODUCTION IARD',
   FICHIER: 'Eloy – index du registre des gels (ne pas modifier).json'
 };
@@ -17262,9 +17265,15 @@ function lcbMots_(s) {
 
 /* ---------- Registre des gels : téléchargement et index (1 fois par jour au plus) ---------- */
 function gelsTelecharger_() {
-  var r = UrlFetchApp.fetch(LCB.URL, { headers: { 'User-Agent': 'Eloy-conformite/1.0 (contact@eloy-assurances-patrimoine.fr)' }, muteHttpExceptions: true });
-  if (r.getResponseCode() !== 200) throw new Error('Registre des gels : réponse ' + r.getResponseCode());
-  return JSON.parse(r.getContentText('UTF-8'));
+  var err = [];
+  for (var i = 0; i < LCB.URLS.length; i++) {
+    try {
+      var r = UrlFetchApp.fetch(LCB.URLS[i], { headers: { 'User-Agent': 'Eloy-conformite/1.0 (contact@eloy-assurances-patrimoine.fr)' }, muteHttpExceptions: true, followRedirects: true });
+      if (r.getResponseCode() === 200) return JSON.parse(r.getContentText('UTF-8'));
+      err.push(LCB.URLS[i] + ' : réponse ' + r.getResponseCode());
+    } catch (e) { err.push(LCB.URLS[i] + ' : ' + e); }
+  }
+  throw new Error('Registre des gels indisponible – ' + err.join(' | '));
 }
 /* Lecture tolérante : entrées = objets portant un nom (Nom) ; prénoms et alias cherchés dans toute l'entrée */
 function gelsEntrees_(j) {
@@ -17418,7 +17427,12 @@ function testerGels() {
   Logger.log('Registre du ' + g.date + ' : ' + g.entrees + ' entrées, ' + g.index.length + ' noms indexés.');
   Logger.log('Exemples : ' + g.index.slice(0, 5).map(function (m) { return m.join(' '); }).join(' / '));
   var ex = g.index.filter(function (m) { return m.length >= 2; })[0];
-  GELS_ = null; gels_(true);
+  /* Index enregistré dans le Drive (même contenu que gels_), sans second téléchargement */
+  var p = PropertiesService.getScriptProperties(), contenu = JSON.stringify({ date: g.date, entrees: g.entrees, index: g.index }), f = null;
+  try { if (p.getProperty('GELS_FICHIER')) f = DriveApp.getFileById(p.getProperty('GELS_FICHIER')); } catch (e) { f = null; }
+  if (f) f.setContent(contenu); else { f = DriveApp.createFile(LCB.FICHIER, contenu, 'application/json'); p.setProperty('GELS_FICHIER', f.getId()); }
+  p.setProperty('GELS_JOUR', Utilities.formatDate(new Date(), CFG.FUSEAU, 'yyyy-MM-dd'));
+  GELS_ = null;
   Logger.log('Essai avec « ' + ex.join(' ') + ' » : ' + JSON.stringify(gelsChercher_(ex.join(' '))));
   Logger.log('Essai avec « Bradley Village » : ' + JSON.stringify(gelsChercher_('Bradley Village')));
 }
