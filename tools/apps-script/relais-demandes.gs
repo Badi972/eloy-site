@@ -17231,13 +17231,13 @@ function testerReclamations() {
 
 /* ======================================================================================================
    LCB-FT (22/12/2026, décision de Bradley : de vrais contrôles, faits par un outil, tracés dossier par dossier)
-   - Gel des avoirs : chaque client dont le fil est rangé dans « 1. ASSURANCES/03. AFN - SOUSCRIPTION » ou
-     « 2. RACHAT DE CRÉDIT/07. ENVOI EN BANQUE » est comparé au registre national des gels (DG Trésor, fichier public).
+   - Gel des avoirs : chaque client dont le fil est rangé dans « 1. ASSURANCES/03. AFN - SOUSCRIPTION » est comparé
+     au registre national des gels (DG Trésor, fichier public). Assurance seulement (décision de Bradley, 22/12/2026).
      Résultat noté dans l'onglet « LCB-FT » ; alerte immédiate à Bradley en cas de correspondance.
    - Portefeuille : à chaque nouvelle publication du registre, tous les clients en cours du tableau de production
      sont de nouveau contrôlés (une ligne de synthèse + une ligne par correspondance).
    - PPE : question posée dans tous les questionnaires en ligne ; « Oui » noté dans l'onglet (vigilance renforcée).
-   - Niveau de risque : Élevé (correspondance ou PPE), Moyen (crédit), Faible (autres).
+   - Niveau de risque : Élevé (correspondance ou PPE), Faible (autres).
    Comparaison : mots du nom normalisés (sans accents ni ponctuation) ; tous les mots d'un nom du registre présents
    dans le nom du client (ou l'inverse), avec une lettre de tolérance pour les mots de 5 lettres et plus.
    Une correspondance n'est qu'une alerte : Bradley vérifie (date de naissance, nationalité) et note sa décision.
@@ -17245,7 +17245,8 @@ function testerReclamations() {
 var LCB = {
   ONGLET: 'LCB-FT',
   ENT: ['Date du contrôle', 'Client', 'E-mail', 'Origine', 'Registre des gels du', 'Résultat', 'Correspondances', 'PPE', 'Niveau de risque', 'Décision / suite donnée', 'Fil'],
-  ETIQUETTES: [['1. ASSURANCES/03. AFN - SOUSCRIPTION', 'Souscription assurance'], ['2. RACHAT DE CRÉDIT/07. ENVOI EN BANQUE', 'Envoi en banque (crédit)']],
+  /* Assurance seulement (décision de Bradley, 22/12/2026) : pas de contrôle à l'envoi en banque des dossiers de crédit */
+  ETIQUETTES: [['1. ASSURANCES/03. AFN - SOUSCRIPTION', 'Souscription assurance']],
   URL: 'https://gels-avoirs.dgtresor.gouv.fr/ApiPublic/api/v1/publication/derniere-publication-fichier-json',
   PROD: '1Qb2ealh3Zc_pL7gwLPwmqNUeyhF3dGe-IQVjMb8Kgpo', ONGLET_PROD: 'TABLEAU PRODUCTION IARD',
   FICHIER: 'Eloy – index du registre des gels (ne pas modifier).json'
