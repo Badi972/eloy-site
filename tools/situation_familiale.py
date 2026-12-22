@@ -28,4 +28,32 @@ def ajouter(Q):
             if cle in ref:
                 champ[cle] = ref[cle]
         sec["f"].insert(i, champ)
+    return ajouter_ppe(Q)
+
+
+# Personne politiquement exposée (LCB-FT, décision de Bradley du 22/12/2026) : même place que la situation familiale,
+# juste après elle. Réponse « Oui » signalée en orange dans le récap (alerte) et notée dans le registre LCB-FT par le script.
+CHAMP_PPE = {"k": "ppe", "s": "Personne politiquement exposée", "type": "radio", "o": ["Oui", "Non"], "req": 1, "alerte": 1,
+             "l": "Exercez-vous, ou avez-vous exercé au cours des 12 derniers mois, une fonction publique importante, ou êtes-vous un proche d'une telle personne ?",
+             "h": "Par exemple : membre du gouvernement, parlementaire, magistrat d'une cour suprême, ambassadeur, officier général, "
+                  "dirigeant d'une entreprise publique ou d'un parti politique. « Proche » : conjoint, parents, enfants et leurs conjoints, "
+                  "ou associé d'affaires. La réglementation contre le blanchiment impose de poser cette question."}
+
+
+def ajouter_ppe(Q):
+    for q in Q.values():
+        secs = q.get("sections", [])
+        if any(f.get("k") == "ppe" for s in secs for f in s.get("f", [])):
+            continue
+        sec = next((s for s in secs if any(f.get("k") == "prenom" for f in s.get("f", []))), None)
+        if sec is None:
+            continue
+        ks = [f.get("k") for f in sec["f"]]
+        i = ks.index("situation_familiale") + 1 if "situation_familiale" in ks else len(ks)
+        champ = dict(CHAMP_PPE)
+        ref = sec["f"][ks.index("prenom")]
+        for cle in ("si", "show", "when", "cond"):
+            if cle in ref:
+                champ[cle] = ref[cle]
+        sec["f"].insert(i, champ)
     return Q

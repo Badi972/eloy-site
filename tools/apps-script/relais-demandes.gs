@@ -48,6 +48,7 @@ var FICHES = {
      "Pays de naissance",
      "Nationalité",
      "Situation familiale",
+     "Personne politiquement exposée",
      "Profession",
      "Adresse",
      "Code postal",
@@ -702,6 +703,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Piscine ou spa",
    "Le logement est-il à moins de 10 m d'altitude ?",
    "Zone inondable",
@@ -826,6 +828,7 @@ var FICHES = {
      "Ville de naissance",
      "Pays de naissance",
      "Situation familiale",
+     "Personne politiquement exposée",
      "Adresse personnelle",
      "Code postal",
      "Ville",
@@ -894,6 +897,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Avez-vous un établissement ou une filiale hors de France ?",
    "Réalisez-vous du chiffre d'affaires aux États-Unis ou au Canada ?",
    "Votre responsabilité a-t-elle été mise en cause au cours des 5 dernières années ?",
@@ -1041,6 +1045,7 @@ var FICHES = {
      "Ville de naissance",
      "Pays de naissance",
      "Situation familiale",
+     "Personne politiquement exposée",
      "Date d'effet souhaitée",
      "Profession",
      "Adresse",
@@ -1122,6 +1127,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Le chantier est-il situé à moins de 300 mètres des côtes ?",
    "Ouvrage déjà réceptionné",
    "L'ouvrage est-il inscrit ou classé monument historique ?"
@@ -1178,6 +1184,7 @@ var FICHES = {
      "Ville de naissance",
      "Pays de naissance",
      "Situation familiale",
+     "Personne politiquement exposée",
      "Portable du dirigeant",
      "E-mail du dirigeant"
     ]
@@ -1265,6 +1272,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Techniques non courantes ou matériaux non traditionnels",
    "Négoce, fabrication ou importation de matériaux",
    "Avez-vous du personnel d'exécution (ouvriers sur les chantiers) ?",
@@ -11138,7 +11146,8 @@ var FICHES = {
      "Catégorie socioprofessionnelle",
      "Numéro SIREN",
      "Votre employeur vous propose-t-il une mutuelle d'entreprise obligatoire ?",
-     "Situation familiale"
+     "Situation familiale",
+     "Personne politiquement exposée"
     ]
    ],
    [
@@ -11183,6 +11192,7 @@ var FICHES = {
   ],
   "alertes": [
    "Votre employeur vous propose-t-il une mutuelle d'entreprise obligatoire ?",
+   "Personne politiquement exposée",
    "Des soins dentaires importants sont-ils prévus dans les 2 prochaines années (implants, couronnes, prothèses) ?"
   ],
   "exclus": {},
@@ -11231,6 +11241,7 @@ var FICHES = {
      "Code postal",
      "Ville",
      "Situation familiale",
+     "Personne politiquement exposée",
      "Nombre d'enfants à charge",
      "Fumez-vous ou vapotez-vous, ou l'avez-vous fait au cours des 24 derniers mois ?",
      "Pratiquez-vous un sport à risque (plongée, sports mécaniques, sports aériens, sports de combat…) ?",
@@ -11261,6 +11272,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Pratiquez-vous un sport à risque (plongée, sports mécaniques, sports aériens, sports de combat…) ?"
   ],
   "exclus": {},
@@ -11309,6 +11321,7 @@ var FICHES = {
      "Code postal",
      "Ville",
      "Situation familiale",
+     "Personne politiquement exposée",
      "Nombre d'enfants à charge",
      "Fumez-vous ou vapotez-vous, ou l'avez-vous fait au cours des 24 derniers mois ?",
      "Pratiquez-vous un sport à risque (plongée, sports mécaniques, sports aériens, sports de combat…) ?",
@@ -11339,6 +11352,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Pratiquez-vous un sport à risque (plongée, sports mécaniques, sports aériens, sports de combat…) ?"
   ],
   "exclus": {
@@ -11587,6 +11601,7 @@ var FICHES = {
      "Effectif (salariés)",
      "Votre qualité",
      "Situation familiale",
+     "Personne politiquement exposée",
      "Adresse (siège pour une structure)",
      "Code postal",
      "Ville",
@@ -11754,6 +11769,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Voie publique utilisée",
    "Véhicules à moteur",
    "Feu d'artifice",
@@ -11833,6 +11849,7 @@ var FICHES = {
      "Date de naissance",
      "Ville de naissance",
      "Situation familiale",
+     "Personne politiquement exposée",
      "Adresse postale",
      "Code postal",
      "Ville",
@@ -11910,6 +11927,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Avez-vous un établissement ou une filiale hors de France ?",
    "Réalisez-vous du chiffre d'affaires aux États-Unis ou au Canada ?",
    "Votre responsabilité a-t-elle été mise en cause au cours des 5 dernières années ?",
@@ -12065,6 +12083,7 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
+     "Personne politiquement exposée",
      "Votre fonction dans l'entreprise",
      "Portable du dirigeant",
      "E-mail du dirigeant"
@@ -12144,6 +12163,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Personne clé – aménagement pour raison de santé",
    "Personne clé – sport à risque",
    "Refus, ajournement ou majoration",
@@ -13405,6 +13425,7 @@ var FICHES = {
     "Vous",
     [
      "Situation familiale",
+     "Personne politiquement exposée",
      "Votre fonction dans l'entreprise",
      "Portable du dirigeant",
      "E-mail du dirigeant"
@@ -13459,6 +13480,7 @@ var FICHES = {
    ]
   ],
   "alertes": [
+   "Personne politiquement exposée",
    "Avez-vous connaissance d'un litige en cours, ou d'un différend qui pourrait en devenir un ?",
    "Un assureur de protection juridique a-t-il déjà résilié l'entreprise ?",
    "L'entreprise a-t-elle déjà été en redressement judiciaire ?",
@@ -14324,6 +14346,9 @@ var FOND_ = [
   ['Rachat de crédits', function () { racRelances_(); }],
   ['Financement pro', function () { finRelances_(); }],
   ['Réclamations', function () { reclaSuivi_(); }],
+  ['LCB-FT', function () { lcbFond_(); }],
+  ['RGPD', function () { rgpdFond_(); }],
+  ['Devoir de conseil', function () { conseilControle_(); }],
   ['Rangement des demandes', function () { rangerAvis_(); }],
   ['Contacts Google', function () { contactsAuto_(true); }]
 ];
@@ -16015,6 +16040,10 @@ function envoyerRecap_(d, corps) {
   var labels = []; fiche.rubriques.forEach(function (r) { labels = labels.concat(r[1]); });
   var rep_ = reponses(corps, labels), ex = exclusions_(fiche, rep_);
   try { noterNaissance_(d, rep_['Date de naissance'], 'Questionnaire ' + fiche.court); } catch (e) { Logger.log('Anniversaires : ' + e); }
+  /* PPE déclarée (LCB-FT, 22/12/2026) : notée dans le registre, vigilance renforcée */
+  if (/^Oui/i.test(String(rep_['Personne politiquement exposée'] || ''))) {
+    try { lcbNoter_({ nom: d.nom, email: d.email, origine: 'Questionnaire ' + fiche.court + ' – PPE déclarée', resultat: 'Vigilance renforcée', ppe: 'Oui', risque: 'Élevé' }); } catch (e) { Logger.log('PPE : ' + e); }
+  }
   GmailApp.sendEmail(CFG.BOITE, (ex.length ? '⚠ EXCLUSION – ' : '') + 'Questionnaire ' + fiche.court + ' reçu – ' + d.nom,
     'Questionnaire reçu de ' + d.nom + ' (' + d.tel + ', ' + d.email + ').', { htmlBody: recapHtml(d, corps), replyTo: d.email });
 }
@@ -17198,4 +17227,324 @@ function testerReclamations() {
   Logger.log('Registre prêt. Réclamations inscrites : ' + reclaRows_(ongletRecla_()).length);
   Logger.log('Test des délais : réception le 22/12/2026 → accusé avant le ' + reclaDate_(reclaPlusOuvrables_(new Date('2026-12-22T10:00:00-04:00'), 10)) +
     ', réponse avant le ' + reclaDate_(reclaPlusMois_(new Date('2026-12-22T10:00:00-04:00'), 2)));
+}
+
+/* ======================================================================================================
+   LCB-FT (22/12/2026, décision de Bradley : de vrais contrôles, faits par un outil, tracés dossier par dossier)
+   - Gel des avoirs : chaque client dont le fil est rangé dans « 1. ASSURANCES/03. AFN - SOUSCRIPTION » ou
+     « 2. RACHAT DE CRÉDIT/07. ENVOI EN BANQUE » est comparé au registre national des gels (DG Trésor, fichier public).
+     Résultat noté dans l'onglet « LCB-FT » ; alerte immédiate à Bradley en cas de correspondance.
+   - Portefeuille : à chaque nouvelle publication du registre, tous les clients en cours du tableau de production
+     sont de nouveau contrôlés (une ligne de synthèse + une ligne par correspondance).
+   - PPE : question posée dans tous les questionnaires en ligne ; « Oui » noté dans l'onglet (vigilance renforcée).
+   - Niveau de risque : Élevé (correspondance ou PPE), Moyen (crédit), Faible (autres).
+   Comparaison : mots du nom normalisés (sans accents ni ponctuation) ; tous les mots d'un nom du registre présents
+   dans le nom du client (ou l'inverse), avec une lettre de tolérance pour les mots de 5 lettres et plus.
+   Une correspondance n'est qu'une alerte : Bradley vérifie (date de naissance, nationalité) et note sa décision.
+   ====================================================================================================== */
+var LCB = {
+  ONGLET: 'LCB-FT',
+  ENT: ['Date du contrôle', 'Client', 'E-mail', 'Origine', 'Registre des gels du', 'Résultat', 'Correspondances', 'PPE', 'Niveau de risque', 'Décision / suite donnée', 'Fil'],
+  ETIQUETTES: [['1. ASSURANCES/03. AFN - SOUSCRIPTION', 'Souscription assurance'], ['2. RACHAT DE CRÉDIT/07. ENVOI EN BANQUE', 'Envoi en banque (crédit)']],
+  URL: 'https://gels-avoirs.dgtresor.gouv.fr/ApiPublic/api/v1/publication/derniere-publication-fichier-json',
+  PROD: '1Qb2ealh3Zc_pL7gwLPwmqNUeyhF3dGe-IQVjMb8Kgpo', ONGLET_PROD: 'TABLEAU PRODUCTION IARD',
+  FICHIER: 'Eloy – index du registre des gels (ne pas modifier).json'
+};
+var C_LCB = {}; LCB.ENT.forEach(function (h, i) { C_LCB[h] = i + 1; });
+function ongletLcb_() { return onglet_(LCB.ONGLET, LCB.ENT); }
+function lcbNoter_(o) {
+  ongletLcb_().appendRow([new Date(), o.nom || '', o.email || '', o.origine || '', o.registre || '', o.resultat || '', o.detail || '',
+    o.ppe || '', o.risque || '', '', o.fil || '']);
+}
+function lcbMots_(s) {
+  return sansAccent_(s).toUpperCase().replace(/[^A-Z]+/g, ' ').trim().split(' ').filter(function (w) { return w.length >= 2; });
+}
+
+/* ---------- Registre des gels : téléchargement et index (1 fois par jour au plus) ---------- */
+function gelsTelecharger_() {
+  var r = UrlFetchApp.fetch(LCB.URL, { headers: { 'User-Agent': 'Eloy-conformite/1.0 (contact@eloy-assurances-patrimoine.fr)' }, muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) throw new Error('Registre des gels : réponse ' + r.getResponseCode());
+  return JSON.parse(r.getContentText('UTF-8'));
+}
+/* Lecture tolérante : entrées = objets portant un nom (Nom) ; prénoms et alias cherchés dans toute l'entrée */
+function gelsEntrees_(j) {
+  var pub = j.Publications || j.publications || j, date = String(pub.DatePublication || pub.datePublication || '');
+  var liste = pub.PublicationDetail || pub.publicationDetail || null, entrees = [];
+  if (!liste) {
+    var marcher = function (x) {
+      if (Array.isArray(x)) return x.forEach(marcher);
+      if (x && typeof x === 'object') { if (typeof x.Nom === 'string') { entrees.push(x); return; } Object.keys(x).forEach(function (k) { marcher(x[k]); }); }
+    };
+    marcher(j);
+  } else entrees = liste;
+  var variantes = [];
+  entrees.forEach(function (e) {
+    if (/navire/i.test(String(e.Nature || ''))) return;
+    var nom = String(e.Nom || ''), prenoms = [], alias = [];
+    var fouiller = function (x, cle) {
+      if (Array.isArray(x)) return x.forEach(function (y) { fouiller(y, cle); });
+      if (x && typeof x === 'object') return Object.keys(x).forEach(function (k) { fouiller(x[k], k); });
+      if (typeof x !== 'string' || !x.trim()) return;
+      if (/^prenom/i.test(cle)) prenoms.push(x);
+      else if (/^alias/i.test(cle)) alias.push(x);
+    };
+    fouiller(e.RegistreDetail || e.registreDetail || e, '');
+    if (!prenoms.length) variantes.push(nom); else prenoms.forEach(function (p) { variantes.push(p + ' ' + nom); });
+    alias.forEach(function (a) { variantes.push(a); });
+  });
+  var vu = {}, index = [];
+  variantes.forEach(function (v) {
+    var m = lcbMots_(v); if (!m.length) return;
+    var k = m.join(' '); if (vu[k]) return; vu[k] = 1; index.push(m);
+  });
+  return { date: date, entrees: entrees.length, index: index };
+}
+/* Index en mémoire (fichier Drive du compte, rafraîchi une fois par jour) */
+var GELS_ = null;
+function gels_(forcer) {
+  if (GELS_ && !forcer) return GELS_;
+  var p = PropertiesService.getScriptProperties(), jour = Utilities.formatDate(new Date(), CFG.FUSEAU, 'yyyy-MM-dd'), f = null;
+  try { if (p.getProperty('GELS_FICHIER')) f = DriveApp.getFileById(p.getProperty('GELS_FICHIER')); } catch (e) { f = null; }
+  if (forcer || !f || p.getProperty('GELS_JOUR') !== jour) {
+    var g = gelsEntrees_(gelsTelecharger_()), contenu = JSON.stringify({ date: g.date, entrees: g.entrees, index: g.index });
+    if (f) f.setContent(contenu); else { f = DriveApp.createFile(LCB.FICHIER, contenu, 'application/json'); p.setProperty('GELS_FICHIER', f.getId()); }
+    p.setProperty('GELS_JOUR', jour);
+  }
+  var d = JSON.parse(f.getBlob().getDataAsString('UTF-8')), parMot = {};
+  d.index.forEach(function (m, i) { m.forEach(function (w) { (parMot[w] = parMot[w] || []).push(i); }); });
+  GELS_ = { date: d.date, entrees: d.entrees, index: d.index, parMot: parMot };
+  return GELS_;
+}
+function lcbProche_(a, b) {
+  if (a === b) return true;
+  if (a.length < 5 || b.length < 5 || Math.abs(a.length - b.length) > 1) return false;
+  var i = 0, j = 0, diff = 0;
+  while (i < a.length && j < b.length) {
+    if (a.charAt(i) === b.charAt(j)) { i++; j++; continue; }
+    if (++diff > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return diff + (a.length - i) + (b.length - j) <= 1;
+}
+function lcbContient_(grand, petit) { return petit.every(function (w) { return grand.some(function (x) { return lcbProche_(x, w); }); }); }
+/* Correspondances d'un nom dans le registre → liste de noms du registre */
+function gelsChercher_(nom) {
+  var g = gels_(), c = lcbMots_(nom), vus = {}, res = [];
+  if (c.length < 2) return null;   /* nom incomplet : pas de contrôle fiable */
+  c.forEach(function (w) { (g.parMot[w] || []).forEach(function (i) { vus[i] = 1; }); });
+  Object.keys(vus).forEach(function (i) {
+    var e = g.index[i];
+    if ((e.length >= 2 && lcbContient_(c, e)) || lcbContient_(e, c)) res.push(e.join(' '));
+  });
+  return res;
+}
+function lcbRisque_(hits, ppe, origine) {
+  if ((hits && hits.length) || /^Oui/i.test(ppe || '')) return 'Élevé';
+  return /crédit/i.test(origine || '') ? 'Moyen' : 'Faible';
+}
+function lcbPpe_(email) {
+  email = String(email || '').toLowerCase();
+  var sh = ongletLcb_(), n = sh.getLastRow();
+  if (n < 2 || !email) return '';
+  return sh.getRange(2, 1, n - 1, LCB.ENT.length).getValues().some(function (v) { return String(v[2]).toLowerCase() === email && /^Oui/i.test(v[7]); }) ? 'Oui' : '';
+}
+function lcbAlerte_(o, hits) {
+  GmailApp.sendEmail(CFG.BOITE, '⚠ LCB-FT – correspondance avec le registre des gels – ' + o.nom,
+    'Le nom du client « ' + o.nom + ' » (' + (o.email || 'sans e-mail') + ', ' + o.origine + ') correspond à :\n- ' + hits.join('\n- ') +
+    '\n\nRegistre des gels du ' + o.registre + '.\n\nAvant toute suite : vérifier la date de naissance et la nationalité sur le registre ' +
+    '(https://gels-avoirs.dgtresor.gouv.fr). Si c\'est la même personne : ne rien souscrire, ne rien débloquer, déclarer à la DG Trésor et à Tracfin. ' +
+    'Noter la décision dans l\'onglet « LCB-FT ».');
+}
+
+/* ---------- Contrôle à la souscription (passages de 10 h et 17 h) ---------- */
+function lcbSouscriptions_() {
+  var sh = ongletLcb_(), n = sh.getLastRow(), deja = {}, limite = Date.now() - 3 * 86400000;
+  if (n > 1) sh.getRange(2, 1, n - 1, LCB.ENT.length).getValues().forEach(function (v) { if (v[10]) deja[v[10]] = 1; });
+  LCB.ETIQUETTES.forEach(function (et) {
+    var lab = GmailApp.getUserLabelByName(et[0]);
+    if (!lab) return;
+    lab.getThreads(0, 30).forEach(function (th) {
+      if (tropLong_(270000) || th.getLastMessageDate().getTime() < limite) return;
+      var fil = 'https://mail.google.com/mail/u/0/#all/' + th.getId();
+      if (deja[fil]) return;
+      deja[fil] = 1;
+      var c = clientEtiquette_(th), o = { nom: c ? c.nom : '', email: c ? c.email : '', origine: et[1], fil: fil };
+      try {
+        var g = gels_(), hits = gelsChercher_(o.nom);
+        o.registre = g.date; o.ppe = lcbPpe_(o.email);
+        if (hits === null) { o.resultat = 'À CONTRÔLER À LA MAIN (nom incomplet)'; o.risque = lcbRisque_([], o.ppe, o.origine); lcbNoter_(o); return; }
+        o.resultat = hits.length ? 'CORRESPONDANCE À VÉRIFIER' : 'Aucune correspondance';
+        o.detail = hits.slice(0, 5).join(' | '); o.risque = lcbRisque_(hits, o.ppe, o.origine);
+        lcbNoter_(o);
+        if (hits.length) lcbAlerte_(o, hits);
+      } catch (e) { o.resultat = 'Contrôle impossible : ' + e; lcbNoter_(o); }
+    });
+  });
+}
+
+/* ---------- Contrôle du portefeuille à chaque nouvelle publication du registre ---------- */
+function lcbPortefeuille_(forcer) {
+  var p = PropertiesService.getScriptProperties(), g = gels_();
+  if (!forcer && p.getProperty('GELS_PORTEFEUILLE') === g.date) return;
+  var v = SpreadsheetApp.openById(LCB.PROD).getSheetByName(LCB.ONGLET_PROD).getDataRange().getValues(), clients = {}, hitsTot = 0;
+  v.slice(1).forEach(function (r) {
+    if (String(r[12] || '').trim() || /RESILIE/i.test(String(r[8]))) return;
+    var nom = (String(r[2] || '') + ' ' + String(r[1] || '')).trim();
+    if (nom) clients[lcbMots_(nom).join(' ')] = { nom: nom, email: String(r[4] || '') };
+  });
+  var liste = Object.keys(clients).map(function (k) { return clients[k]; }), incomplets = 0;
+  liste.forEach(function (c) {
+    var hits = gelsChercher_(c.nom);
+    if (hits === null) { incomplets++; return; }   /* nom de société en un mot : contrôlé à la souscription */
+    if (!hits.length) return;
+    hitsTot++;
+    var o = { nom: c.nom, email: c.email, origine: 'Contrôle du portefeuille', registre: g.date, resultat: 'CORRESPONDANCE À VÉRIFIER', detail: hits.slice(0, 5).join(' | ') };
+    o.risque = 'Élevé'; lcbNoter_(o); lcbAlerte_(o, hits);
+  });
+  lcbNoter_({ nom: liste.length + ' clients en cours', origine: 'Contrôle du portefeuille', registre: g.date,
+    resultat: hitsTot ? hitsTot + ' correspondance(s) à vérifier' : 'Aucune correspondance', detail: incomplets ? incomplets + ' noms en un seul mot non comparables' : '' });
+  p.setProperty('GELS_PORTEFEUILLE', g.date);
+}
+function lcbFond_() {
+  lcbSouscriptions_();
+  if (!tropLong_(200000)) lcbPortefeuille_(false);
+}
+
+/* Diagnostic (aucun mail, aucune écriture dans les onglets) : structure du registre et essai de comparaison */
+function testerGels() {
+  var j = gelsTelecharger_(), pub = j.Publications || j;
+  Logger.log('Clés : ' + Object.keys(j).join(', ') + ' | publication : ' + Object.keys(pub).slice(0, 10).join(', '));
+  var g = gelsEntrees_(j);
+  Logger.log('Registre du ' + g.date + ' : ' + g.entrees + ' entrées, ' + g.index.length + ' noms indexés.');
+  Logger.log('Exemples : ' + g.index.slice(0, 5).map(function (m) { return m.join(' '); }).join(' / '));
+  var ex = g.index.filter(function (m) { return m.length >= 2; })[0];
+  GELS_ = null; gels_(true);
+  Logger.log('Essai avec « ' + ex.join(' ') + ' » : ' + JSON.stringify(gelsChercher_(ex.join(' '))));
+  Logger.log('Essai avec « Bradley Village » : ' + JSON.stringify(gelsChercher_('Bradley Village')));
+}
+
+/* ======================================================================================================
+   RGPD (22/12/2026) : demandes d'exercice des droits et durées de conservation
+   - Étiquette « 0. DROITS RGPD » sur le mail de la personne → onglet « Droits RGPD » (numéro, échéance d'un mois,
+     article 12 du RGPD) et brouillon d'accusé de réception dans le fil (rien ne part sans Bradley).
+   - Suivi (10 h et 17 h) : date de réponse relevée dans le fil quand Bradley choisit la suite donnée, alerte 7 jours
+     avant l'échéance et en cas de retard.
+   - Conservation : le 1er de chaque mois, Bradley reçoit le nombre de demandes de prospects de plus de 3 ans sans
+     contrat (onglet « Demandes ») à supprimer. Rien n'est supprimé automatiquement.
+   ====================================================================================================== */
+var RGPD = {
+  ETIQUETTE: '0. DROITS RGPD', ONGLET: 'Droits RGPD',
+  ENT: ['N°', 'Reçue le', 'Personne', 'E-mail', 'Droit exercé', 'Réponse avant le', 'Réponse envoyée le', 'Suite donnée', 'Statut', 'Fil'],
+  DROITS: ['Accès', 'Rectification', 'Effacement', 'Opposition', 'Limitation', 'Portabilité', 'Retrait du consentement'],
+  SUITES: ['Demande satisfaite', 'Satisfaite en partie (motif noté)', 'Refusée (motif noté)', 'Identité à confirmer']
+};
+var C_RG = {}; RGPD.ENT.forEach(function (h, i) { C_RG[h] = i + 1; });
+function ongletRgpd_() {
+  var sh = onglet_(RGPD.ONGLET, RGPD.ENT);
+  if (!sh.getRange(2, C_RG['Droit exercé']).getDataValidation()) {
+    var regle = function (l) { return SpreadsheetApp.newDataValidation().requireValueInList(l, true).setAllowInvalid(true).build(); };
+    sh.getRange(2, C_RG['Droit exercé'], 998, 1).setDataValidation(regle(RGPD.DROITS));
+    sh.getRange(2, C_RG['Suite donnée'], 998, 1).setDataValidation(regle(RGPD.SUITES));
+    sh.getRange(2, C_RG['Reçue le'], 998, 1).setNumberFormat('dd/MM/yyyy');
+    sh.getRange(2, C_RG['Réponse avant le'], 998, 2).setNumberFormat('dd/MM/yyyy');
+  }
+  return sh;
+}
+function rgpdDroit_(txt) {
+  var t = sansAccent_(txt);
+  if (/effac|supprim|oubli/.test(t)) return 'Effacement';
+  if (/rectif|corrig|modifi/.test(t)) return 'Rectification';
+  if (/opposi|ne plus (me )?(contacter|recevoir|appeler)|desinscri|stop/.test(t)) return 'Opposition';
+  if (/portabil/.test(t)) return 'Portabilité';
+  if (/consentement/.test(t)) return 'Retrait du consentement';
+  if (/acces|copie|quelles donnees/.test(t)) return 'Accès';
+  return '';
+}
+function rgpdNouvelles_() {
+  var lab = GmailApp.getUserLabelByName(RGPD.ETIQUETTE);
+  if (!lab) { etiquette_(RGPD.ETIQUETTE); return; }
+  var ths = lab.getThreads(0, 30);
+  if (!ths.length) return;
+  var sh = ongletRgpd_(), n = sh.getLastRow(), connus = {}, annee = Utilities.formatDate(new Date(), CFG.FUSEAU, 'yyyy'), seq = 0;
+  if (n > 1) sh.getRange(2, 1, n - 1, RGPD.ENT.length).getValues().forEach(function (v) {
+    connus[String(v[9]).split('#all/')[1] || ''] = 1;
+    if (String(v[0]).indexOf('D-' + annee + '-') === 0) seq++;
+  });
+  ths.forEach(function (th) {
+    if (connus[th.getId()] || tropLong_(240000)) return;
+    var c = clientEtiquette_(th), msgs = th.getMessages(), premier = null;
+    for (var i = 0; i < msgs.length; i++) if (!estCabinet_(msgs[i].getFrom())) { premier = msgs[i]; break; }
+    var recue = premier ? premier.getDate() : msgs[0].getDate(), rep = reclaPlusMois_(recue, 1);
+    seq++;
+    var num = 'D-' + annee + '-' + ('00' + seq).slice(-3);
+    sh.appendRow([num, recue, c ? c.nom : '', c ? c.email : '', rgpdDroit_(th.getFirstMessageSubject() + ' ' + (premier ? premier.getPlainBody() : '')),
+      rep, '', '', 'À traiter', 'https://mail.google.com/mail/u/0/#all/' + th.getId()]);
+    try {
+      var prenom = prenomPropre_(decouperNom_(c ? c.nom : '').prenom), bonjour = 'Bonjour' + (prenom ? ' ' + prenom : '') + ',';
+      var blocs = ['J\'ai bien reçu votre demande concernant vos données personnelles. Elle est enregistrée sous le numéro ' + num + '.',
+        'Je vous réponds au plus tard le ' + reclaDate_(rep) + '.',
+        'Si votre demande ne me permet pas de vous identifier avec certitude, je pourrai vous demander un justificatif d\'identité.'];
+      var F = 'font-family:verdana,sans-serif;font-size:small;color:#222222';
+      var o = { htmlBody: '<div dir="ltr"><div style="' + F + '">' + esc_(bonjour) + '<br><br>' + blocs.map(esc_).join('<br><br>') + '</div><br><div style="' + F + '">Bien à vous,</div><br>' + sig_() + '</div>' };
+      try { if (GmailApp.getAliases().map(function (a) { return a.toLowerCase(); }).indexOf(ENVOI.ADRESSE) > -1) { o.from = ENVOI.ADRESSE; o.name = ENVOI.NOM; } } catch (e) {}
+      var texte = bonjour + '\n\n' + blocs.join('\n\n') + '\n\nBien à vous,\n\nBradley Village';
+      if (premier) premier.createDraftReply(texte, o); else th.createDraftReply(texte, o);
+    } catch (e) { Logger.log('Brouillon RGPD ' + num + ' : ' + e); }
+  });
+}
+function rgpdSuivi_() {
+  var sh = ongletRgpd_(), n = sh.getLastRow(), now = new Date(), alertes = [];
+  if (n > 1) sh.getRange(2, 1, n - 1, RGPD.ENT.length).getValues().forEach(function (v, i) {
+    var r = i + 2, statut = String(v[8]), rep = v[5], le = v[6], suite = String(v[7] || '');
+    if (/^Clôturée/.test(statut)) return;
+    if (suite && !(le instanceof Date)) {
+      try {
+        var id = String(v[9]).split('#all/')[1], dates = [];
+        GmailApp.getThreadById(id).getMessages().forEach(function (m) { if (estCabinet_(m.getFrom()) && !m.isDraft() && m.getDate() > v[1]) dates.push(m.getDate()); });
+        if (dates.length) { le = dates[dates.length - 1]; sh.getRange(r, C_RG['Réponse envoyée le']).setValue(le); }
+      } catch (e) {}
+    }
+    var s = le instanceof Date ? (le <= rep ? 'Répondue dans le délai' : 'Répondue hors délai') : (rep instanceof Date && now > rep ? 'EN RETARD' : 'À traiter');
+    if (s !== statut) sh.getRange(r, C_RG['Statut']).setValue(s);
+    if (s === 'EN RETARD') alertes.push('EN RETARD : ' + v[0] + ' – ' + (v[2] || v[3]));
+    else if (s === 'À traiter' && rep instanceof Date && rep - now < 7 * 86400000) alertes.push('Réponse avant le ' + reclaDate_(rep) + ' : ' + v[0] + ' – ' + (v[2] || v[3]) + ' (' + v[4] + ')');
+  });
+  var p = PropertiesService.getScriptProperties(), jour = Utilities.formatDate(now, CFG.FUSEAU, 'yyyy-MM-dd');
+  if (alertes.length && p.getProperty('RGPD_ALERTE') !== jour) {
+    p.setProperty('RGPD_ALERTE', jour);
+    GmailApp.sendEmail(CFG.BOITE, '⚠ Droits RGPD – ' + alertes.length + ' demande(s) à traiter', alertes.join('\n\n'));
+  }
+  /* Conservation : une fois par mois */
+  var mois = Utilities.formatDate(now, CFG.FUSEAU, 'yyyy-MM');
+  if (p.getProperty('RGPD_CONSERVATION') !== mois) {
+    p.setProperty('RGPD_CONSERVATION', mois);
+    var limite = new Date(now.getTime()); limite.setFullYear(limite.getFullYear() - 3);
+    var vieux = lignes_(feuille_()).filter(function (x) { return x.v[0] instanceof Date && x.v[0] < limite; }).length;
+    if (vieux) GmailApp.sendEmail(CFG.BOITE, 'RGPD – ' + vieux + ' demande(s) de prospects de plus de 3 ans',
+      vieux + ' lignes de l\'onglet « Demandes » ont plus de 3 ans. Supprimer celles des personnes qui ne sont pas devenues clientes ' +
+      '(durée de conservation des données de prospects : 3 ans après le dernier contact).\n\n' + feuille_().getParent().getUrl());
+  }
+}
+function rgpdFond_() { rgpdNouvelles_(); rgpdSuivi_(); }
+
+/* ======================================================================================================
+   DEVOIR DE CONSEIL (22/12/2026) : le DER et la fiche d'information et de conseil sont produits pour chaque dossier.
+   Contrôle : chaque lundi, Bradley reçoit la liste des contrats en cours depuis plus de 7 jours dont la pièce
+   « DEVOIR CONSEIL. » est encore manquante dans le tableau de production. Jamais de relance au client.
+   ====================================================================================================== */
+function conseilControle_() {
+  var now = new Date(), p = PropertiesService.getScriptProperties(), semaine = Utilities.formatDate(now, CFG.FUSEAU, 'YYYY-ww');
+  if (Utilities.formatDate(now, CFG.FUSEAU, 'u') !== '1' || p.getProperty('CONSEIL_SEMAINE') === semaine) return;
+  p.setProperty('CONSEIL_SEMAINE', semaine);
+  var v = SpreadsheetApp.openById(LCB.PROD).getSheetByName(LCB.ONGLET_PROD).getDataRange().getValues(), manque = [];
+  v.slice(1).forEach(function (r) {
+    if (String(r[12] || '').trim() || /RESILIE/i.test(String(r[8]))) return;
+    if (!/DEVOIR CONSEIL/i.test(String(r[9]))) return;
+    var d = r[0] instanceof Date ? r[0] : null;
+    if (!d) { var m = String(r[0]).match(/(\d\d)\/(\d\d)\/(\d{4})/); if (m) d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])); }
+    if (d && now - d > 7 * 86400000) manque.push(reclaDate_(d) + ' – ' + r[1] + ' ' + r[2] + ' – ' + r[11] + ' – ' + r[7] + ' n° ' + r[6]);
+  });
+  if (manque.length) GmailApp.sendEmail(CFG.BOITE, 'Devoir de conseil – ' + manque.length + ' contrat(s) sans preuve',
+    'Contrats en cours depuis plus de 7 jours avec « DEVOIR CONSEIL. » en pièce manquante :\n\n- ' + manque.join('\n- ') +
+    '\n\nTableau de production : https://docs.google.com/spreadsheets/d/' + LCB.PROD);
 }
