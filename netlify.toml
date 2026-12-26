@@ -1,0 +1,4 @@
+# Site Eloy déjà construit : Netlify publie les fichiers tels quels
+[build]
+  publish = "."
+  command = "echo site deja construit"
