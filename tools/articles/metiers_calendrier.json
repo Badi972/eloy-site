@@ -84,12 +84,12 @@
     },
     {
       "ordre": 9,
-      "date": null,
+      "date": "2027-01-01",
       "metier": "peintre",
       "mot_cle": "assurance décennale peintre",
       "titre_indicatif": "Assurance décennale peintre : quand elle est obligatoire, et ce qu'elle couvre",
       "page_cible": "/solutions/rc-decennale",
-      "statut": "a_faire",
+      "statut": "programme",
       "slug": "assurance-decennale-peintre"
     },
     {
