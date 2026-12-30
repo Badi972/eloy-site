@@ -21,7 +21,7 @@ Informations clés :
 - [Regroupement de crédits](https://www.eloy-assurances-patrimoine.fr/credits/rachat): rachat de crédits avec simulateur en ligne de la nouvelle mensualité.
 - [Financement professionnel](https://www.eloy-assurances-patrimoine.fr/financement-pro): crédit-bail et défiscalisation Girardin industriel pour financer le matériel des entreprises.
 - [Patrimoine](https://www.eloy-assurances-patrimoine.fr/patrimoine): assurance vie et plan d'épargne retraite (PER).
-- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 184 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
+- [Nos guides](https://www.eloy-assurances-patrimoine.fr/nos-guides): 185 guides pratiques sur l'assurance, le crédit et le financement aux Antilles-Guyane.
 - [Qui sommes-nous](https://www.eloy-assurances-patrimoine.fr/a-propos): le cabinet et son fondateur.
 - [Contact](https://www.eloy-assurances-patrimoine.fr/contact): coordonnées, horaires et accès au cabinet.
 
@@ -147,6 +147,7 @@ Informations clés :
 - [Girardin industriel : comment ça marche pour l'entreprise qui exploite le matériel](https://www.eloy-assurances-patrimoine.fr/guides/girardin-fonctionnement-exploitant): Chef d'entreprise en Martinique, Guadeloupe ou Guyane : comment fonctionne concrètement le Girardin industriel pour vous, l'économie réalisée, vos obligations pendant 5 ans et la fin du contrat.
 - [Girardin et crédit-bail : le calendrier et le financement de votre matériel](https://www.eloy-assurances-patrimoine.fr/guides/girardin-calendrier-financement): Projet de matériel avec Girardin industriel en Martinique, Guadeloupe ou Guyane : quand faire la demande, comment financer la part restante, et les délais à prévoir, notamment avec agrément.
 - [Girardin industriel : quel matériel financer selon votre secteur ?](https://www.eloy-assurances-patrimoine.fr/guides/girardin-secteurs): BTP, transport, pêche, agriculture, hôtellerie, énergie en Martinique, Guadeloupe ou Guyane : quels équipements peuvent bénéficier du Girardin industriel dans votre secteur, et les points de vigilance.
+- [Financer son matériel informatique en crédit-bail aux Antilles-Guyane](https://www.eloy-assurances-patrimoine.fr/guides/credit-bail-materiel-informatique): Ordinateurs, serveurs, caisses : financer son matériel informatique en crédit-bail en Martinique, Guadeloupe et Guyane. Apport, TVA, fin de contrat.
 
 ### Responsabilité civile pro
 
