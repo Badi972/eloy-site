@@ -15728,6 +15728,9 @@ function miParts_(v, ca, st, nb, ter, eff, eg, ant, age, ng, cg) {
     .filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' ou ');
   if (!ok.length && app.some(derog))
     return ['i', tete + ' : seule piste, ' + txt + ' : faire valider par ' + qui + ' avant de répondre au client' + sans];
+  /* 30/12/2026 (Bradley) : si l'activité est proposée mais que toutes les compagnies sont écartées par une condition (sous-traitance, CA, territoire…),
+     ne pas écrire « aucune compagnie ne propose cette activité » : le motif est dans « écartés ». */
+  if (!ok.length && !txt && hors.length) return ['x', tete + ' : activité proposée par le cabinet, mais aucune compagnie ne l\'accepte dans ces conditions' + sans];
   if (!ok.length) return ['x', tete + ' : aucune compagnie du cabinet ne propose cette activité en entier' + (txt ? ' (' + txt + ')' : '') + sans];
   return ['i', tete + ' : ' + txt + (ok.length >= 2 ? ' : comparer les tarifs' : '') + (app.some(derog) ? ' (dérogation : faire valider par ' + qui + ')' : '') + sans];
 }
