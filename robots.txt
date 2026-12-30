@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.eloy-assurances-patrimoine.fr/sitemap.xml
