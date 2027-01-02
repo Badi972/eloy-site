@@ -156,6 +156,54 @@
    "titre": "Assurance vie : épargner pour l'avenir de ses enfants",
    "id": "t-2027-01-21",
    "slug": "assurance-vie-enfant-epargner-avenir"
+  },
+  {
+   "titre": "Taux d'usure 2027 : ce qu'il change pour un rachat de crédits",
+   "cat": "Rachat de crédits",
+   "date": "2027-01-13",
+   "ordre": 2,
+   "page": "/credits/rachat",
+   "par": "claude",
+   "statut": "a_faire",
+   "id": "t-c-2027-01-02-a",
+   "angle": "Ce qu'est le taux d'usure, sa révision chaque trimestre, pourquoi il s'apprécie à la date de l'offre, ce que l'on fait d'un dossier refusé pour dépassement de l'usure. Sans aucun chiffre de taux promis ; mentions obligatoires crédit et regroupement. Source : Banque de France.",
+   "cible": "ménages avec plusieurs crédits, propriétaires"
+  },
+  {
+   "titre": "Rente éducation et rente de conjoint : protéger sa famille avec une prévoyance",
+   "cat": "Prévoyance et famille",
+   "date": "2027-01-20",
+   "ordre": 3,
+   "page": "/solutions/prevoyance-individuelle",
+   "par": "claude",
+   "statut": "a_faire",
+   "id": "t-c-2027-01-02-b",
+   "angle": "Ce que deviennent le conjoint et les enfants si le parent qui gagne le plus décède ou devient invalide ; capital décès, rente éducation, rente de conjoint définis un par un ; différences avec l'assurance décès et l'assurance vie. Salariés du privé et indépendants uniquement (aucune solution pour les fonctionnaires).",
+   "cible": "parents salariés du privé et indépendants"
+  },
+  {
+   "titre": "Garantie loyers impayés : ce qu'elle couvre pour un bailleur aux Antilles-Guyane",
+   "cat": "Habitation et logement",
+   "date": "2027-01-27",
+   "ordre": 4,
+   "page": "/solutions/assurance-habitation",
+   "par": "claude",
+   "statut": "a_faire",
+   "id": "t-c-2027-01-02-c",
+   "angle": "Loyers et charges impayés, dégradations, frais de procédure : ce que couvre la garantie, les conditions sur le locataire, ce qu'elle ne permet pas de cumuler avec une caution, la marche à suivre au premier impayé. Sans montant.",
+   "cible": "propriétaires bailleurs"
+  },
+  {
+   "titre": "Assurance bateau de plaisance aux Antilles-Guyane : cyclone, mouillage et garanties",
+   "cat": "Assurance maritime et portuaire",
+   "date": "2027-02-03",
+   "ordre": 5,
+   "page": "/solutions/assurance-bateau",
+   "par": "claude",
+   "statut": "a_faire",
+   "id": "t-c-2027-01-02-d",
+   "angle": "Responsabilité civile, dommages au bateau, vol, assistance ; ce qui se passe en saison cyclonique (mise à l'abri, marina, mouillage) ; garanties une par une et exclusions fréquentes ; navigation entre les îles.",
+   "cible": "plaisanciers"
   }
  ]
 }
