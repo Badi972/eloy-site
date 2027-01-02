@@ -152,9 +152,10 @@
    "ordre": 1,
    "page": "/solutions/assurance-vie",
    "par": "claude",
-   "statut": "a_faire",
+   "statut": "programme",
    "titre": "Assurance vie : épargner pour l'avenir de ses enfants",
-   "id": "t-2027-01-21"
+   "id": "t-2027-01-21",
+   "slug": "assurance-vie-enfant-epargner-avenir"
   }
  ]
 }

@@ -94,12 +94,12 @@
     },
     {
       "ordre": 10,
-      "date": null,
+      "date": "2027-01-08",
       "metier": "plaquiste",
       "mot_cle": "assurance décennale plaquiste",
       "titre_indicatif": "Assurance décennale plaquiste : cloisons, doublages et faux plafonds",
       "page_cible": "/solutions/rc-decennale",
-      "statut": "a_faire",
+      "statut": "programme",
       "slug": "assurance-decennale-plaquiste"
     },
     {
